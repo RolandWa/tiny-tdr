@@ -2,6 +2,11 @@
  * power.c - see power.h (purpose, usage, state, status documented there).
  */
 #include "power.h"
+#include "esp_idf_version.h"
+/* IDF 6.x renamed the deep-sleep GPIO wake API (esp_deep_sleep_enable_gpio_wakeup -> ..._on_hp_periph_powerdown) [V build 2026-12-31] */
+#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 0, 0)
+#define esp_deep_sleep_enable_gpio_wakeup esp_sleep_enable_gpio_wakeup_on_hp_periph_powerdown
+#endif
 #include "board_pins.h"
 #include "cmd_parser.h"   /* TDR_OK / TDR_E_HW */
 

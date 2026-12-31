@@ -103,20 +103,22 @@ new CDC device; the port may disappear and reappear, so the host software must r
 power there is no host, so on battery the awake window is only useful for a pulse train or button-driven use started before; a
 button-triggered stand-alone mode is not implemented (open question 2).
 
-## Build and flash (do not flash without review)
+## Build, flash and debug (WSL Ubuntu + Windows scripts)
 
-Requires ESP-IDF 5.2 or newer (uses `ADC_ATTEN_DB_12`) with the `esp32c3` target.
+ESP-IDF lives in **WSL Ubuntu** (`~/esp/esp-idf` = v6.1-dev, esp32c3 tools installed). The firmware needs IDF 5.x or newer
+(`esp_adc`, `rmt_tx`); IDF v4.4.2 (used by the wireless project) cannot build it.
+Scripts (run on Windows from `firmware\`; pattern taken from `wireless-esp8266-dap\build_WSL.py`):
 
-```
-cd <repo>\firmware
-idf.py set-target esp32c3
-idf.py build
-# flash only after review, hold BOOT on the XIAO if the port does not appear:
-# idf.py -p COMx flash
-```
+| Script | Purpose |
+|---|---|
+| `python build_wsl.py [--clean] [--release] [--idf v4.4.2]` | rsync to `~/tiny_tdr`, `idf.py set-target esp32c3 build` (Debug by default), merged image `build_out\tiny_tdr_full.bin` |
+| `flash_tiny_tdr.bat [COMx]` | esptool `write_flash 0x0` of the merged image (changes the board; hold BOOT if no port appears) |
+| `monitor_tiny_tdr.bat [COMx] [--send "STATUS?"] [--seconds N]` | serial log / command console over USB-CDC |
+| `detect_port.py` | prints the COM port of an Espressif device (VID 0x303A) |
 
-On this workstation ESP-IDF is **not installed** (no `idf.py`, no `C:\Espressif`, none in the wireless project), so the
-firmware has **not been compiled**; only the pure-C modules were built and tested with host gcc.
+Build verified 2026-12-31: Debug, IDF v6.1-dev, 236.8 kB image [V]. Flash and on-target behaviour not yet tested [?].
+IDF 6.x needed three source changes (explicit `esp_driver_*` components in `main\CMakeLists.txt`, `rmt_copy_encoder_config_t ec = {}`,
+field-wise `rmt_symbol_word_t`, deep-sleep GPIO wake renamed to `esp_sleep_enable_gpio_wakeup_on_hp_periph_powerdown`).
 
 ## Tests
 

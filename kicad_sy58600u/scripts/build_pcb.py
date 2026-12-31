@@ -74,7 +74,9 @@ PLACE = {
     "C6": (-11.5, -3.5, 0), "C7": (-13.0, -1.0, 0),
     "FB1": (-1.0, -12.5, 0), "C2": (3.0, -12.5, 0),     # driver supply filter next to U2 (was far below)
     "Q1": (10.0, -12.5, 0), "R3": (15.0, -12.5, 0),     # P-MOS driver supply switch + gate pull-up
-    "R5": (27.0, -12.5, 0),      # PULSE source resistor right at the XIAO D4 pad (damps the long line)
+    "U3": (14.0, -6.0, 0),       # SN74LVC2G14DBV Schmitt buffer XIAO -> driver, Vcc = VCC_DRV like U2 (user 2026-12-31)
+    "C10": (18.0, -3.0, 0),      # 100 nF at U3 pin 5
+    "R5": (8.0, -6.0, 0),        # 150 ohm series resistor at the U3 output (damps the line to the SY58600U input)
     "U1": (33.0, 0.0, 270),      # XIAO ESP32-C3, USB-C end towards the right wall (user: keep)
     "C9": (33.0, 12.5, 0),       # 10 uF on +3V3 at XIAO pin 12
     "R14": (19.5, -12.5, 0), "R15": (23.5, -12.5, 0),     # VBUS divider above the XIAO top row (D2 = VBUS_SENSE is on this row)

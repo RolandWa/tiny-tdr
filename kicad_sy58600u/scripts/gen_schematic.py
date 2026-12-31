@@ -79,6 +79,18 @@ SY_PINS = [
     ("5", "GND", "power_in", -2.54, -12.7, 90),
     ("9", "GND", "power_in", 2.54, -12.7, 90),  # exposed pad, must be soldered to GND (datasheet p.2, p.10)
 ]
+# Custom single-unit symbol of the SN74LVC2G14DBV (TI dual Schmitt-trigger inverter, SOT-23-6); both gates drawn in one body.
+# Pin numbers/names from the TI datasheet (DBV package): 1=1A 2=GND 3=2A 4=2Y 5=VCC 6=1Y [?: verify against datasheet PDF].
+G14_PINS = [
+    ("1", "1A", "input", -10.16, 2.54, 0),
+    ("3", "2A", "input", -10.16, -2.54, 0),
+    ("6", "1Y", "output", 10.16, 2.54, 180),
+    ("4", "2Y", "output", 10.16, -2.54, 180),
+    ("5", "VCC", "power_in", 0, 10.16, 270),
+    ("2", "GND", "power_in", 0, -10.16, 90),
+]
+G14_ID = "Tiny_TDR:SN74LVC2G14"
+G14_FOOTPRINT = "Package_TO_SOT_SMD:SOT-23-6"  # KiCad stock SOT-23-6 (TI DBV = SOT-23-6, 0.95 mm pitch)
 SY_ID = "Tiny_TDR:SY58600U"
 SY_FOOTPRINT = "Package_DFN_QFN:Micrel_MLF-8-1EP_2x2mm_P0.5mm_EP0.6x1.2mm"  # KiCad stock Micrel MLF-8
 
@@ -135,6 +147,26 @@ def parse_pins(sym_text):
     return pins
 
 
+def g14_symbol_text():
+    """Build the custom SN74LVC2G14 symbol (library id Tiny_TDR:SN74LVC2G14): box with two inverters in series."""
+    out = ['\t(symbol "SN74LVC2G14"', '\t\t(pin_names (offset 1.016))',
+           '\t\t(exclude_from_sim no) (in_bom yes) (on_board yes)']
+    for k, v, hide, y in (("Reference", "U", False, 9.5), ("Value", "SN74LVC2G14DBV", False, -9.5),
+                          ("Footprint", G14_FOOTPRINT, True, 0), ("Datasheet", "https://www.ti.com/product/SN74LVC2G14", True, 0),
+                          ("Description", "Dual Schmitt-trigger inverter, 1.65-5.5 V, SOT-23-6", True, 0)):
+        out.append('\t\t(property "%s" "%s" (at 0 %s 0) (effects (font (size 1.27 1.27))%s))' % (k, v, f(y), " (hide yes)" if hide else ""))
+    out.append('\t\t(symbol "SN74LVC2G14_0_1"')
+    out.append('\t\t\t(rectangle (start -7.62 7.62) (end 7.62 -7.62) (stroke (width 0.254) (type default)) (fill (type background)))')
+    out.append('\t\t)')
+    out.append('\t\t(symbol "SN74LVC2G14_1_1"')
+    for num, name, typ, x, y, a in G14_PINS:
+        out.append('\t\t\t(pin %s line (at %s %s %d) (length 2.54) (name "%s" (effects (font (size 1.27 1.27)))) '
+                   '(number "%s" (effects (font (size 1.27 1.27)))))' % (typ, f(x), f(y), a, name, num))
+    out.append('\t\t)')
+    out.append('\t)')
+    return "\n".join(out)
+
+
 def sy_symbol_text():
     """Build the custom SY58600U symbol (library id Tiny_TDR:SY58600U)."""
     out = ['\t(symbol "SY58600U"',
@@ -174,6 +206,8 @@ class Sheet:
             return
         if lib_id == SY_ID:
             txt = sy_symbol_text()
+        elif lib_id == G14_ID:
+            txt = g14_symbol_text()
         else:
             path, name = SYMBOL_SRC[lib_id]
             txt = extract_symbol(path, name)
@@ -323,6 +357,7 @@ class Sheet:
 def build():
     s = Sheet()
     s.need(SY_ID)
+    s.need(G14_ID)
     NC = None
 
     # ---- U1: XIAO ESP32-C3 (controller, USB, LiPo charger)
@@ -407,8 +442,16 @@ def build():
            ref_at=(272, 143), val_at=(272, 146.5), nets={
                "1": "IN_P", "2": "VT_REF", "3": "VT_REF", "4": "IN_N",
                "7": "Q_OUT", "6": "(tail)", "8": "VCC_DRV", "5": "GND", "9": "GND"})
-    # input network: PULSE -> 150R -> 100nF -> IN ; /IN AC-grounded ; VT tied to VREF-AC (AC-coupled CML, Fig.3b)
-    s.comp("Device:R", "R5", "150", FP_R_RF, 205.74, 119.38, 90, nets={"1": "PULSE", "2": "-"},
+    # ---- U3: SN74LVC2G14DBV Schmitt buffer between XIAO and driver (two inverters in series = non-inverting, sharpens the edge);
+    # supplied from VCC_DRV exactly like U2 (same switched/ferrite-filtered +3.3 V, so it is off when the driver is off)
+    s.comp(G14_ID, "U3", "SN74LVC2G14DBV", G14_FOOTPRINT, 139.7, 134.62, 0, extra=[("MPN", "SN74LVC2G14DBVR")],
+           ref_at=(130, 125), val_at=(130, 146), nets={
+               "1": "PULSE", "6": "PULSE_B", "3": "PULSE_B", "4": "PULSE_BUF", "5": "VCC_DRV", "2": "GND"})
+    s.comp("Device:C", "C10", "100nF", FP_C_RF, 160.02, 149.86, 0, nets={"1": "VCC_DRV", "2": "GND"},
+           ref_at=(162.5, 148.7), val_at=(162.5, 151.3))  # decoupling at U3 VCC (same value as C6)
+    s.text("U3 SN74LVC2G14DBV: Schmitt buffer (2 inverters in series) re-times the XIAO edge; Vcc = VCC_DRV like U2 (C10 100n at pin 5)", 120, 160, 1.27)
+    # input network: PULSE_BUF -> 150R -> 100nF -> IN ; /IN AC-grounded ; VT tied to VREF-AC (AC-coupled CML, Fig.3b)
+    s.comp("Device:R", "R5", "150", FP_R_RF, 205.74, 119.38, 90, nets={"1": "PULSE_BUF", "2": "-"},
            ref_at=(205.74, 115.5), val_at=(205.74, 123))
     s.comp("Device:C", "C3", "100nF", FP_C_RF, 226.06, 119.38, 90, nets={"1": "-", "2": "-"},
            ref_at=(226.06, 115.5), val_at=(226.06, 123))
@@ -490,7 +533,7 @@ def write_libs():
                 os.path.join(PROJ, "lib", "Seeed_Studio_XIAO_Series.kicad_sym"))
     with open(os.path.join(PROJ, "lib", "Tiny_TDR.kicad_sym"), "w", encoding="utf-8") as fh:
         fh.write('(kicad_symbol_lib (version 20241209) (generator "gen_schematic.py")\n%s\n)\n'
-                 % sy_symbol_text())
+                 % (sy_symbol_text() + "\n" + g14_symbol_text()))
     with open(os.path.join(PROJ, "sym-lib-table"), "w", encoding="utf-8") as fh:
         fh.write('(sym_lib_table\n  (version 7)\n'
                  '  (lib (name "Seeed_Studio_XIAO_Series")(type "KiCad")(uri "${KIPRJMOD}/lib/Seeed_Studio_XIAO_Series.kicad_sym")(options "")(descr ""))\n'

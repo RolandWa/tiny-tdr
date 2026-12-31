@@ -4,5 +4,5 @@
 idf_component_register(
     SRCS "app_main.c" "cmd_parser.c" "awake_logic.c" "pulse_calc.c" "genmode.c" "pulse.c" "power.c"
     INCLUDE_DIRS "."
-    REQUIRES driver esp_adc esp_timer nvs_flash esp_system esp_hw_support freertos
+    REQUIRES driver esp_driver_usb_serial_jtag esp_driver_gpio esp_driver_ledc esp_driver_rmt esp_adc esp_timer nvs_flash esp_system esp_hw_support freertos
 )

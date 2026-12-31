@@ -65,11 +65,15 @@ int pulse_single(uint32_t width_ns)
         .trans_queue_depth = 1,
     };
     if (rmt_new_tx_channel(&cc, &ch) != ESP_OK) goto out;
-    rmt_copy_encoder_config_t ec = {0};
+    rmt_copy_encoder_config_t ec = {};   /* empty struct on IDF 6.x: {0} gives "excess elements" */
     if (rmt_new_copy_encoder(&ec, &enc) != ESP_OK) goto out;
     if (rmt_enable(ch) != ESP_OK) goto out;
 
-    rmt_symbol_word_t sym = { .level0 = 1, .duration0 = ticks, .level1 = 0, .duration1 = 1 };
+    /* field-wise init: the symbol is a union with an anonymous bit-field struct; designated init of
+     * its members fails on IDF 6.x (gnu23) with 'excess elements in struct initializer' [V build 2026-12-31] */
+    rmt_symbol_word_t sym;
+    sym.val = 0;
+    sym.level0 = 1; sym.duration0 = ticks; sym.level1 = 0; sym.duration1 = 1;
     rmt_transmit_config_t tc = { .loop_count = 0, .flags.eot_level = 0 }; /* end of transmission: low */
     if (rmt_transmit(ch, enc, &sym, sizeof sym, &tc) == ESP_OK &&
         rmt_tx_wait_all_done(ch, 100 /* ms */) == ESP_OK)
