@@ -1,0 +1,414 @@
+[
+ {
+  "ref": "C13",
+  "net": "/VCC_DRV",
+  "target": "U2.8",
+  "size": "0201",
+  "status": "PLACED",
+  "window": "U2",
+  "axis_deg": 180,
+  "pad1_abs_mm": [
+   140.769,
+   92.3
+  ],
+  "pad2_abs_mm": [
+   141.409,
+   92.3
+  ],
+  "gnd_vias_abs_mm": [
+   [
+    141.409,
+    92.3
+   ]
+  ],
+  "pad1_rel_mm": [
+   -9.231,
+   -7.7
+  ],
+  "pad2_rel_mm": [
+   -8.591,
+   -7.7
+  ],
+  "gnd_vias_rel_mm": [
+   [
+    -8.591,
+    -7.7
+   ]
+  ],
+  "dist_pad1_to_pin_pad_mm": 1.312,
+  "pad1_centre_to_pin_centre_mm": 1.683,
+  "target_pin_abs_mm": [
+   139.239,
+   91.6
+  ],
+  "pad1_to_via_mm": 0.64
+ },
+ {
+  "ref": "C14",
+  "net": "/VCC_DRV",
+  "target": "U2.8",
+  "size": "0201",
+  "status": "PLACED",
+  "window": "U2",
+  "axis_deg": 270,
+  "pad1_abs_mm": [
+   139.939,
+   93.18
+  ],
+  "pad2_abs_mm": [
+   139.939,
+   93.82
+  ],
+  "gnd_vias_abs_mm": [
+   [
+    139.939,
+    93.82
+   ]
+  ],
+  "pad1_rel_mm": [
+   -10.061,
+   -6.82
+  ],
+  "pad2_rel_mm": [
+   -10.061,
+   -6.18
+  ],
+  "gnd_vias_rel_mm": [
+   [
+    -10.061,
+    -6.18
+   ]
+  ],
+  "dist_pad1_to_pin_pad_mm": 1.504,
+  "pad1_centre_to_pin_centre_mm": 1.728,
+  "target_pin_abs_mm": [
+   139.239,
+   91.6
+  ],
+  "pad1_to_via_mm": 0.64
+ },
+ {
+  "ref": "C15",
+  "net": "/VCC_DRV",
+  "target": "U2.8",
+  "size": "0201",
+  "status": "PLACED",
+  "window": "U2",
+  "axis_deg": 180,
+  "pad1_abs_mm": [
+   140.769,
+   92.9
+  ],
+  "pad2_abs_mm": [
+   141.409,
+   92.9
+  ],
+  "gnd_vias_abs_mm": [
+   [
+    141.409,
+    92.9
+   ]
+  ],
+  "pad1_rel_mm": [
+   -9.231,
+   -7.1
+  ],
+  "pad2_rel_mm": [
+   -8.591,
+   -7.1
+  ],
+  "gnd_vias_rel_mm": [
+   [
+    -8.591,
+    -7.1
+   ]
+  ],
+  "dist_pad1_to_pin_pad_mm": 1.674,
+  "pad1_centre_to_pin_centre_mm": 2.008,
+  "target_pin_abs_mm": [
+   139.239,
+   91.6
+  ],
+  "pad1_to_via_mm": 0.64
+ },
+ {
+  "ref": "C16",
+  "net": "/VCC_DRV",
+  "target": "U2.8",
+  "size": "0201",
+  "status": "PLACED",
+  "window": "U2",
+  "axis_deg": 270,
+  "pad1_abs_mm": [
+   137.239,
+   92.98
+  ],
+  "pad2_abs_mm": [
+   137.239,
+   93.62
+  ],
+  "gnd_vias_abs_mm": [
+   [
+    137.239,
+    93.62
+   ]
+  ],
+  "pad1_rel_mm": [
+   -12.761,
+   -7.02
+  ],
+  "pad2_rel_mm": [
+   -12.761,
+   -6.38
+  ],
+  "gnd_vias_rel_mm": [
+   [
+    -12.761,
+    -6.38
+   ]
+  ],
+  "dist_pad1_to_pin_pad_mm": 2.079,
+  "pad1_centre_to_pin_centre_mm": 2.43,
+  "target_pin_abs_mm": [
+   139.239,
+   91.6
+  ],
+  "pad1_to_via_mm": 0.64
+ },
+ {
+  "ref": "C17",
+  "net": "/VCC_DRV",
+  "target": "U3.5",
+  "size": "0201",
+  "status": "PLACED",
+  "window": "U3",
+  "axis_deg": 90,
+  "pad1_abs_mm": [
+   154.738,
+   91.832
+  ],
+  "pad2_abs_mm": [
+   154.738,
+   91.192
+  ],
+  "gnd_vias_abs_mm": [
+   [
+    154.738,
+    91.192
+   ]
+  ],
+  "pad1_rel_mm": [
+   4.738,
+   -8.168
+  ],
+  "pad2_rel_mm": [
+   4.738,
+   -8.808
+  ],
+  "gnd_vias_rel_mm": [
+   [
+    4.738,
+    -8.808
+   ]
+  ],
+  "dist_pad1_to_pin_pad_mm": 1.509,
+  "pad1_centre_to_pin_centre_mm": 2.052,
+  "target_pin_abs_mm": [
+   156.387,
+   90.612
+  ],
+  "pad1_to_via_mm": 0.64
+ },
+ {
+  "ref": "C18",
+  "net": "/VCC_DRV",
+  "target": "U3.5",
+  "size": "0201",
+  "status": "PLACED",
+  "window": "U3",
+  "axis_deg": 0,
+  "pad1_abs_mm": [
+   155.308,
+   92.512
+  ],
+  "pad2_abs_mm": [
+   154.668,
+   92.512
+  ],
+  "gnd_vias_abs_mm": [
+   [
+    154.668,
+    92.512
+   ]
+  ],
+  "pad1_rel_mm": [
+   5.308,
+   -7.488
+  ],
+  "pad2_rel_mm": [
+   4.668,
+   -7.488
+  ],
+  "gnd_vias_rel_mm": [
+   [
+    4.668,
+    -7.488
+   ]
+  ],
+  "dist_pad1_to_pin_pad_mm": 1.523,
+  "pad1_centre_to_pin_centre_mm": 2.185,
+  "target_pin_abs_mm": [
+   156.387,
+   90.612
+  ],
+  "pad1_to_via_mm": 0.64
+ },
+ {
+  "ref": "C19",
+  "net": "/VCC_DRV",
+  "target": "U3.5",
+  "size": "0201",
+  "status": "PLACED",
+  "window": "U3",
+  "axis_deg": 0,
+  "pad1_abs_mm": [
+   155.308,
+   93.112
+  ],
+  "pad2_abs_mm": [
+   154.668,
+   93.112
+  ],
+  "gnd_vias_abs_mm": [
+   [
+    154.668,
+    93.112
+   ]
+  ],
+  "pad1_rel_mm": [
+   5.308,
+   -6.888
+  ],
+  "pad2_rel_mm": [
+   4.668,
+   -6.888
+  ],
+  "gnd_vias_rel_mm": [
+   [
+    4.668,
+    -6.888
+   ]
+  ],
+  "dist_pad1_to_pin_pad_mm": 2.044,
+  "pad1_centre_to_pin_centre_mm": 2.723,
+  "target_pin_abs_mm": [
+   156.387,
+   90.612
+  ],
+  "pad1_to_via_mm": 0.64
+ },
+ {
+  "ref": "C20",
+  "net": "/VCC_DRV",
+  "target": "U3.5",
+  "size": "0201",
+  "status": "PLACED",
+  "window": "U3",
+  "axis_deg": 90,
+  "pad1_abs_mm": [
+   157.238,
+   93.232
+  ],
+  "pad2_abs_mm": [
+   157.238,
+   92.592
+  ],
+  "gnd_vias_abs_mm": [
+   [
+    157.238,
+    92.592
+   ]
+  ],
+  "pad1_rel_mm": [
+   7.238,
+   -6.768
+  ],
+  "pad2_rel_mm": [
+   7.238,
+   -7.408
+  ],
+  "gnd_vias_rel_mm": [
+   [
+    7.238,
+    -7.408
+   ]
+  ],
+  "dist_pad1_to_pin_pad_mm": 2.071,
+  "pad1_centre_to_pin_centre_mm": 2.754,
+  "target_pin_abs_mm": [
+   156.387,
+   90.612
+  ],
+  "pad1_to_via_mm": 0.64
+ },
+ {
+  "ref": "C11",
+  "net": "/+3V3",
+  "target": "U1.12",
+  "size": "0805",
+  "status": "PLACED",
+  "window": "U1_3V3",
+  "axis_deg": 270,
+  "pad1_abs_mm": [
+   182.6,
+   110.39
+  ],
+  "pad2_abs_mm": [
+   182.6,
+   112.29
+  ],
+  "gnd_vias_abs_mm": [
+   [
+    183.05,
+    112.29
+   ],
+   [
+    182.15,
+    112.29
+   ]
+  ],
+  "pad1_rel_mm": [
+   32.6,
+   10.39
+  ],
+  "pad2_rel_mm": [
+   32.6,
+   12.29
+  ],
+  "gnd_vias_rel_mm": [
+   [
+    33.05,
+    12.29
+   ],
+   [
+    32.15,
+    12.29
+   ]
+  ],
+  "dist_pad1_to_pin_pad_mm": 1.392,
+  "pad1_centre_to_pin_centre_mm": 2.874,
+  "target_pin_abs_mm": [
+   184.45,
+   108.19
+  ],
+  "pad1_to_via_mm": 1.953
+ },
+ {
+  "ref": "C12",
+  "net": "/VBAT",
+  "target": "U1.15",
+  "size": "0805",
+  "status": "FAIL",
+  "why": "no valid site within 8.0 mm"
+ }
+]

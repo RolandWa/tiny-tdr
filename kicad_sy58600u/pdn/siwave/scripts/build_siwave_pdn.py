@@ -49,6 +49,11 @@ PORTS = [
 ]
 
 
+def _edb_net(n):
+    """KiCad net name -> EDB net name (identical in this import: '/VCC_DRV', '/+3V3', '/VBAT')."""
+    return n
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", default=os.path.join(HERE, "..", "edb", "tiny_tdr_full.aedb"))
@@ -57,6 +62,7 @@ def main():
     ap.add_argument("--stop", type=float, default=2e10)
     ap.add_argument("--per-decade", type=int, default=20)
     ap.add_argument("--ncpu", type=int, default=4)
+    ap.add_argument("--caps-json", default="")   # v10: placement_v10.json of place_caps.py -> add a pad + GND via(s) + port for every PLACED capacitor C11..C20
     ap.add_argument("--discrete", action="store_true")   # discrete (non-interpolating) sweep: every frequency solved, needed to resolve sharp cavity resonances
     a = ap.parse_args()
     src, dst = os.path.abspath(a.src), os.path.abspath(a.dst)
@@ -113,6 +119,34 @@ def main():
                        "dist_mm": round(math.hypot(p2.position[0] - px, p2.position[1] - py) * 1e3, 3), "role": role})
             if role in ("CAP", "CAP2", "FB", "Q"):
                 disabled.add(ref)
+        if a.caps_json:
+            # New capacitor sites (v10): F.Cu SMD pad (no hole) on the cap net at pad 1, GND via(s) of the existing via padstack at the ground pad, circuit port pad -> via.
+            # Created AFTER the original ports so that the new vias are never picked as references of those. EDB frame: x = KiCad x, y = -KiCad y, metres.
+            cj = json.load(open(a.caps_json))
+            gvia = [pi for pi in e.padstacks.instances.values() if pi.net_name == GND and not pi.is_pin][0]
+            vdef = gvia.padstack_def.name
+            made = set()
+            for c in cj:
+                if c.get("status") != "PLACED":
+                    continue
+                size = c["size"]
+                w, h = (0.46, 0.40) if size == "0201" else (1.00, 1.45)   # [mm] pad size of KiCad C_0201_0603Metric / C_0805_2012Metric (pad long axis = x at axis 0)
+                dname = "CAPPAD_" + size
+                if dname not in made:
+                    e.padstacks.create(padstackname=dname, has_hole=False, pad_shape="Rectangle", x_size="%gmm" % w, y_size="%gmm" % h, start_layer="F.Cu", stop_layer="F.Cu",
+                                       antipad_shape="Rectangle", anti_pad_x_size="%gmm" % (w + 0.3), anti_pad_y_size="%gmm" % (h + 0.3))
+                    made.add(dname)
+                rot = 0.0 if c["axis_deg"] in (0, 180) else 90.0
+                if size == "0805":
+                    rot = 90.0 if c["axis_deg"] in (0, 180) else 0.0   # 0805 pads are tall (1.0 x 1.45): long side perpendicular to the cap axis
+                px, py = c["pad1_abs_mm"]
+                pad = e.padstacks.place([px * 1e-3, -py * 1e-3], dname, net_name=_edb_net(c["net"]), via_name="CP_" + c["ref"], rotation=rot, is_pin=False)
+                vias = []
+                for k, (vx, vy) in enumerate(c["gnd_vias_abs_mm"]):
+                    vias.append(e.padstacks.place([vx * 1e-3, -vy * 1e-3], vdef, net_name=GND, via_name="CV_%s_%d" % (c["ref"], k)))
+                # port pad -> first GND via; a second via (0805) is tied in parallel by a dummy-free approach: only via 0 carries the port reference, via 1 remains a GND via
+                e.excitation_manager.create_circuit_port_on_pin(pad, vias[0], PORT_Z0, "N_" + c["ref"])
+                pm.append({"port": len(pm) + 1, "name": "N_" + c["ref"], "comp": c["ref"], "pin": "pad1", "net": c["net"], "ref_comp": None, "ref_pin": "via", "dist_mm": c.get("pad1_to_via_mm"), "role": "NEWCAP"})
         for ref in sorted(disabled):   # disabled only after all ports exist (changing components earlier invalidated pin handles)
             e.components.instances[ref].enabled = False   # discrete model removed: its pads carry the port, lumped model applied in post-processing
         setup = e.siwave.add_siwave_syz_analysis(accuracy_level=1, distribution="decade_count", start_freq=a.start, stop_freq=a.stop, step_freq=a.per_decade, discrete_sweep=a.discrete)

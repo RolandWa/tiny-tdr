@@ -1,7 +1,7 @@
 {
- "edb": "D:\\Ansys_proj\\Tiny_TDR_RF\\siwave\\edb\\tiny_tdr_pdn_ports_v9.aedb",
+ "edb": "D:\\Ansys_proj\\Tiny_TDR_RF\\siwave\\edb\\tiny_tdr_pdn_ports_v10lf.aedb",
  "z0": 1.0,
- "touchstone": "D:\\Ansys_proj\\Tiny_TDR_RF\\siwave\\edb\\tiny_tdr_pdn_ports_v9.s17p",
+ "touchstone": "D:\\Ansys_proj\\Tiny_TDR_RF\\siwave\\edb\\tiny_tdr_pdn_ports_v10lf.s17p",
  "ports": [
   {
    "port": 1,
@@ -189,6 +189,105 @@
    "ref_pin": "4294967435",
    "dist_mm": 6.79,
    "role": "Q"
+  },
+  {
+   "port": 18,
+   "name": "N_C13",
+   "comp": "C13",
+   "pin": "pad1",
+   "net": "/VCC_DRV",
+   "ref_comp": null,
+   "ref_pin": "via",
+   "dist_mm": 0.64,
+   "role": "NEWCAP"
+  },
+  {
+   "port": 19,
+   "name": "N_C14",
+   "comp": "C14",
+   "pin": "pad1",
+   "net": "/VCC_DRV",
+   "ref_comp": null,
+   "ref_pin": "via",
+   "dist_mm": 0.64,
+   "role": "NEWCAP"
+  },
+  {
+   "port": 20,
+   "name": "N_C15",
+   "comp": "C15",
+   "pin": "pad1",
+   "net": "/VCC_DRV",
+   "ref_comp": null,
+   "ref_pin": "via",
+   "dist_mm": 0.64,
+   "role": "NEWCAP"
+  },
+  {
+   "port": 21,
+   "name": "N_C16",
+   "comp": "C16",
+   "pin": "pad1",
+   "net": "/VCC_DRV",
+   "ref_comp": null,
+   "ref_pin": "via",
+   "dist_mm": 0.64,
+   "role": "NEWCAP"
+  },
+  {
+   "port": 22,
+   "name": "N_C17",
+   "comp": "C17",
+   "pin": "pad1",
+   "net": "/VCC_DRV",
+   "ref_comp": null,
+   "ref_pin": "via",
+   "dist_mm": 0.64,
+   "role": "NEWCAP"
+  },
+  {
+   "port": 23,
+   "name": "N_C18",
+   "comp": "C18",
+   "pin": "pad1",
+   "net": "/VCC_DRV",
+   "ref_comp": null,
+   "ref_pin": "via",
+   "dist_mm": 0.64,
+   "role": "NEWCAP"
+  },
+  {
+   "port": 24,
+   "name": "N_C19",
+   "comp": "C19",
+   "pin": "pad1",
+   "net": "/VCC_DRV",
+   "ref_comp": null,
+   "ref_pin": "via",
+   "dist_mm": 0.64,
+   "role": "NEWCAP"
+  },
+  {
+   "port": 25,
+   "name": "N_C20",
+   "comp": "C20",
+   "pin": "pad1",
+   "net": "/VCC_DRV",
+   "ref_comp": null,
+   "ref_pin": "via",
+   "dist_mm": 0.64,
+   "role": "NEWCAP"
+  },
+  {
+   "port": 26,
+   "name": "N_C11",
+   "comp": "C11",
+   "pin": "pad1",
+   "net": "/+3V3",
+   "ref_comp": null,
+   "ref_pin": "via",
+   "dist_mm": 1.953,
+   "role": "NEWCAP"
   }
  ]
 }
