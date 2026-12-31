@@ -1,0 +1,34 @@
+
+# ---- Tiny TDR RF routing rules (requirements R-ROUT-1..R-ROUT-6, REQUIREMENTS.md) -------------------------------------
+# Appended by scripts/build_pcb.py settings_files() to the project .kicad_dru; net class "50R" = RF path Q_OUT -> splitter -> SMA.
+# CPWG: line 0.15 mm, gap 0.25 mm to the F.Cu GND pour, reference plane L2 (In1_Cu).
+(rule "RF 50R: no vias in the signal path"
+	(condition "A.Type == 'via' && A.NetClass == '50R'")
+	(constraint disallow via)
+)
+(rule "RF 50R: only F.Cu"
+	(condition "A.Type == 'track' && A.NetClass == '50R' && A.Layer != 'F.Cu'")
+	(constraint disallow track)
+)
+(rule "RF 50R: fixed line width (CPWG 50 ohm, 0.15 mm +-0.01)"
+	(condition "A.Type == 'track' && A.NetClass == '50R'")
+	(constraint track_width (min 0.14mm) (max 0.16mm))
+)
+(rule "RF 50R: CPWG gap to foreign copper >= 0.25 mm"
+	(condition "A.NetClass == '50R' && B.NetName != 'GND' && A.NetName != B.NetName")
+	(constraint clearance (min 0.25mm))
+)
+(rule "RF 50R: CPWG gap to GND pour/vias >= 0.25 mm"
+	(condition "A.Type == 'track' && A.NetClass == '50R' && B.NetName == 'GND'")
+	(constraint clearance (min 0.25mm))
+)
+(rule "HighSpeed: clearance >= 0.15 mm, width 0.2 mm"
+	(condition "A.NetClass == 'HighSpeed' && A.Type == 'track'")
+	(constraint track_width (min 0.19mm) (max 0.21mm))
+	(constraint clearance (min 0.15mm))
+)
+(rule "Stitching/ground via size (JLCPCB 4-layer minimum 0.45/0.2)"
+	(condition "A.Type == 'via' && A.NetName == 'GND'")
+	(constraint via_diameter (min 0.45mm))
+	(constraint hole_size (min 0.2mm))
+)

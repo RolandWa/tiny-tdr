@@ -1,0 +1,645 @@
+Adding duplicate image handler for 'PNG file'
+Adding duplicate image handler for 'JPEG file'
+Adding duplicate image handler for 'TIFF file'
+Adding duplicate image handler for 'GIF file'
+Adding duplicate image handler for 'PNM file'
+Adding duplicate image handler for 'PCX file'
+Adding duplicate image handler for 'IFF file'
+Adding duplicate image handler for 'Windows icon file'
+Adding duplicate image handler for 'Windows cursor file'
+Adding duplicate image handler for 'Windows animated cursor file'
+Adding duplicate image handler for 'TGA file'
+Adding duplicate image handler for 'XPM file'
+Adding duplicate image handler for 'WebP file'
+EMC config loaded: EMC Auditor v1.4.0
+EMC project overrides applied: C:\Users\RWache\OneDrive - Rockwell Automation, Inc\Simulation tools\GitHub\tiny-tdr\kicad_sy58600u\emc_rules.project.toml
+
+======================================================================
+STARTING VIA STITCHING CHECK
+======================================================================
+
+=== VIA STITCHING CHECK START ===
+Max distance: 1.5 mm
+Critical net classes: ['50R', 'HighSpeed']
+Ground patterns: ['GND', 'GROUND', 'VSS', 'PGND', 'AGND']
+
+--- Scanning for Critical Vias ---
+  ✓ Found Net Class '50R' with 6 net(s)
+  ✓ Found Net Class 'HighSpeed' with 5 net(s)
+
+✓ Found 0 critical via(s) and 100 ground via(s)
+⚠️  No critical vias found - skipping proximity check
+Expected Net Classes: ['50R', 'HighSpeed']
+
+=== VIA STITCHING CHECK COMPLETE: 0 violation(s) ===
+
+Via stitching check complete: 0 violation(s) found
+
+======================================================================
+STARTING DECOUPLING CAPACITOR CHECK
+======================================================================
+
+=== DECOUPLING CAPACITOR CHECK START ===
+Max distance: 2.0 mm
+IC prefixes: ['U']
+Capacitor prefixes: ['C']
+Power net patterns: ['VCC_DRV', '+3V3', 'VCC', 'VDD', '3V3', '5V']
+Prefer SMD capacitors: True
+Non-SMD threshold: 22.0 µF
+Via count check: True (min 1 vias)
+
+>>> Found IC: U2
+    Checking power pad '/VCC_DRV' at (139.24, 91.60) mm
+        ✓ Nearest capacitor (C7 (SMD)): 1.44 mm - OK
+        ✓ Via count OK: 8 via(s)
+
+>>> Found IC: U1
+    Checking power pad '/+3V3' at (184.45, 108.19) mm
+        ✓ Nearest capacitor (C9 (SMD)): 1.96 mm - OK
+        ✓ Via count OK: 7 via(s)
+    Checking power pad '/VBUS_5V' at (189.53, 108.19) mm
+        ❌ Nearest capacitor (NONE): inf mm - EXCEEDS 2.0 mm limit
+        ❌ Violation marker created at (189.53, 108.19) mm
+
+>>> Found IC: U3
+    Checking power pad '/VCC_DRV' at (156.39, 90.61) mm
+        ✓ Nearest capacitor (C10 (SMD)): 1.34 mm - OK
+        ✓ Via count OK: 8 via(s)
+
+=== DECOUPLING CHECK COMPLETE: 1 violation(s), 0 warning(s) ===
+
+Decoupling check complete: 1 violation(s) found
+
+======================================================================
+STARTING GROUND PLANE CHECK
+======================================================================
+
+=== GROUND PLANE CHECK START ===
+Looking for net classes: ['50R', 'HighSpeed']
+Looking for ground patterns: ['GND', 'GROUND', 'VSS', 'PGND', 'AGND', 'DGND']
+Check mode: all
+Check continuity: True
+Check clearance: True
+Check split crossing: True
+Check return vias: True
+Check minimum coverage: True
+Minimum coverage: 30.0%
+Return via max distance: 3.0 mm
+Check both sides: True
+Ignore via clearance: 0.5 mm
+Ignore pad clearance: 0.3 mm
+Min ground polygon area: 10.0 mm²
+
+--- Scanning all tracks ---
+Track: net='Net-(J2-In)', class='50R,Default'
+  ✓ Added to critical check
+Track: net='Net-(J2-In)', class='50R,Default'
+  ✓ Added to critical check
+Track: net='Net-(J3-In)', class='50R,Default'
+  ✓ Added to critical check
+Track: net='Net-(J3-In)', class='50R,Default'
+  ✓ Added to critical check
+Track: net='Net-(J3-In)', class='50R,Default'
+  ✓ Added to critical check
+Track: net='/Q_OUT', class='50R,Default'
+  ✓ Added to critical check
+Track: net='/Q_OUT', class='50R,Default'
+  ✓ Added to critical check
+Track: net='/Q_OUT', class='50R,Default'
+  ✓ Added to critical check
+Track: net='Net-(R10-Pad2)', class='50R,Default'
+  ✓ Added to critical check
+Track: net='Net-(R10-Pad2)', class='50R,Default'
+  ✓ Added to critical check
+Track: net='Net-(R10-Pad2)', class='50R,Default'
+  ✓ Added to critical check
+Track: net='Net-(R8-Pad2)', class='50R,Default'
+  ✓ Added to critical check
+Track: net='/SPL_N', class='50R,Default'
+  ✓ Added to critical check
+Track: net='/SPL_N', class='50R,Default'
+  ✓ Added to critical check
+Track: net='/SPL_N', class='50R,Default'
+  ✓ Added to critical check
+
+--- Scanning all zones (dynamic discovery) ---
+Zone: net='GND', layer=F.Cu, filled=True
+  ✓ Added as GROUND zone (2457145921484322.0 mm²)
+Zone: net='GND', layer=B.Cu, filled=True
+  ✓ Added as GROUND zone (2686338127448107.5 mm²)
+Zone: net='GND', layer=In1.Cu, filled=True
+  ✓ Added as GROUND zone (2696971816269447.5 mm²)
+Zone: net='', layer=In1.Cu, filled=False
+  ⚠️  WARNING: Zone NOT FILLED! Press 'B' to fill zones.
+Zone: net='', layer=In1.Cu, filled=False
+  ⚠️  WARNING: Zone NOT FILLED! Press 'B' to fill zones.
+Zone: net='', layer=In1.Cu, filled=False
+  ⚠️  WARNING: Zone NOT FILLED! Press 'B' to fill zones.
+Zone: net='GND', layer=In2.Cu, filled=True
+  ✓ Added as GROUND zone (147693360800406.5 mm²)
+Zone: net='/+3V3', layer=In2.Cu, filled=True
+  ✓ Added as REFERENCE zone (non-ground) (2136050279352122.5 mm²)
+Zone: net='/VCC_DRV', layer=In2.Cu, filled=True
+  ✓ Added as REFERENCE zone (non-ground) (322747819479649.0 mm²)
+
+Preferred ground layers: ['GND', 'Bottom', 'Inner2']
+
+✓ Found 15 critical tracks, 4 ground zones, 6 total reference zones
+   Ground zones indexed by 4 layers for fast lookup
+   All zones indexed by 4 layers for split detection
+============================================================
+  ⚠️  Could not create progress dialog: The wx.App object must be created first!
+
+>>> Checking track on net 'Net-(J2-In)', layer F.Cu
+    Start: (119.00, 100.00) mm
+    End: (122.49, 100.00) mm
+    Checking ground on ALL layers: ['F.Cu', 'B.Cu', 'In1.Cu', 'In2.Cu']
+    Track length: 3.49 mm, samples: 6
+    ✓ No gaps found - ground plane continuous
+
+    --- Checking split plane crossing ---
+    ✓ No split plane crossings
+
+>>> Checking track on net 'Net-(J2-In)', layer F.Cu
+    Start: (113.05, 100.00) mm
+    End: (119.00, 100.00) mm
+    Checking ground on ALL layers: ['F.Cu', 'B.Cu', 'In1.Cu', 'In2.Cu']
+    Track length: 5.96 mm, samples: 11
+    ❌ GAP FOUND at sample 0/11:
+       Position: (113.05, 100.00) mm
+    ✓ Violation marker created at (113.05, 100.00) mm
+
+    --- Checking split plane crossing ---
+    ✓ No split plane crossings
+
+>>> Checking track on net 'Net-(J3-In)', layer F.Cu
+    Start: (138.01, 105.50) mm
+    End: (149.40, 105.50) mm
+    Checking ground on ALL layers: ['F.Cu', 'B.Cu', 'In1.Cu', 'In2.Cu']
+    Track length: 11.39 mm, samples: 22
+    ✓ No gaps found - ground plane continuous
+
+    --- Checking split plane crossing ---
+    ✓ No split plane crossings
+
+>>> Checking track on net 'Net-(J3-In)', layer F.Cu
+    Start: (150.00, 104.90) mm
+    End: (150.00, 100.00) mm
+    Checking ground on ALL layers: ['F.Cu', 'B.Cu', 'In1.Cu', 'In2.Cu']
+    Track length: 4.90 mm, samples: 9
+    ✓ No gaps found - ground plane continuous
+
+    --- Checking split plane crossing ---
+    ✓ No split plane crossings
+
+>>> Checking track on net 'Net-(J3-In)', layer F.Cu
+    Start: (149.40, 105.50) mm
+    End: (150.00, 104.90) mm
+    Checking ground on ALL layers: ['F.Cu', 'B.Cu', 'In1.Cu', 'In2.Cu']
+    Track length: 0.85 mm, samples: 2
+    ✓ No gaps found - ground plane continuous
+
+    --- Checking split plane crossing ---
+    ✓ No split plane crossings
+
+>>> Checking track on net '/Q_OUT', layer F.Cu
+    Start: (135.00, 91.70) mm
+    End: (135.00, 98.53) mm
+    Checking ground on ALL layers: ['F.Cu', 'B.Cu', 'In1.Cu', 'In2.Cu']
+    Track length: 6.83 mm, samples: 13
+    ✓ No gaps found - ground plane continuous
+
+    --- Checking split plane crossing ---
+    ✓ No split plane crossings
+
+>>> Checking track on net '/Q_OUT', layer F.Cu
+    Start: (139.24, 91.10) mm
+    End: (135.60, 91.10) mm
+    Checking ground on ALL layers: ['F.Cu', 'B.Cu', 'In1.Cu', 'In2.Cu']
+    Track length: 3.64 mm, samples: 7
+    ✓ No gaps found - ground plane continuous
+
+    --- Checking split plane crossing ---
+    ✓ No split plane crossings
+
+>>> Checking track on net '/Q_OUT', layer F.Cu
+    Start: (135.00, 91.70) mm
+    End: (135.60, 91.10) mm
+    Checking ground on ALL layers: ['F.Cu', 'B.Cu', 'In1.Cu', 'In2.Cu']
+    Track length: 0.85 mm, samples: 2
+    ✓ No gaps found - ground plane continuous
+
+    --- Checking split plane crossing ---
+    ✓ No split plane crossings
+
+>>> Checking track on net 'Net-(R10-Pad2)', layer F.Cu
+    Start: (135.00, 101.47) mm
+    End: (135.00, 104.90) mm
+    Checking ground on ALL layers: ['F.Cu', 'B.Cu', 'In1.Cu', 'In2.Cu']
+    Track length: 3.43 mm, samples: 6
+    ✓ No gaps found - ground plane continuous
+
+    --- Checking split plane crossing ---
+    ✓ No split plane crossings
+
+>>> Checking track on net 'Net-(R10-Pad2)', layer F.Cu
+    Start: (135.60, 105.50) mm
+    End: (136.99, 105.50) mm
+    Checking ground on ALL layers: ['F.Cu', 'B.Cu', 'In1.Cu', 'In2.Cu']
+    Track length: 1.39 mm, samples: 2
+    ✓ No gaps found - ground plane continuous
+
+    --- Checking split plane crossing ---
+    ✓ No split plane crossings
+
+>>> Checking track on net 'Net-(R10-Pad2)', layer F.Cu
+    Start: (135.00, 104.90) mm
+    End: (135.60, 105.50) mm
+    Checking ground on ALL layers: ['F.Cu', 'B.Cu', 'In1.Cu', 'In2.Cu']
+    Track length: 0.85 mm, samples: 2
+    ✓ No gaps found - ground plane continuous
+
+    --- Checking split plane crossing ---
+    ✓ No split plane crossings
+
+>>> Checking track on net 'Net-(R8-Pad2)', layer F.Cu
+    Start: (123.51, 100.00) mm
+    End: (133.23, 100.00) mm
+    Checking ground on ALL layers: ['F.Cu', 'B.Cu', 'In1.Cu', 'In2.Cu']
+    Track length: 9.72 mm, samples: 19
+    ✓ No gaps found - ground plane continuous
+
+    --- Checking split plane crossing ---
+    ✓ No split plane crossings
+
+>>> Checking track on net '/SPL_N', layer F.Cu
+    Start: (135.00, 100.00) mm
+    End: (135.00, 99.55) mm
+    Checking ground on ALL layers: ['F.Cu', 'B.Cu', 'In1.Cu', 'In2.Cu']
+    Track length: 0.45 mm, samples: 2
+    ✓ No gaps found - ground plane continuous
+
+    --- Checking split plane crossing ---
+    ✓ No split plane crossings
+
+>>> Checking track on net '/SPL_N', layer F.Cu
+    Start: (135.00, 100.00) mm
+    End: (135.00, 100.45) mm
+    Checking ground on ALL layers: ['F.Cu', 'B.Cu', 'In1.Cu', 'In2.Cu']
+    Track length: 0.45 mm, samples: 2
+    ✓ No gaps found - ground plane continuous
+
+    --- Checking split plane crossing ---
+    ✓ No split plane crossings
+
+>>> Checking track on net '/SPL_N', layer F.Cu
+    Start: (134.25, 100.00) mm
+    End: (135.00, 100.00) mm
+    Checking ground on ALL layers: ['F.Cu', 'B.Cu', 'In1.Cu', 'In2.Cu']
+    Track length: 0.75 mm, samples: 2
+    ✓ No gaps found - ground plane continuous
+
+    --- Checking split plane crossing ---
+    ✓ No split plane crossings
+
+=== RETURN VIA CONTINUITY CHECK ===
+Found 0 signal vias, 100 ground vias
+✓ Return via check complete: 0 violations
+
+=== MINIMUM COVERAGE CHECK ===
+Board area: 3004.2 mm²
+  Zone 'GND' on layer 0: 2457.1 mm²
+  Zone 'GND' on layer 2: 2686.3 mm²
+  Zone 'GND' on layer 4: 2697.0 mm²
+  Zone 'GND' on layer 6: 147.7 mm²
+Total ground area: 7988.1 mm²
+Ground coverage: 265.9%
+✓ Coverage OK: 265.9% >= 30.0%
+✓ Coverage check complete: 0 violations
+
+Ground plane check complete: 3 violation(s) found
+
+======================================================================
+STARTING EMI FILTERING CHECK
+======================================================================
+
+=== EMI FILTERING CHECK START ===
+Connector prefix: 'J'
+Filter component prefixes: ['R', 'L', 'FB', 'C', 'D']
+Maximum filter distance: 10.0 mm
+Minimum required filter type: LC
+
+--- Scanning for connectors ---
+Found 3 connector(s) with prefix 'J'
+
+--- Checking connector J2 ---
+Interface type: Unknown
+Found 1 signal pad(s)
+  Checking net 'Net-(J2-In)' on pad 1
+    Found filter: R
+    Topology: Series resistor: R12(R-shunt) → R9(R-series)
+    Distance to first component: 5.98 mm
+    ❌ VIOLATION: Filter type 'R' insufficient (need 'LC')
+
+--- Checking connector J3 ---
+Interface type: Unknown
+Found 1 signal pad(s)
+  Checking net 'Net-(J3-In)' on pad 1
+    ❌ VIOLATION: No EMI filter found within 10.0 mm
+
+--- Checking connector J1 ---
+Interface type: Unknown
+Found 3 signal pad(s)
+  Checking net '/VBAT' on pad 1
+    Found filter: R
+    Topology: Series resistor: R1(R-series)
+    Distance to first component: 1.78 mm
+    ❌ VIOLATION: Filter type 'R' insufficient (need 'LC')
+  Checking net '' on pad MP
+    ❌ VIOLATION: No EMI filter found within 10.0 mm
+  Checking net '' on pad MP
+    ❌ VIOLATION: No EMI filter found within 10.0 mm
+
+=== EMI FILTERING CHECK COMPLETE: 5 violation(s) ===
+
+EMI filtering check complete: 5 violation(s) found
+
+======================================================================
+STARTING CLEARANCE & CREEPAGE CHECK (Phase 1)
+======================================================================
+
+=== CLEARANCE & CREEPAGE CHECK START ===
+Checks enabled: Clearance (air gap) + Creepage (surface path)
+
+--- Standard Parameters ---
+Standard: IEC60664-1
+Overvoltage Category: II
+Pollution Degree: 2
+Material Group: II (for creepage)
+Altitude: 1000m above sea level
+
+--- Parsing Voltage Domains ---
+Found 7 domain(s) in configuration
+
+  Processing domain: MAINS_L (230V)
+    ⚠ No nets assigned to Net Class 'MAINS_L'
+    → Trying pattern matching: ['AC_L', 'MAINS_L', 'L_MAINS', 'LINE']
+    ⚠ No nets matched patterns
+
+  Processing domain: MAINS_N (0V)
+    ⚠ No nets assigned to Net Class 'MAINS_N'
+    → Trying pattern matching: ['AC_N', 'MAINS_N', 'N_MAINS', 'NEUTRAL']
+    ⚠ No nets matched patterns
+
+  Processing domain: HV_8kV (8000V)
+    ⚠ No nets assigned to Net Class 'HV_8kV'
+    → Trying pattern matching: ['8kV', '8000V']
+    ⚠ No nets matched patterns
+
+  Processing domain: HIGH_VOLTAGE_DC (400V)
+    ⚠ No nets assigned to Net Class 'HIGH_VOLTAGE_DC'
+    → Trying pattern matching: ['HV+', 'HV-', 'HVDC', '400V']
+    ⚠ No nets matched patterns
+
+  Processing domain: LOW_VOLTAGE_DC (24V)
+    ⚠ No nets assigned to Net Class 'LOW_VOLTAGE_DC'
+    → Trying pattern matching: ['12V', '24V', '48V', '+12V', '+24V', '+48V']
+    ⚠ No nets matched patterns
+
+  Processing domain: EXTRA_LOW_VOLTAGE (5V)
+    ⚠ No nets assigned to Net Class 'EXTRA_LOW_VOLTAGE'
+    → Trying pattern matching: ['3V3', '5V', '12V', '+3V3', '+5V', 'VCC', 'VDD']
+    ✓ Assigned 3 net(s) via pattern matching
+
+  Processing domain: GROUND (0V)
+    ⚠ No nets assigned to Net Class 'GROUND'
+    → Trying pattern matching: ['GND', 'GROUND', 'PGND', 'AGND', 'DGND', 'CHASSIS', 'PE']
+    ✓ Assigned 1 net(s) via pattern matching
+
+--- Board Net Inventory (configuration reference) ---
+  The following domain(s) found no nets: MAINS_L, MAINS_N, HV_8kV, HIGH_VOLTAGE_DC, LOW_VOLTAGE_DC
+  Add matching substrings to 'net_patterns' in emc_rules.toml
+
+  Assigned nets (4 of 38 total):
+    • /+3V3  → assigned to EXTRA_LOW_VOLTAGE
+    • /VBUS_5V  → assigned to EXTRA_LOW_VOLTAGE
+    • /VCC_DRV  → assigned to EXTRA_LOW_VOLTAGE
+    • GND  → assigned to GROUND
+
+--- Voltage Domain Assignments ---
+
+EXTRA_LOW_VOLTAGE domain (5V RMS):
+  ✓ From patterns: /+3V3, /VBUS_5V, /VCC_DRV
+
+GROUND domain (0V RMS):
+  ✓ From patterns: GND
+
+--- Isolation Requirements Configured ---
+Found 3 specific requirement(s):
+  MAINS_L ↔ EXTRA_LOW_VOLTAGE: reinforced
+    Clearance: 6.0mm, Creepage: 8.0mm
+    (Mains to SELV - Reinforced)
+  HIGH_VOLTAGE_DC ↔ LOW_VOLTAGE_DC: basic
+    Clearance: 4.0mm, Creepage: 5.0mm
+    (HV to LV)
+  MAINS_L ↔ GROUND: basic
+    Clearance: 2.5mm, Creepage: 3.2mm
+    (Mains to Ground)
+
+--- Collecting Pads by Domain ---
+  EXTRA_LOW_VOLTAGE: 16 pad(s)
+  GROUND: 57 pad(s)
+
+--- Checking Between Domains ---
+
+Checking: EXTRA_LOW_VOLTAGE ↔ GROUND
+  Comparing 16 × 57 = 912 pad pair(s)
+    → Using IPC2221 functional spacing (voltage 5.0V < 12V)
+  Actual: 0.11mm, Required: 0.16mm (basic)
+  Nets: /+3V3 ↔ GND
+  ❌ VIOLATION: EXTRA_LOW_VOLTAGE (/+3V3) ↔ GROUND (GND)
+     Actual: 0.11mm, Required: 0.16mm
+
+  --- Checking Creepage (Surface Path) ---
+    Layer: F.Cu
+    Slot detour mode: search box expanded to cover slot barriers
+    Spatial filtering: search box 24.0×25.0mm
+    Slot barrier layer: 'Edge.Cuts' → layer ID 25
+    WARNING: Slot layer 'GM1_2mm_slots.Cuts' → ID -1 (not found on board)
+    Barrier layer IDs to search: {25}
+    Total board drawings scanned: 49
+    Added 9 Edge.Cuts/slot barrier(s) (infinite-creepage boundaries)
+    Obstacle types: {'pad': 17, 'track': 9, 'edge_cut': 9}
+    Built obstacle map (with spatial filtering): 35 obstacles on layer F.Cu
+    Found 35 obstacle(s) on layer
+    Checking 3 closest pad pair(s)...
+      Pair 1/3: approx 25.08mm
+        Straight-line edge-to-edge: 24.53mm ≥ required 0.16mm
+        → Skipping slot analysis (slots can only increase path)
+        → New shortest path: 24.53mm
+      Pair 2/3: approx 25.88mm
+        Straight-line edge-to-edge: 25.33mm ≥ required 0.16mm
+        → Skipping slot analysis (slots can only increase path)
+      Pair 3/3: approx 26.40mm
+        Straight-line edge-to-edge: 25.79mm ≥ required 0.16mm
+        → Skipping slot analysis (slots can only increase path)
+      Actual: 24.53mm, Required: 0.16mm
+      ✓ PASS (creepage)
+      Debug: drew creepage path (2 nodes, 0 waypoints)
+
+--- Creepage Checking Summary ---
+Domain pairs checked for creepage: 1
+
+✅ Layers with successful creepage calculation (1):
+  EXTRA_LOW_VOLTAGE ↔ GROUND on F.Cu: 24.531mm (req: 0.156mm) ✅ PASS
+
+=== CLEARANCE & CREEPAGE CHECK COMPLETE: 1 pair(s) checked, 1 violation(s) ===
+    Clearance violations: 1
+    Creepage violations: 0
+
+Clearance check complete: 1 violation(s) found
+
+======================================================================
+STARTING SIGNAL INTEGRITY CHECK
+======================================================================
+
+=== SIGNAL INTEGRITY CHECK START ===
+
+--- Checking Trace Near Plane Edge ---
+  Net class map: 11 explicit assignments, classes: ['50R', 'HighSpeed']
+Trace near plane edge check: 0 violation(s)
+
+--- Checking Trace Near Board Edge ---
+  Minimum board edge clearance: 5.0mm
+  Critical net classes: ['HighSpeed', 'Clock', 'DDR', 'USB', 'HDMI', '50R']
+  Found 9 board outline polygon(s) from 9 Edge.Cuts drawing(s)
+  ❌ Net-(J2-In) (50R): 2.85mm to board edge (min 5.0mm)
+Trace near board edge check: 1 violation(s)
+
+--- Checking Reference Plane Crossing ---
+  Max stitching via distance: 1.0mm
+  Critical net classes: ['HighSpeed', 'Clock', 'USB', 'HDMI', 'PCIe', 'Ethernet', 'DDR']
+  Found reference planes on 4 layer(s)
+Reference plane crossing check: 0 violation(s)
+
+--- Checking Reference Plane Changing ---
+  Minimum plane overlap: 0.5mm
+  Critical net classes: ['HighSpeed', 'Clock', 'USB', 'HDMI', 'PCIe', 'Ethernet', 'DDR']
+  Found reference planes on 4 layer(s)
+Reference plane changing check: 0 violation(s)
+
+--- Checking Exposed Critical Traces ---
+  ✓ /Q_OUT (50R): 11.4mm exposed on outer layers
+  ✓ /SPL_N (50R): 1.6mm exposed on outer layers
+  ✓ Net-(J2-In) (50R): 9.4mm exposed on outer layers
+  ✓ Net-(J3-In) (50R): 17.2mm exposed on outer layers
+  ✓ Net-(R10-Pad2) (50R): 5.8mm exposed on outer layers
+  ✓ Net-(R8-Pad2) (50R): 9.7mm exposed on outer layers
+Exposed critical traces check: 0 violation(s)
+
+--- Checking Net Length ---
+  Limits: {'HighSpeed': 60.0, 'Clock': 100.0, 'DDR': 80.0, 'USB': 450.0, '50R': 20.0}
+  ✓ /Q_OUT (50R): 11.4mm ≤ 20.0mm
+  ✓ /SPL_N (50R): 1.6mm ≤ 20.0mm
+  ✓ Net-(J2-In) (50R): 9.4mm ≤ 20.0mm
+  ✓ Net-(J3-In) (50R): 17.2mm ≤ 20.0mm
+  ✓ Net-(R10-Pad2) (50R): 5.8mm ≤ 20.0mm
+  ✓ Net-(R8-Pad2) (50R): 9.7mm ≤ 20.0mm
+Net length check: 0 violation(s)
+
+--- Checking Net Stubs ---
+  Analyzing 11 critical net(s)
+  ❌ Net-(R8-Pad2) (50R): BRANCH stub 9.72mm > 1.50mm on F.Cu
+Net stub check: 1 violation(s) (1 total stubs found)
+
+--- Checking Unreferenced Traces ---
+  ❌ /Q_OUT (50R): 12.9mm unreferenced (max 0.5mm)
+  ❌ /SPL_N (50R): 2.5mm unreferenced (max 0.5mm)
+  ❌ Net-(J2-In) (50R): 10.4mm unreferenced (max 0.5mm)
+  ❌ Net-(J3-In) (50R): 18.7mm unreferenced (max 0.5mm)
+  ❌ Net-(R10-Pad2) (50R): 7.2mm unreferenced (max 0.5mm)
+  ❌ Net-(R8-Pad2) (50R): 10.2mm unreferenced (max 0.5mm)
+Unreferenced traces check: 6 violation(s)
+
+--- Checking Unconnected Via Pads ---
+No internal copper layers — skipping (requires multi-layer board)
+
+--- Checking Critical Net Isolation (Single-Ended) ---
+Critical net isolation (SE) check: 0 violation(s)
+
+--- Checking Critical Net Isolation (Differential) ---
+  Differential pairs detected: ['/IN']
+  Analyzing 2 differential pair nets
+Critical net isolation (DP) check: 0 violation(s)
+
+--- Checking Differential Pair Matching ---
+  No differential pairs detected — skipping
+
+--- Checking Differential Running Skew ---
+  Differential pairs detected: ['/IN']
+  Analyzing 1 differential pair(s)
+  ⊘ /IN: too short (0.0mm < 5.0mm) — skipped
+Differential running skew check: 0 violation(s)
+
+--- Checking Controlled Impedance ---
+Impedance targets: {'USB': 90.0, 'HDMI': 100.0, 'DDR': 50.0, 'HighSpeed': 50.0, '50R': 50.0, 'T1S': 50.0, 'T1S_diff': 100.0}
+Tolerance: ±8.0Ω
+Min segment length: 0.5mm
+
+--- Board Stackup ---
+Total layers: 7 (4 copper, 3 dielectric)
+Total thickness: 1.564mm
+Copper finish: ENIG
+
+Copper layers:
+  • F.Cu: 35.000µm
+  • In1.Cu: 15.200µm
+  • In2.Cu: 15.200µm
+  • B.Cu: 35.000µm
+
+Dielectric layers:
+  • FR4: 99.400µm, εr=4.5, loss tan=0.017
+  • FR4: 1265.000µm, εr=4.6, loss tan=0.016
+  • FR4: 99.400µm, εr=4.5, loss tan=0.017
+
+
+Found 11 net(s) for impedance checking:
+  • /IN_P: 50.0Ω (from Net Class 'HighSpeed') - 0 segment(s) total
+  • /PULSE: 50.0Ω (from Net Class 'HighSpeed') - 0 segment(s) total
+  • /PULSE_B: 50.0Ω (from Net Class 'HighSpeed') - 0 segment(s) total
+  • /PULSE_BUF: 50.0Ω (from Net Class 'HighSpeed') - 0 segment(s) total
+  • /Q_OUT: 50.0Ω (from Net Class '50R') - 3 segment(s) total
+  • /SPL_N: 50.0Ω (from Net Class '50R') - 3 segment(s) total
+  • Net-(C3-Pad1): 50.0Ω (from Net Class 'HighSpeed') - 0 segment(s) total
+  • Net-(J2-In): 50.0Ω (from Net Class '50R') - 2 segment(s) total
+  • Net-(J3-In): 50.0Ω (from Net Class '50R') - 3 segment(s) total
+  • Net-(R10-Pad2): 50.0Ω (from Net Class '50R') - 3 segment(s) total
+  • Net-(R8-Pad2): 50.0Ω (from Net Class '50R') - 1 segment(s) total
+  Differential pairs detected: ['/IN']
+  ✓ Net-(J2-In): Z0=51.6Ω (target 50.0Ω) PASS
+  ✓ Net-(J2-In): Z0=51.6Ω (target 50.0Ω) PASS
+  ✓ Net-(J3-In): Z0=51.6Ω (target 50.0Ω) PASS
+  ✓ Net-(J3-In): Z0=51.6Ω (target 50.0Ω) PASS
+  ✓ Net-(J3-In): Z0=51.6Ω (target 50.0Ω) PASS
+  ✓ /Q_OUT: Z0=51.6Ω (target 50.0Ω) PASS
+  ✓ /Q_OUT: Z0=51.6Ω (target 50.0Ω) PASS
+  ✓ /Q_OUT: Z0=51.6Ω (target 50.0Ω) PASS
+  ✓ Net-(R10-Pad2): Z0=51.6Ω (target 50.0Ω) PASS
+  ✓ Net-(R10-Pad2): Z0=51.6Ω (target 50.0Ω) PASS
+  ✓ Net-(R10-Pad2): Z0=51.6Ω (target 50.0Ω) PASS
+  ✓ Net-(R8-Pad2): Z0=51.6Ω (target 50.0Ω) PASS
+  ✓ /SPL_N: Z0=51.6Ω (target 50.0Ω) PASS
+
+Checked 13 segments on controlled impedance nets
+Skipped 2 segment(s):
+  • 2 too short (< 0.5mm)
+Controlled impedance check: 0 violations
+
+=== SIGNAL INTEGRITY CHECK COMPLETE: 8 violations ===
+
+Signal integrity check complete: 8 violation(s) found
+
+======================================================================
+EMC AUDIT COMPLETE: 18 violation(s)
+======================================================================
+report: C:\Users\RWache\OneDrive - Rockwell Automation, Inc\Simulation tools\GitHub\tiny-tdr\kicad_sy58600u\emc\emc_audit_report.txt lines: 508

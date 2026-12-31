@@ -68,9 +68,11 @@ PLACE = {
     "J2": (-HALF_W + SMA_EDGE_OFFSET, 0.0, 270),      # OUT1 (50 ohm terminated), left short wall (user: keep)
     "J3": (0.0, 0.0, 0),         # OUT2 (monopole): VERTICAL SMA 60312102114405 at the EXACT board/enclosure centre (user, 2026-12-31)
     "R12": (-31.0, 0.51, 270),   # 49.9 ohm termination tee on the OUT1 line
-    "R9": (-27.0, 0.0, 180), "R8": (-17.5, 0.0, 180),    # OUT1 arm: node (-15, 0) -> R8 16.9 -> R9 0R -> J2
-    "R7": (-15.0, -2.0, 270),    # Q_OUT -> node (above the node)
-    "R10": (-15.0, 2.0, 270),    # node -> OUT2 arm (below the node)
+    "R9": (-27.0, 0.0, 180), "R8": (-15.0 - 1.1 - 0.825, 0.0, 180),    # OUT1 arm: node (-15, 0) -> R8 16.9 -> R9 0R -> J2
+    # Compact star splitter (R-ELE-10): node N = (SPL_NODE_X, 0); the three node pads sit SPL_PAD_D (vertical arms) / SPL_PAD_DH (R8)
+    # from N, pad edges >= 0.2 mm apart (JLCPCB min 0.1 mm).  Centre = N -/+ (SPL_PAD_D + R0603 pad offset 0.825 mm).
+    "R7": (-15.0, -(0.8 + 0.825), 270),    # Q_OUT -> node (above the node), pin 2 at N - 0.8 mm
+    "R10": (-15.0, 0.8 + 0.825, 270),      # node -> OUT2 arm (below the node), pin 1 at N + 0.8 mm
     "R11": (-12.5, 5.5, 0),      # 0R DC-block option, OUT2 arm; the line then runs along y = 5.5 to x = 0 and up into J3 pad 1
     "U2": (-8.0, -6.0, 180), "R6": (-11.5, -8.0, 180),
     "C3": (-5.0, -4.0, 180), "C4": (-5.0, -8.0, 180), "C5": (-2.5, -6.0, 0),
@@ -244,17 +246,18 @@ class Builder:
         j2 = P("J2", 1)
         self.track("Net-(J2-In)", [(j2[0], j2[1]), P("R12", 1), P("R9", 2)])
         self.track("Net-(R8-Pad2)", [P("R9", 1), P("R8", 2)])
-        # star node (-15, 0): R8 (to J2), R7 above (from Q), R10 below (to J3)
-        self.track("/SPL_N", [P("R8", 1), (-15.0, 0.0), P("R7", 2)])
-        self.track("/SPL_N", [(-15.0, 0.0), P("R10", 1)])
+        # star node (default (-15, 0), board-centre relative): R8 (to J2), R7 above (from Q), R10 below (to J3)
+        nx, ny = getattr(self, "node", (-15.0, 0.0))
+        self.track("/SPL_N", [P("R8", 1), (nx, ny), P("R7", 2)])
+        self.track("/SPL_N", [(nx, ny), P("R10", 1)])
         # OUT2 arm: R10.2 down to y = 5.5, R11, then along y = 5.5 to x = 0 and up into the centre SMA pad 1
         r11a, r11b = P("R11", 1), P("R11", 2)
-        self.track("Net-(R10-Pad2)", [P("R10", 2), (-15.0, r11a[1]), r11a])
+        self.track("Net-(R10-Pad2)", [P("R10", 2), (P("R10", 2)[0], r11a[1]), r11a])
         j3 = P("J3", 1)
         self.track("Net-(J3-In)", [r11b, (j3[0], r11b[1]), (j3[0], j3[1])])
         # Q_OUT: U2.7 west along its pad row, then down to R7.1
         q = P("U2", 7)
-        self.track("/Q_OUT", [q, (-15.0, q[1]), P("R7", 1)])
+        self.track("/Q_OUT", [q, (P("R7", 1)[0], q[1]), P("R7", 1)])
 
     def annotate(self):
         """Title block (same as the schematic) and the descriptive layer: ONLY F.SilkS is used (user rule 2026-12-31).
@@ -289,7 +292,43 @@ class Builder:
                     if g.GetLayer() == pcbnew.B_SilkS:
                         fp.Remove(g)
 
+    def antipads(self):
+        """Antipads (copper-pour keepouts) in L2 (In1_Cu, GND) under the splitter resistors R7/R8/R10 (requirement R-ELE-10).
+
+        Why: a 0603 pad (0.8 x 0.95 mm) over L2 at ~0.1 mm (prepreg 3313, Dk ~4.1 [?]) is ~0.25-0.35 pF; the node with three
+        pads ~0.6-1 pF = 26 ohm / 13 ohm at 20 GHz, which destroys S11.  Removing L2 under the pads moves the reference to L3
+        (~1.2 mm away, ~0.03 pF/pad).  One rectangle per resistor = its two pads + ANTIPAD_MARGIN; the 50 ohm lines
+        keep their L2 reference outside the rectangles.  Rule areas forbid only zone fill (no tracks/vias/pads rules).
+        Size/shape to be tuned in HFSS (R-SIM-4): [?].
+        """
+        ANTIPAD_MARGIN = 0.15   # mm, copper-free border around the pads on L2 (arbitrary start value; tune in HFSS)
+        for ref in ("R7", "R8", "R10"):
+            fp = self.b.FindFootprintByReference(ref)
+            xs, ys = [], []
+            for pad in fp.Pads():
+                bb = pad.GetBoundingBox()
+                xs += [bb.GetLeft(), bb.GetRight()]
+                ys += [bb.GetTop(), bb.GetBottom()]
+            m = mm(ANTIPAD_MARGIN)
+            z = pcbnew.ZONE(self.b)
+            z.SetIsRuleArea(True)
+            z.SetLayer(pcbnew.In1_Cu)
+            z.SetZoneName("ANTIPAD_" + ref)
+            for name in ("SetDoNotAllowZoneFills", "SetDoNotAllowCopperPour"):
+                if hasattr(z, name):
+                    getattr(z, name)(True)
+                    break
+            z.SetDoNotAllowTracks(False)
+            z.SetDoNotAllowVias(False)
+            z.SetDoNotAllowPads(False)
+            ol = z.Outline()
+            ol.NewOutline()
+            for x, y in ((min(xs) - m, min(ys) - m), (max(xs) + m, min(ys) - m), (max(xs) + m, max(ys) + m), (min(xs) - m, max(ys) + m)):
+                ol.Append(x, y)
+            self.b.Add(z)
+
     def zones(self):
+        self.antipads()
         self.pour(pcbnew.F_Cu, "GND_F", GND_ZONE_CLEARANCE)
         self.pour(pcbnew.In1_Cu, "GND_In1", OTHER_CLEARANCE)
         self.pour(pcbnew.In2_Cu, "GND_In2", OTHER_CLEARANCE)
@@ -356,6 +395,10 @@ def audit(path):
 def settings_files():
     """Copy the JLCPCB design rules and merge the AD8317 project settings."""
     shutil.copy(os.path.join(AD8317_DIR, "ad8317_powermeter.kicad_dru"), os.path.join(PROJ, NAME + ".kicad_dru"))
+    # RF routing rules of this project (CPWG, no vias in the RF path, HighSpeed): appended to the JLCPCB base rules
+    with open(os.path.join(PROJ, "rf_rules.kicad_dru.part"), encoding="utf-8") as f_part, \
+            open(os.path.join(PROJ, NAME + ".kicad_dru"), "a", encoding="utf-8") as f_dru:
+        f_dru.write(f_part.read())
     src = json.load(open(os.path.join(AD8317_DIR, "ad8317_powermeter.kicad_pro"), encoding="utf-8"))
     dst_path = os.path.join(PROJ, NAME + ".kicad_pro")
     dst = json.load(open(dst_path, encoding="utf-8")) if os.path.exists(dst_path) else {}
