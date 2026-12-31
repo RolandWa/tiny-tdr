@@ -1,0 +1,37 @@
+{
+ "margin_1.0": {
+  "parts": {
+   "U2_VCC|2u2_0201_MUR": 3,
+   "U3_VCC|2u2_0201_MUR": 3
+  },
+  "count": 6,
+  "worst_ratio": 1.069496966427436
+ },
+ "margin_1.2": {
+  "parts": {
+   "U2_VCC|2u2_0201_MUR": 4,
+   "U3_VCC|2u2_0201_MUR": 4
+  },
+  "count": 8,
+  "worst_ratio": 0.9872989381630872
+ },
+ "margin_1.3": {
+  "parts": {
+   "U2_VCC|2u2_0201_MUR": 4,
+   "U3_VCC|2u2_0201_MUR": 4
+  },
+  "count": 8,
+  "worst_ratio": 1.069573849676678
+ },
+ "margin_1.5": {
+  "parts": {
+   "U2_VCC|2u2_0201_MUR": 5,
+   "U3_VCC|2u2_0201_MUR": 5
+  },
+  "count": 10,
+  "worst_ratio": 1.0027794759640194
+ },
+ "ESL +0.1 nH": 1.64639080342784,
+ "ESL +0.2 nH": 2.2372296148901722,
+ "derating x0.35": 0.9872817811352975
+}

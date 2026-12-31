@@ -1,0 +1,27 @@
+case,pin,version,spike,peak_mV,budget_mV,limit_mV
+tranA_1kHz_100ns,U2 pin (U2 + U3 current),base (as built),raw 110 mA / 0.15 ns spike,118.66883386325148,66,55
+tranA_1kHz_100ns,U3 pin (U3 + U2 current),base (as built),raw 110 mA / 0.15 ns spike,1716.449145630732,66,55
+tranA_1kHz_100ns,U2 pin (U2 + U3 current),base (as built),spike low-passed at 0.81 GHz (IBIS edge) [sensitivity],97.51855537272729,66,55
+tranA_1kHz_100ns,U3 pin (U3 + U2 current),base (as built),spike low-passed at 0.81 GHz (IBIS edge) [sensitivity],180.15268746615263,66,55
+tranA_1kHz_100ns,U2 pin (U2 + U3 current),final (added caps),raw 110 mA / 0.15 ns spike,11.576993739099422,66,55
+tranA_1kHz_100ns,U3 pin (U3 + U2 current),final (added caps),raw 110 mA / 0.15 ns spike,336.22084011546315,66,55
+tranA_1kHz_100ns,U2 pin (U2 + U3 current),final (added caps),spike low-passed at 0.81 GHz (IBIS edge) [sensitivity],11.46200998248423,66,55
+tranA_1kHz_100ns,U3 pin (U3 + U2 current),final (added caps),spike low-passed at 0.81 GHz (IBIS edge) [sensitivity],16.708833871453834,66,55
+tranB_20MHz,U2 pin (U2 + U3 current),base (as built),raw 110 mA / 0.15 ns spike,123.44216587128959,66,55
+tranB_20MHz,U3 pin (U3 + U2 current),base (as built),raw 110 mA / 0.15 ns spike,1745.0524870931672,66,55
+tranB_20MHz,U2 pin (U2 + U3 current),base (as built),spike low-passed at 0.81 GHz (IBIS edge) [sensitivity],100.13790984545012,66,55
+tranB_20MHz,U3 pin (U3 + U2 current),base (as built),spike low-passed at 0.81 GHz (IBIS edge) [sensitivity],185.85598988518694,66,55
+tranB_20MHz,U2 pin (U2 + U3 current),final (added caps),raw 110 mA / 0.15 ns spike,15.48019965476184,66,55
+tranB_20MHz,U3 pin (U3 + U2 current),final (added caps),raw 110 mA / 0.15 ns spike,392.9273374183496,66,55
+tranB_20MHz,U2 pin (U2 + U3 current),final (added caps),spike low-passed at 0.81 GHz (IBIS edge) [sensitivity],15.380189571076578,66,55
+tranB_20MHz,U3 pin (U3 + U2 current),final (added caps),spike low-passed at 0.81 GHz (IBIS edge) [sensitivity],20.50037651355932,66,55
+wifi burst 300 us,3V3 802.11b,base (as built),,21.21014635989491,66.0,55.0
+wifi burst 300 us,3V3 802.11b,final (added caps),,16.64619977027641,66.0,55.0
+wifi burst 300 us,3V3 802.11n typ,base (as built),,17.274930525826356,66.0,55.0
+wifi burst 300 us,3V3 802.11n typ,final (added caps),,13.55775390094841,66.0,55.0
+wifi burst 300 us,3V3 802.11g typ,base (as built),,17.875217686955462,66.0,55.0
+wifi burst 300 us,3V3 802.11g typ,final (added caps),,14.028872762371316,66.0,55.0
+wifi burst 300 us,VBAT 802.11b,base (as built),,816.7380056276565,74.0,61.66666666666667
+wifi burst 300 us,VBAT 802.11b,final (added caps),,55.209153024609215,74.0,61.66666666666667
+wifi burst 300 us,VBAT 802.11n typ,base (as built),,665.2048536401387,74.0,61.66666666666667
+wifi burst 300 us,VBAT 802.11n typ,final (added caps),,44.9659453879679,74.0,61.66666666666667

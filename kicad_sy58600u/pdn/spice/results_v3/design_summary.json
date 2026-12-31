@@ -1,0 +1,933 @@
+{
+ "f_points": 472,
+ "budget": 0.02,
+ "margin": 1.2,
+ "V": {
+  "VCC_DRV": 3.3,
+  "+3V3": 3.3,
+  "VBAT": 3.7
+ },
+ "battery": {
+  "r": 0.15,
+  "l": 1e-07
+ },
+ "module_caps": false,
+ "ztarget": [
+  {
+   "probe": "U2_VCC",
+   "band": "enable step 65 mA",
+   "f_lo": 10000.0,
+   "f_hi": 1000000.0,
+   "dI_A": 0.065,
+   "V": 3.3,
+   "ripple_mV": 66.0,
+   "Zt": 1.0153846153846153,
+   "Zt_over_margin": 0.8461538461538461
+  },
+  {
+   "probe": "U2_VCC",
+   "band": "U2 switching + U3 spike",
+   "f_lo": 1000000.0,
+   "f_hi": 2333333333.333333,
+   "dI_A": 0.126,
+   "V": 3.3,
+   "ripple_mV": 66.0,
+   "Zt": 0.5238095238095238,
+   "Zt_over_margin": 0.43650793650793657
+  },
+  {
+   "probe": "U2_VCC",
+   "band": "U2 edges 16 mA",
+   "f_lo": 2333333333.333333,
+   "f_hi": 8750000000.0,
+   "dI_A": 0.016,
+   "V": 3.3,
+   "ripple_mV": 66.0,
+   "Zt": 4.125,
+   "Zt_over_margin": 3.4375
+  },
+  {
+   "probe": "U3_VCC",
+   "band": "low-frequency (enable step 65 mA)",
+   "f_lo": 10000.0,
+   "f_hi": 1000000.0,
+   "dI_A": 0.065,
+   "V": 3.3,
+   "ripple_mV": 66.0,
+   "Zt": 1.0153846153846153,
+   "Zt_over_margin": 0.8461538461538461
+  },
+  {
+   "probe": "U3_VCC",
+   "band": "U3 spike 110 mA + U2 16 mA",
+   "f_lo": 1000000.0,
+   "f_hi": 2333333333.333333,
+   "dI_A": 0.126,
+   "V": 3.3,
+   "ripple_mV": 66.0,
+   "Zt": 0.5238095238095238,
+   "Zt_over_margin": 0.43650793650793657
+  },
+  {
+   "probe": "U1_3V3",
+   "band": "Wi-Fi 802.11b burst 318 mA",
+   "f_lo": 10000.0,
+   "f_hi": 3500000.0,
+   "dI_A": 0.318,
+   "V": 3.3,
+   "ripple_mV": 66.0,
+   "Zt": 0.20754716981132076,
+   "Zt_over_margin": 0.1729559748427673
+  },
+  {
+   "probe": "U1_3V3",
+   "band": "digital 20 mA",
+   "f_lo": 3500000.0,
+   "f_hi": 350000000.0,
+   "dI_A": 0.02,
+   "V": 3.3,
+   "ripple_mV": 66.0,
+   "Zt": 3.3000000000000003,
+   "Zt_over_margin": 2.7500000000000004
+  },
+  {
+   "probe": "U1_VBAT",
+   "band": "Wi-Fi 802.11b burst via BAT 318 mA",
+   "f_lo": 10000.0,
+   "f_hi": 1000000.0,
+   "dI_A": 0.318,
+   "V": 3.7,
+   "ripple_mV": 74.0,
+   "Zt": 0.2327044025157233,
+   "Zt_over_margin": 0.1939203354297694
+  }
+ ],
+ "base_ratio": {
+  "U2_VCC|enable step 65 mA": 0.9703281648811675,
+  "U2_VCC|U2 switching + U3 spike": 35.831527487627156,
+  "U2_VCC|U2 edges 16 mA": 89.1222248859372,
+  "U3_VCC|low-frequency (enable step 65 mA)": 0.9694224944395019,
+  "U3_VCC|U3 spike 110 mA + U2 16 mA": 44.83187715056838,
+  "U1_3V3|Wi-Fi 802.11b burst 318 mA": 0.46094843271026703,
+  "U1_3V3|digital 20 mA": 2.7233266449248545,
+  "U1_VBAT|Wi-Fi 802.11b burst via BAT 318 mA": 3.4684238582327542
+ },
+ "vcc_alt": {
+  "noiso": {
+   "ratio": 0.9872989381630872,
+   "hist": [
+    [
+     "U2_VCC",
+     "2u2_0201_MUR",
+     0.2815,
+     40.017
+    ],
+    [
+     "U3_VCC",
+     "2u2_0201_MUR",
+     0.1186,
+     3.497
+    ],
+    [
+     "U2_VCC",
+     "2u2_0201_MUR",
+     0.0532,
+     3.206
+    ],
+    [
+     "U3_VCC",
+     "2u2_0201_MUR",
+     0.0212,
+     1.833
+    ],
+    [
+     "U3_VCC",
+     "2u2_0201_MUR",
+     0.0114,
+     1.697
+    ],
+    [
+     "U2_VCC",
+     "2u2_0201_MUR",
+     0.0032,
+     1.283
+    ],
+    [
+     "U3_VCC",
+     "2u2_0201_MUR",
+     0.0012,
+     1.215
+    ],
+    [
+     "U2_VCC",
+     "2u2_0201_MUR",
+     0.0,
+     0.987
+    ]
+   ]
+  }
+ },
+ "ztarget_noiso": [
+  {
+   "probe": "U2_VCC",
+   "band": "enable step 65 mA",
+   "f_lo": 10000.0,
+   "f_hi": 1000000.0,
+   "dI_A": 0.065,
+   "Zt": 1.0153846153846153
+  },
+  {
+   "probe": "U2_VCC",
+   "band": "U2 switching + U3 spike",
+   "f_lo": 1000000.0,
+   "f_hi": 2333333333.333333,
+   "dI_A": 0.126,
+   "Zt": 0.5238095238095238
+  },
+  {
+   "probe": "U2_VCC",
+   "band": "U2 edges 16 mA",
+   "f_lo": 2333333333.333333,
+   "f_hi": 8750000000.0,
+   "dI_A": 0.016,
+   "Zt": 4.125
+  },
+  {
+   "probe": "U3_VCC",
+   "band": "low-frequency (enable step 65 mA)",
+   "f_lo": 10000.0,
+   "f_hi": 1000000.0,
+   "dI_A": 0.065,
+   "Zt": 1.0153846153846153
+  },
+  {
+   "probe": "U3_VCC",
+   "band": "U3 spike 110 mA + U2 16 mA",
+   "f_lo": 1000000.0,
+   "f_hi": 2333333333.333333,
+   "dI_A": 0.126,
+   "Zt": 0.5238095238095238
+  },
+  {
+   "probe": "U1_3V3",
+   "band": "Wi-Fi 802.11b burst 318 mA",
+   "f_lo": 10000.0,
+   "f_hi": 3500000.0,
+   "dI_A": 0.318,
+   "Zt": 0.20754716981132076
+  },
+  {
+   "probe": "U1_3V3",
+   "band": "digital 20 mA",
+   "f_lo": 3500000.0,
+   "f_hi": 350000000.0,
+   "dI_A": 0.02,
+   "Zt": 3.3000000000000003
+  },
+  {
+   "probe": "U1_VBAT",
+   "band": "Wi-Fi 802.11b burst via BAT 318 mA",
+   "f_lo": 10000.0,
+   "f_hi": 1000000.0,
+   "dI_A": 0.318,
+   "Zt": 0.2327044025157233
+  }
+ ],
+ "ztarget_iso": [
+  {
+   "probe": "U2_VCC",
+   "band": "enable step 65 mA",
+   "f_lo": 10000.0,
+   "f_hi": 1000000.0,
+   "dI_A": 0.065,
+   "Zt": 1.0153846153846153
+  },
+  {
+   "probe": "U2_VCC",
+   "band": "U2 switching",
+   "f_lo": 1000000.0,
+   "f_hi": 2333333333.333333,
+   "dI_A": 0.016,
+   "Zt": 4.125
+  },
+  {
+   "probe": "U2_VCC",
+   "band": "U2 edges 16 mA",
+   "f_lo": 2333333333.333333,
+   "f_hi": 8750000000.0,
+   "dI_A": 0.016,
+   "Zt": 4.125
+  },
+  {
+   "probe": "U3_VCC",
+   "band": "low-frequency (plateau 14 mA)",
+   "f_lo": 10000.0,
+   "f_hi": 1000000.0,
+   "dI_A": 0.014,
+   "Zt": 4.714285714285714
+  },
+  {
+   "probe": "U3_VCC",
+   "band": "U3 spike 110 mA",
+   "f_lo": 1000000.0,
+   "f_hi": 2333333333.333333,
+   "dI_A": 0.11,
+   "Zt": 0.6
+  },
+  {
+   "probe": "U1_3V3",
+   "band": "Wi-Fi 802.11b burst 318 mA",
+   "f_lo": 10000.0,
+   "f_hi": 3500000.0,
+   "dI_A": 0.318,
+   "Zt": 0.20754716981132076
+  },
+  {
+   "probe": "U1_3V3",
+   "band": "digital 20 mA",
+   "f_lo": 3500000.0,
+   "f_hi": 350000000.0,
+   "dI_A": 0.02,
+   "Zt": 3.3000000000000003
+  },
+  {
+   "probe": "U1_VBAT",
+   "band": "Wi-Fi 802.11b burst via BAT 318 mA",
+   "f_lo": 10000.0,
+   "f_hi": 1000000.0,
+   "dI_A": 0.318,
+   "Zt": 0.2327044025157233
+  }
+ ],
+ "vcc_isolated": false,
+ "hist": {
+  "VBAT": [
+   [
+    "U1_VBAT",
+    "22u_0805_X5R",
+    0.0,
+    0.856
+   ]
+  ],
+  "+3V3": [
+   [
+    "U1_3V3",
+    "22u_0805_X5R",
+    0.0,
+    0.811
+   ]
+  ],
+  "VCC_DRV": [
+   [
+    "U2_VCC",
+    "2u2_0201_MUR",
+    0.2815,
+    40.017
+   ],
+   [
+    "U3_VCC",
+    "2u2_0201_MUR",
+    0.1186,
+    3.497
+   ],
+   [
+    "U2_VCC",
+    "2u2_0201_MUR",
+    0.0532,
+    3.206
+   ],
+   [
+    "U3_VCC",
+    "2u2_0201_MUR",
+    0.0212,
+    1.833
+   ],
+   [
+    "U3_VCC",
+    "2u2_0201_MUR",
+    0.0114,
+    1.697
+   ],
+   [
+    "U2_VCC",
+    "2u2_0201_MUR",
+    0.0032,
+    1.283
+   ],
+   [
+    "U3_VCC",
+    "2u2_0201_MUR",
+    0.0012,
+    1.215
+   ],
+   [
+    "U2_VCC",
+    "2u2_0201_MUR",
+    0.0,
+    0.987
+   ]
+  ]
+ },
+ "band_check": [
+  {
+   "probe": "U2_VCC",
+   "band": "enable step 65 mA",
+   "f_lo_Hz": 10000.0,
+   "f_hi_Hz": 1000000.0,
+   "Zt_ohm": 1.0153846153846153,
+   "Zt_over_1p2_ohm": 0.8461538461538461,
+   "base_max_ohm": 0.8210469087456033,
+   "base_pass": true,
+   "final_max_ohm": 0.5043299825058081,
+   "f_at_max_Hz": 22387.2113856834,
+   "final_pass_1p2": true,
+   "final_pass_1p0": true,
+   "f_pass_limit_Hz": null
+  },
+  {
+   "probe": "U2_VCC",
+   "band": "U2 switching + U3 spike",
+   "f_lo_Hz": 1000000.0,
+   "f_hi_Hz": 2333333333.333333,
+   "Zt_ohm": 0.5238095238095238,
+   "Zt_over_1p2_ohm": 0.43650793650793657,
+   "base_max_ohm": 15.640746125551539,
+   "base_pass": false,
+   "final_max_ohm": 0.4130864419513315,
+   "f_at_max_Hz": 2290867652.7677727,
+   "final_pass_1p2": true,
+   "final_pass_1p0": true,
+   "f_pass_limit_Hz": null
+  },
+  {
+   "probe": "U2_VCC",
+   "band": "U2 edges 16 mA",
+   "f_lo_Hz": 2333333333.333333,
+   "f_hi_Hz": 8750000000.0,
+   "Zt_ohm": 4.125,
+   "Zt_over_1p2_ohm": 3.4375,
+   "base_max_ohm": 306.3576480454091,
+   "base_pass": false,
+   "final_max_ohm": 1.679156031028841,
+   "f_at_max_Hz": 8709635899.560806,
+   "final_pass_1p2": true,
+   "final_pass_1p0": true,
+   "f_pass_limit_Hz": null
+  },
+  {
+   "probe": "U3_VCC",
+   "band": "low-frequency (enable step 65 mA)",
+   "f_lo_Hz": 10000.0,
+   "f_hi_Hz": 1000000.0,
+   "Zt_ohm": 1.0153846153846153,
+   "Zt_over_1p2_ohm": 0.8461538461538461,
+   "base_max_ohm": 0.8202805722180401,
+   "base_pass": true,
+   "final_max_ohm": 0.5034063840182595,
+   "f_at_max_Hz": 22387.2113856834,
+   "final_pass_1p2": true,
+   "final_pass_1p0": true,
+   "f_pass_limit_Hz": null
+  },
+  {
+   "probe": "U3_VCC",
+   "band": "U3 spike 110 mA + U2 16 mA",
+   "f_lo_Hz": 1000000.0,
+   "f_hi_Hz": 2333333333.333333,
+   "Zt_ohm": 0.5238095238095238,
+   "Zt_over_1p2_ohm": 0.43650793650793657,
+   "base_max_ohm": 19.569470184771916,
+   "base_pass": false,
+   "final_max_ohm": 0.4309637710764361,
+   "f_at_max_Hz": 2290867652.7677727,
+   "final_pass_1p2": true,
+   "final_pass_1p0": true,
+   "f_pass_limit_Hz": null
+  },
+  {
+   "probe": "U1_3V3",
+   "band": "Wi-Fi 802.11b burst 318 mA",
+   "f_lo_Hz": 10000.0,
+   "f_hi_Hz": 3500000.0,
+   "Zt_ohm": 0.20754716981132076,
+   "Zt_over_1p2_ohm": 0.1729559748427673,
+   "base_max_ohm": 0.07972378553164997,
+   "base_pass": true,
+   "final_max_ohm": 0.05180285561763606,
+   "f_at_max_Hz": 158489.3192461114,
+   "final_pass_1p2": true,
+   "final_pass_1p0": true,
+   "f_pass_limit_Hz": null
+  },
+  {
+   "probe": "U1_3V3",
+   "band": "digital 20 mA",
+   "f_lo_Hz": 3500000.0,
+   "f_hi_Hz": 350000000.0,
+   "Zt_ohm": 3.3000000000000003,
+   "Zt_over_1p2_ohm": 2.7500000000000004,
+   "base_max_ohm": 7.489148273543351,
+   "base_pass": false,
+   "final_max_ohm": 2.2302412862558665,
+   "f_at_max_Hz": 144543977.0745928,
+   "final_pass_1p2": true,
+   "final_pass_1p0": true,
+   "f_pass_limit_Hz": null
+  },
+  {
+   "probe": "U1_VBAT",
+   "band": "Wi-Fi 802.11b burst via BAT 318 mA",
+   "f_lo_Hz": 10000.0,
+   "f_hi_Hz": 1000000.0,
+   "Zt_ohm": 0.2327044025157233,
+   "Zt_over_1p2_ohm": 0.1939203354297694,
+   "base_max_ohm": 0.6725979180011107,
+   "base_pass": false,
+   "final_max_ohm": 0.1659860159072188,
+   "f_at_max_Hz": 10000.0,
+   "final_pass_1p2": true,
+   "final_pass_1p0": true,
+   "f_pass_limit_Hz": null
+  }
+ ],
+ "bom": [
+  {
+   "ref": "C11",
+   "model": "22u_0805_X5R",
+   "description": "22 uF 0805 X5R 6.3 V, 9 uF after DC-bias [?]",
+   "net": "+3V3",
+   "near_pin": "U1.12",
+   "note": ""
+  },
+  {
+   "ref": "C12",
+   "model": "22u_0805_X5R",
+   "description": "22 uF 0805 X5R 6.3 V, 9 uF after DC-bias [?]",
+   "net": "VBAT",
+   "near_pin": "U1.15",
+   "note": ""
+  },
+  {
+   "ref": "C13",
+   "model": "2u2_0201_MUR",
+   "description": "Murata GRM033R61A225ME47 2.2 uF 0201 X5R 10 V, S2P measured (DC 0 V), C derated x0.5 at 3.3 V [?]",
+   "net": "VCC_DRV",
+   "near_pin": "U2.8",
+   "note": ""
+  },
+  {
+   "ref": "C14",
+   "model": "2u2_0201_MUR",
+   "description": "Murata GRM033R61A225ME47 2.2 uF 0201 X5R 10 V, S2P measured (DC 0 V), C derated x0.5 at 3.3 V [?]",
+   "net": "VCC_DRV",
+   "near_pin": "U2.8",
+   "note": ""
+  },
+  {
+   "ref": "C15",
+   "model": "2u2_0201_MUR",
+   "description": "Murata GRM033R61A225ME47 2.2 uF 0201 X5R 10 V, S2P measured (DC 0 V), C derated x0.5 at 3.3 V [?]",
+   "net": "VCC_DRV",
+   "near_pin": "U2.8",
+   "note": ""
+  },
+  {
+   "ref": "C16",
+   "model": "2u2_0201_MUR",
+   "description": "Murata GRM033R61A225ME47 2.2 uF 0201 X5R 10 V, S2P measured (DC 0 V), C derated x0.5 at 3.3 V [?]",
+   "net": "VCC_DRV",
+   "near_pin": "U2.8",
+   "note": ""
+  },
+  {
+   "ref": "C17",
+   "model": "2u2_0201_MUR",
+   "description": "Murata GRM033R61A225ME47 2.2 uF 0201 X5R 10 V, S2P measured (DC 0 V), C derated x0.5 at 3.3 V [?]",
+   "net": "VCC_DRV",
+   "near_pin": "U3.5 (plane node)",
+   "note": ""
+  },
+  {
+   "ref": "C18",
+   "model": "2u2_0201_MUR",
+   "description": "Murata GRM033R61A225ME47 2.2 uF 0201 X5R 10 V, S2P measured (DC 0 V), C derated x0.5 at 3.3 V [?]",
+   "net": "VCC_DRV",
+   "near_pin": "U3.5 (plane node)",
+   "note": ""
+  },
+  {
+   "ref": "C19",
+   "model": "2u2_0201_MUR",
+   "description": "Murata GRM033R61A225ME47 2.2 uF 0201 X5R 10 V, S2P measured (DC 0 V), C derated x0.5 at 3.3 V [?]",
+   "net": "VCC_DRV",
+   "near_pin": "U3.5 (plane node)",
+   "note": ""
+  },
+  {
+   "ref": "C20",
+   "model": "2u2_0201_MUR",
+   "description": "Murata GRM033R61A225ME47 2.2 uF 0201 X5R 10 V, S2P measured (DC 0 V), C derated x0.5 at 3.3 V [?]",
+   "net": "VCC_DRV",
+   "near_pin": "U3.5 (plane node)",
+   "note": ""
+  }
+ ],
+ "z_key_Hz": [
+  1000000.0,
+  10000000.0,
+  100000000.0,
+  500000000.0,
+  1000000000.0,
+  2000000000.0
+ ],
+ "z_key_final": {
+  "U2_VCC": [
+   0.011591365801555608,
+   0.00251233656133663,
+   0.025060550485108378,
+   0.10783022841327752,
+   0.20747566727507938,
+   0.36119874980954386
+  ],
+  "U3_VCC": [
+   0.012189371293620214,
+   0.0025077639768444483,
+   0.02678187857632014,
+   0.11130249805431576,
+   0.21101867095317492,
+   0.37880966603029353
+  ],
+  "U1_3V3": [
+   0.009027611243624282,
+   0.03318582398025927,
+   0.3888408485756768,
+   1.3960117514191186,
+   2.8081841993375183,
+   4.917481559740401
+  ],
+  "U1_VBAT": [
+   0.012631537538038546,
+   0.06073865183774142,
+   0.6757328050662322,
+   1.6749252218056014,
+   7.793933401650098,
+   0.922435910910779
+  ],
+  "X_U2_U3": [
+   0.014690495782306428,
+   6.878823756046402e-05,
+   0.0003923225528570824,
+   0.0019270415102566525,
+   0.008080430442832237,
+   0.005739451692597482
+  ]
+ },
+ "z_key_base": {
+  "U2_VCC": [
+   0.0246525253637264,
+   0.2147351199151751,
+   0.16993702066140892,
+   1.0844094041509111,
+   5.132320921627396,
+   2.9282361200675533
+  ],
+  "U3_VCC": [
+   0.026837377361869728,
+   0.08626731262394878,
+   0.2954208021659952,
+   1.5584890155880486,
+   6.811127659664124,
+   4.649490430204227
+  ],
+  "U1_3V3": [
+   0.03154624441679527,
+   0.0721000516711605,
+   1.0197433855872868,
+   2.513005748265507,
+   4.991137687727827,
+   8.362405953947597
+  ],
+  "U1_VBAT": [
+   0.6725979180011107,
+   7.023094191941011,
+   8.917735032828631,
+   3.5863405946252316,
+   30.6940723221289,
+   0.7346039660339132
+  ],
+  "X_U2_U3": [
+   0.027555542519564085,
+   0.14942220556701621,
+   0.028872042711650354,
+   0.2605347081028164,
+   3.8143798353039813,
+   0.5576848986757932
+  ]
+ },
+ "sensitivity_ratio_to_limit": {
+  "final_battery_ESR0.2": {
+   "U2_VCC|enable step 65 mA": 0.59602634297738,
+   "U2_VCC|U2 switching + U3 spike": 0.9463434851972882,
+   "U2_VCC|U2 edges 16 mA": 0.488481754481114,
+   "U3_VCC|low-frequency (enable step 65 mA)": 0.5949348174272294,
+   "U3_VCC|U3 spike 110 mA + U2 16 mA": 0.987298821010844,
+   "U1_3V3|Wi-Fi 802.11b burst 318 mA": 0.29951469257628965,
+   "U1_3V3|digital 20 mA": 0.810996788261573,
+   "U1_VBAT|Wi-Fi 802.11b burst via BAT 318 mA": 1.1099176305029552
+  },
+  "final_with_module_caps": {
+   "U2_VCC|enable step 65 mA": 0.5941463244357607,
+   "U2_VCC|U2 switching + U3 spike": 0.9463435448374401,
+   "U2_VCC|U2 edges 16 mA": 0.4884809205185728,
+   "U3_VCC|low-frequency (enable step 65 mA)": 0.5930552902314957,
+   "U3_VCC|U3 spike 110 mA + U2 16 mA": 0.9872969505054129,
+   "U1_3V3|Wi-Fi 802.11b burst 318 mA": 0.28498202242145926,
+   "U1_3V3|digital 20 mA": 0.045472117729333184,
+   "U1_VBAT|Wi-Fi 802.11b burst via BAT 318 mA": 0.8554071994294601
+  }
+ },
+ "time_domain": [
+  {
+   "case": "tranA_1kHz_100ns",
+   "pin": "U2 pin (U2 + U3 current)",
+   "version": "base (as built)",
+   "spike": "raw 110 mA / 0.15 ns spike",
+   "peak_mV": 118.66883386325148,
+   "budget_mV": 66,
+   "limit_mV": 55
+  },
+  {
+   "case": "tranA_1kHz_100ns",
+   "pin": "U3 pin (U3 + U2 current)",
+   "version": "base (as built)",
+   "spike": "raw 110 mA / 0.15 ns spike",
+   "peak_mV": 1716.449145630732,
+   "budget_mV": 66,
+   "limit_mV": 55
+  },
+  {
+   "case": "tranA_1kHz_100ns",
+   "pin": "U2 pin (U2 + U3 current)",
+   "version": "base (as built)",
+   "spike": "spike low-passed at 0.81 GHz (IBIS edge) [sensitivity]",
+   "peak_mV": 97.51855537272729,
+   "budget_mV": 66,
+   "limit_mV": 55
+  },
+  {
+   "case": "tranA_1kHz_100ns",
+   "pin": "U3 pin (U3 + U2 current)",
+   "version": "base (as built)",
+   "spike": "spike low-passed at 0.81 GHz (IBIS edge) [sensitivity]",
+   "peak_mV": 180.15268746615263,
+   "budget_mV": 66,
+   "limit_mV": 55
+  },
+  {
+   "case": "tranA_1kHz_100ns",
+   "pin": "U2 pin (U2 + U3 current)",
+   "version": "final (added caps)",
+   "spike": "raw 110 mA / 0.15 ns spike",
+   "peak_mV": 11.576993739099422,
+   "budget_mV": 66,
+   "limit_mV": 55
+  },
+  {
+   "case": "tranA_1kHz_100ns",
+   "pin": "U3 pin (U3 + U2 current)",
+   "version": "final (added caps)",
+   "spike": "raw 110 mA / 0.15 ns spike",
+   "peak_mV": 336.22084011546315,
+   "budget_mV": 66,
+   "limit_mV": 55
+  },
+  {
+   "case": "tranA_1kHz_100ns",
+   "pin": "U2 pin (U2 + U3 current)",
+   "version": "final (added caps)",
+   "spike": "spike low-passed at 0.81 GHz (IBIS edge) [sensitivity]",
+   "peak_mV": 11.46200998248423,
+   "budget_mV": 66,
+   "limit_mV": 55
+  },
+  {
+   "case": "tranA_1kHz_100ns",
+   "pin": "U3 pin (U3 + U2 current)",
+   "version": "final (added caps)",
+   "spike": "spike low-passed at 0.81 GHz (IBIS edge) [sensitivity]",
+   "peak_mV": 16.708833871453834,
+   "budget_mV": 66,
+   "limit_mV": 55
+  },
+  {
+   "case": "tranB_20MHz",
+   "pin": "U2 pin (U2 + U3 current)",
+   "version": "base (as built)",
+   "spike": "raw 110 mA / 0.15 ns spike",
+   "peak_mV": 123.44216587128959,
+   "budget_mV": 66,
+   "limit_mV": 55
+  },
+  {
+   "case": "tranB_20MHz",
+   "pin": "U3 pin (U3 + U2 current)",
+   "version": "base (as built)",
+   "spike": "raw 110 mA / 0.15 ns spike",
+   "peak_mV": 1745.0524870931672,
+   "budget_mV": 66,
+   "limit_mV": 55
+  },
+  {
+   "case": "tranB_20MHz",
+   "pin": "U2 pin (U2 + U3 current)",
+   "version": "base (as built)",
+   "spike": "spike low-passed at 0.81 GHz (IBIS edge) [sensitivity]",
+   "peak_mV": 100.13790984545012,
+   "budget_mV": 66,
+   "limit_mV": 55
+  },
+  {
+   "case": "tranB_20MHz",
+   "pin": "U3 pin (U3 + U2 current)",
+   "version": "base (as built)",
+   "spike": "spike low-passed at 0.81 GHz (IBIS edge) [sensitivity]",
+   "peak_mV": 185.85598988518694,
+   "budget_mV": 66,
+   "limit_mV": 55
+  },
+  {
+   "case": "tranB_20MHz",
+   "pin": "U2 pin (U2 + U3 current)",
+   "version": "final (added caps)",
+   "spike": "raw 110 mA / 0.15 ns spike",
+   "peak_mV": 15.48019965476184,
+   "budget_mV": 66,
+   "limit_mV": 55
+  },
+  {
+   "case": "tranB_20MHz",
+   "pin": "U3 pin (U3 + U2 current)",
+   "version": "final (added caps)",
+   "spike": "raw 110 mA / 0.15 ns spike",
+   "peak_mV": 392.9273374183496,
+   "budget_mV": 66,
+   "limit_mV": 55
+  },
+  {
+   "case": "tranB_20MHz",
+   "pin": "U2 pin (U2 + U3 current)",
+   "version": "final (added caps)",
+   "spike": "spike low-passed at 0.81 GHz (IBIS edge) [sensitivity]",
+   "peak_mV": 15.380189571076578,
+   "budget_mV": 66,
+   "limit_mV": 55
+  },
+  {
+   "case": "tranB_20MHz",
+   "pin": "U3 pin (U3 + U2 current)",
+   "version": "final (added caps)",
+   "spike": "spike low-passed at 0.81 GHz (IBIS edge) [sensitivity]",
+   "peak_mV": 20.50037651355932,
+   "budget_mV": 66,
+   "limit_mV": 55
+  },
+  {
+   "case": "wifi burst 300 us",
+   "pin": "3V3 802.11b",
+   "version": "base (as built)",
+   "spike": "",
+   "peak_mV": 21.21014635989491,
+   "budget_mV": 66.0,
+   "limit_mV": 55.0
+  },
+  {
+   "case": "wifi burst 300 us",
+   "pin": "3V3 802.11b",
+   "version": "final (added caps)",
+   "spike": "",
+   "peak_mV": 16.64619977027641,
+   "budget_mV": 66.0,
+   "limit_mV": 55.0
+  },
+  {
+   "case": "wifi burst 300 us",
+   "pin": "3V3 802.11n typ",
+   "version": "base (as built)",
+   "spike": "",
+   "peak_mV": 17.274930525826356,
+   "budget_mV": 66.0,
+   "limit_mV": 55.0
+  },
+  {
+   "case": "wifi burst 300 us",
+   "pin": "3V3 802.11n typ",
+   "version": "final (added caps)",
+   "spike": "",
+   "peak_mV": 13.55775390094841,
+   "budget_mV": 66.0,
+   "limit_mV": 55.0
+  },
+  {
+   "case": "wifi burst 300 us",
+   "pin": "3V3 802.11g typ",
+   "version": "base (as built)",
+   "spike": "",
+   "peak_mV": 17.875217686955462,
+   "budget_mV": 66.0,
+   "limit_mV": 55.0
+  },
+  {
+   "case": "wifi burst 300 us",
+   "pin": "3V3 802.11g typ",
+   "version": "final (added caps)",
+   "spike": "",
+   "peak_mV": 14.028872762371316,
+   "budget_mV": 66.0,
+   "limit_mV": 55.0
+  },
+  {
+   "case": "wifi burst 300 us",
+   "pin": "VBAT 802.11b",
+   "version": "base (as built)",
+   "spike": "",
+   "peak_mV": 816.7380056276565,
+   "budget_mV": 74.0,
+   "limit_mV": 61.66666666666667
+  },
+  {
+   "case": "wifi burst 300 us",
+   "pin": "VBAT 802.11b",
+   "version": "final (added caps)",
+   "spike": "",
+   "peak_mV": 55.209153024609215,
+   "budget_mV": 74.0,
+   "limit_mV": 61.66666666666667
+  },
+  {
+   "case": "wifi burst 300 us",
+   "pin": "VBAT 802.11n typ",
+   "version": "base (as built)",
+   "spike": "",
+   "peak_mV": 665.2048536401387,
+   "budget_mV": 74.0,
+   "limit_mV": 61.66666666666667
+  },
+  {
+   "case": "wifi burst 300 us",
+   "pin": "VBAT 802.11n typ",
+   "version": "final (added caps)",
+   "spike": "",
+   "peak_mV": 44.9659453879679,
+   "budget_mV": 74.0,
+   "limit_mV": 61.66666666666667
+  }
+ ],
+ "ngspice_wifi_VBAT": {
+  "droop_total_V": 0.05023916375887172,
+  "droop_first10us_V": 0.05023916375887172
+ },
+ "ngspice_wifi_3V3": {
+  "droop_total_V": 0.01709278828689076,
+  "droop_first10us_V": 0.01709278828689076
+ }
+}

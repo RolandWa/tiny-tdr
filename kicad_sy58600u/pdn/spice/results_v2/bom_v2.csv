@@ -1,0 +1,10 @@
+ref,model,description,net,near_pin,note
+C11,22u_0805_X5R,"22 uF 0805 X5R 6.3 V, 9 uF after DC-bias [?]",+3V3,U1.12,
+C12,22u_0805_X5R,"22 uF 0805 X5R 6.3 V, 9 uF after DC-bias [?]",VBAT,U1.15,
+C13,2u2_0201_MUR,"Murata GRM033R61A225ME47 2.2 uF 0201 X5R 10 V, S2P measured (DC 0 V), C derated x0.5 at 3.3 V [?]",VCC_DRV,U2.8,
+C14,2u2_0201_MUR,"Murata GRM033R61A225ME47 2.2 uF 0201 X5R 10 V, S2P measured (DC 0 V), C derated x0.5 at 3.3 V [?]",VCC_DRV,U2.8,
+C15,2u2_0201_MUR,"Murata GRM033R61A225ME47 2.2 uF 0201 X5R 10 V, S2P measured (DC 0 V), C derated x0.5 at 3.3 V [?]",VCC_DRV (U3 branch),U3.5 (chip pin after R_ISO),
+C16,2u2_0201_MUR,"Murata GRM033R61A225ME47 2.2 uF 0201 X5R 10 V, S2P measured (DC 0 V), C derated x0.5 at 3.3 V [?]",VCC_DRV (U3 branch),U3.5 (chip pin after R_ISO),
+C17,2u2_0201_MUR,"Murata GRM033R61A225ME47 2.2 uF 0201 X5R 10 V, S2P measured (DC 0 V), C derated x0.5 at 3.3 V [?]",VCC_DRV (U3 branch),U3.5 (chip pin after R_ISO),
+C18,4u7_0603_X5R,"4.7 uF 0603 X5R, 2.4 uF after DC-bias [?]",VCC_DRV (U3 branch),U3.5 (chip pin after R_ISO),
+R20,10 ohm 0402 1 %,"isolation in the U3 VCC branch (after node U3_VCC, before U3 pin 5 and the U3-pin capacitors)",VCC_DRV,U3.5,

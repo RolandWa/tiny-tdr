@@ -1,0 +1,11 @@
+ref,model,description,net,near_pin,note
+C11,22u_0805_X5R,"22 uF 0805 X5R 6.3 V, 9 uF after DC-bias [?]",+3V3,U1.12,
+C12,22u_0805_X5R,"22 uF 0805 X5R 6.3 V, 9 uF after DC-bias [?]",VBAT,U1.15,
+C13,2u2_0201_MUR,"Murata GRM033R61A225ME47 2.2 uF 0201 X5R 10 V, S2P measured (DC 0 V), C derated x0.5 at 3.3 V [?]",VCC_DRV,U2.8,
+C14,2u2_0201_MUR,"Murata GRM033R61A225ME47 2.2 uF 0201 X5R 10 V, S2P measured (DC 0 V), C derated x0.5 at 3.3 V [?]",VCC_DRV,U2.8,
+C15,2u2_0201_MUR,"Murata GRM033R61A225ME47 2.2 uF 0201 X5R 10 V, S2P measured (DC 0 V), C derated x0.5 at 3.3 V [?]",VCC_DRV,U2.8,
+C16,2u2_0201_MUR,"Murata GRM033R61A225ME47 2.2 uF 0201 X5R 10 V, S2P measured (DC 0 V), C derated x0.5 at 3.3 V [?]",VCC_DRV,U2.8,
+C17,2u2_0201_MUR,"Murata GRM033R61A225ME47 2.2 uF 0201 X5R 10 V, S2P measured (DC 0 V), C derated x0.5 at 3.3 V [?]",VCC_DRV,U3.5 (plane node),
+C18,2u2_0201_MUR,"Murata GRM033R61A225ME47 2.2 uF 0201 X5R 10 V, S2P measured (DC 0 V), C derated x0.5 at 3.3 V [?]",VCC_DRV,U3.5 (plane node),
+C19,2u2_0201_MUR,"Murata GRM033R61A225ME47 2.2 uF 0201 X5R 10 V, S2P measured (DC 0 V), C derated x0.5 at 3.3 V [?]",VCC_DRV,U3.5 (plane node),
+C20,2u2_0201_MUR,"Murata GRM033R61A225ME47 2.2 uF 0201 X5R 10 V, S2P measured (DC 0 V), C derated x0.5 at 3.3 V [?]",VCC_DRV,U3.5 (plane node),
