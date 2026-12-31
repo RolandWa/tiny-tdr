@@ -1,0 +1,67 @@
+# Requirements - Tiny TDR with SY58600U (branch `feature/sy58600u-xiao-usb-tdr`)
+
+Single source of project requirements. Status: rev A, 2026-12-31. Evidence labels: **[V]** verified in a file / datasheet / HFSS result, **[U]** user decision, **[?]** unverified. Change a requirement here first, then in the README and design files.
+
+## 1. Product
+
+| ID | Requirement | Source |
+|---|---|---|
+| R-PRD-1 | Pulse source for time-domain reflectometry used with an external sampling oscilloscope (the scope is the receiver). | [U] |
+| R-PRD-2 | Analysis bandwidth **>= 20 GHz**, edge rise time **20-50 ps** at the SMA outputs. | [U] |
+| R-PRD-3 | Controlled by **commands over USB**; the same USB powers the device and **charges the battery** (Li-ion/LiPo). | [U] |
+| R-PRD-4 | Tests in an anechoic chamber with a monopole antenna on one output. | [U] |
+
+## 2. Electrical
+
+| ID | Requirement | Source |
+|---|---|---|
+| R-ELE-1 | Pulse driver **Microchip/Micrel SY58600U** (3.3 V, 400 mV CML per side, 50 ohm source, tr/tf 20-80 % = 20 / 40 / 60 ps min / typ / max, MLF-8 2 x 2 mm). | [U], datasheet `C:\Users\RWache\Downloads\sy58600u.pdf` [V] |
+| R-ELE-2 | Controller **Seeed XIAO ESP32-C3** (as in `wireless-esp8266-dap`, `circuit_ESP32C3_Xiao`): USB-C, command interface (USB-CDC), battery charger, GPIO drive of the driver. | [U] |
+| R-ELE-3 | **Passive resistive splitter** behind the driver, then two SMA outputs (Wurth Elektronik). Star 3 x 16.9 ohm (E96 of Z0/3); about 6 dB loss per arm. | [U] |
+| R-ELE-4 | Draft ASCII command set over USB-CDC (`*IDN?`, `PULSE:SINGLE`, `PULSE:FREQ`, `PULSE:WIDTH`, `OUT:ENABLE`, `BAT?`, `STATUS?`). | README |
+| R-ELE-5 | Schematic rules of the workspace: net labels and power symbols never directly on a pin (tail 100-200 mil), no overlapping text, ERC 0 errors. | `D:\Ansys_proj\AGENTS.md` sec. 9a |
+
+## 3. Outputs and mechanics
+
+| ID | Requirement | Source |
+|---|---|---|
+| R-MEC-1 | **Same enclosure as the AD8317 project: Hammond 1590A**; board outline 88 x 34 mm with corner notches (footprint `Hammond_1590A_Board_Outline`). | [U], `ad8317_powermeter\mech\` |
+| R-MEC-2 | **OUT1** = edge-launch SMA on a short wall, fitted with a **50 ohm resistor** (R12, 49.9 ohm). | [U] |
+| R-MEC-3 | **OUT2** = **vertical SMA Wurth `60312102114405`**, antenna (monopole) pointing up through the lid, placed at the **exact centre of the enclosure/board** so that it is symmetric on every side. | [U] sketch + remark 2026-12-31 |
+| R-MEC-4 | XIAO USB-C on the **opposite short wall** to OUT1. | [U] sketch |
+| R-MEC-5 | The **metal enclosure is the counterpoise** of the monopole; it is bonded to PCB GND through the SMA bodies (no mounting holes: corners are notched for the bosses, as on AD8317). Galvanic contact SMA flange - wall must be proven (rule 6). | [U], AD8317 practice |
+| R-MEC-6 | CNC drawings for walls and lid (edge-SMA hole, USB-C cut-out, centred lid hole) derived from `ad8317_powermeter\mech\gen_cnc_dxf.py`. | open |
+| R-MEC-7 | Fasteners/printed parts, if any, follow the workspace standard (M3x10 DIN 912 recessed, M3 DIN 934 nut). | `D:\Ansys_proj\AGENTS.md` sec. 8 |
+
+## 4. PCB and RF layout
+
+| ID | Requirement | Source |
+|---|---|---|
+| R-PCB-1 | **Stackup JLC04161H-3313 as in AD8317**, 4 layers, 1.5842 mm, ENIG: F.Cu 35 um / prepreg 3313 0.0994 mm (er 4.5, tan d 0.017) / In1 15.2 um (GND reference) / core 1.265 mm (er 4.6, tan d 0.016) / In2 15.2 um / prepreg 0.0994 mm / B.Cu 35 um; mask 10 um (er 3.3). Compared with the AD8317 PCB: identical [V]. | [U] |
+| R-PCB-2 | **Optimised SMA footprint** `J_Wurth_60312202114307_OPT` (= variant `307_b0` of `SMA_transitions`) for the edge-launch output on the Top layer; geometry (pad, In1 antipad, top void, 30 stitching vias pad 0.4572 / drill 0.254 mm) not to be changed without a new HFSS run. | [U], `SMA_transitions\AGENTS.md` sec. 8 [V] |
+| R-PCB-3 | RF lines on F.Cu over In1, 0.15 mm wide (neck of the 307_b0 pad), F.Cu GND pour gap 0.25 mm (CPWG): conformal estimate 58.5 ohm at t = 0, about 51 ohm with 35 um copper [?]. | `z0_cpwg.py` model |
+| R-PCB-4 | JLCPCB design rules (`.kicad_dru`) from the AD8317 project, vias 0.45 / 0.2 mm, min track 0.1 mm; DRC 0 violations, 0 unconnected. | AD8317, DRC rev A [V] |
+| R-PCB-5 | Continuity audit of the built PCB stored in `kicad_sy58600u\continuity_audit.json` (rule 6); the HFSS model needs its own audit before any solve. | `D:\Ansys_proj\AGENTS.md` sec. 6 |
+
+## 5. Simulation (HFSS)
+
+| ID | Requirement | Source |
+|---|---|---|
+| R-SIM-1 | Design and optimisation with **Ansys HFSS**; reuse the existing scripts of `D:\Ansys_proj\SMA_transitions` (transition models, 26 GHz analysis) and `D:\Ansys_proj\AD8317_RF_HFSS_KiCad\tools` (board model from KiCad/IPC-2581, HPC staging). HPC jobs are submitted by the coordinator after user approval. | [U] |
+| R-SIM-2 | Gate 10 MHz (|S21| > -0.5 dB for DC-continuous paths) before sweeps; solver convergence from logs, not exit code. | workspace rules |
+| R-SIM-3 | Every report states the RF line description (type, widths, gap, reference plane, dielectrics, mask/finish, modelling assumptions). | `SMA_transitions\AGENTS.md` |
+
+## 6. Known gaps against the requirements (rev A)
+
+| Gap | Detail |
+|---|---|
+| **R-PRD-2 not met by the chosen parts** [V] | `307_b0`: S11 <= -15 dB only up to 13.8 GHz, about -7.5 dB at 18-26 GHz (variant `307_26g1`: -9.2 dB above 18 GHz, only -16.3 dB at 6-10 GHz). Driver edge 40 ps typ (20-80 %) is about 57 ps 10-90 %, i.e. about 6 GHz. Needs a new HFSS optimisation or a restated goal. |
+| Slow GPIO edge [?] | XIAO GPIO edges are ns-slow; the limiter output edge may inherit the input slew. Bench check; option: second SY58600U as edge conditioner. |
+| DC level at the SMAs | Outputs are DC coupled (about VCC/2); R9/R11 = 0R or a DC block. |
+| Vertical SMA footprint | Stock Wurth footprint, not HFSS-optimised; net-less F.Cu polygons removed on the board. |
+| Routing | Autorouter led traces under the XIAO module; rework. |
+| Mechanics | Wall/lid drawings (R-MEC-6) not done. |
+
+## 7. Traceability
+
+Design files: `kicad_sy58600u\` (schematic, PCB, libraries, generator scripts, `README.md`). Branch rules: no change of the original `kicad\` TDR1 files; commits only on the user's request.

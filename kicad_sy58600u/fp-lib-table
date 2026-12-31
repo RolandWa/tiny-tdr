@@ -1,0 +1,6 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Seeed_Studio_XIAO_Series")(type "KiCad")(uri "${KIPRJMOD}/lib/Seeed_Studio_XIAO_Series.pretty")(options "")(descr ""))
+  (lib (name "Connector_SMD_Wurth")(type "KiCad")(uri "${KIPRJMOD}/lib/Connector_SMD_Wurth.pretty")(options "")(descr "Wurth WR-SMA footprints (from ad8317_powermeter)"))
+  (lib (name "ad8317_custom")(type "KiCad")(uri "${KIPRJMOD}/lib/ad8317_custom.pretty")(options "")(descr "AD8317 project: HFSS-optimised Wurth 60312202114307 transition 307_b0 + Hammond 1590A outline"))
+)

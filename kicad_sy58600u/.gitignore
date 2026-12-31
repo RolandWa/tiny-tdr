@@ -1,0 +1,4 @@
+tiny_tdr_sy58600u-backups/
+build_tmp/
+*.kicad_prl
+__pycache__/

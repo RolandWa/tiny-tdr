@@ -8,6 +8,10 @@ Time-domain reflectometery add-on for your oscilloscope
 Status: **concept / planning** (no schematic, PCB or HFSS model of this variant exists yet).
 Evidence labels: [V] verified from data, [O] observed, [?] unverified / to be checked against datasheets.
 
+### Requirements
+
+The binding list of project requirements (IDs R-PRD / R-ELE / R-MEC / R-PCB / R-SIM, known gaps) is in [REQUIREMENTS.md](REQUIREMENTS.md).
+
 ### Goal
 
 A battery-powered, USB-controlled pulse source for time-domain reflectometry (TDR) with an
@@ -46,9 +50,10 @@ USB-C ──► XIAO ESP32-C3 ──► SY58600U (pulse/edge driver)
 * **Splitter:** passive resistive power splitter behind the driver (topology – 3×R "star"
   vs. 6 dB resistive – and values to be optimised in HFSS; ~6 dB loss per arm is expected for the
   matched 50 Ω resistive splitter) [?].
-* **Outputs:** two **Würth Elektronik** SMA connectors (exact end-launch / edge-mount part numbers,
-  bandwidth rating ≥ 20 GHz and footprint to be chosen from the Würth catalogue; supplier rules of the
-  workspace: TME / Conrad / Unite / Mouser) [?].
+* **Outputs:** two **Würth Elektronik** SMA connectors: OUT1 edge-launch `60312202114307` (HFSS-optimised
+  footprint `307_b0` from the AD8317 project) and OUT2 vertical `60312102114405` for the monopole, placed at
+  the exact centre of the enclosure. Requirements, stackup (JLC04161H-3313 as AD8317), enclosure (Hammond 1590A)
+  and the preliminary PCB: see `kicad_sy58600u\README.md`. Bandwidth rating of the connectors vs 20 GHz [?].
 * **Power / control:** USB only – USB supplies the board and charges the battery; **commands are
   sent over USB** (USB-CDC serial of the ESP32-C3, simple ASCII command set, see below).
 

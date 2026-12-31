@@ -1,0 +1,19 @@
+{
+  "board": "tiny_tdr_sy58600u.kicad_pcb",
+  "drc_violations_by_type": {},
+  "unconnected_items": 0,
+  "rf_track_length_mm": {
+    "/Q_OUT": 9.265,
+    "/SPL_N": 4.97,
+    "Net-(R8-Pad2)": 8.48,
+    "Net-(J2-In)": 9.445,
+    "Net-(R10-Pad2)": 4.98,
+    "Net-(J3-In)": 17.49
+  },
+  "sma_gnd_pad_count": {
+    "J2": 32,
+    "J3": 2
+  },
+  "pass": true,
+  "note": "Connectivity audit of the BUILT PCB only; HFSS model continuity must be audited separately."
+}
