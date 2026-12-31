@@ -1,0 +1,19 @@
+* sy58600u_tb.cir - derived SY58600U output stage into 50 ohm (ngspice). Status: synthetic, not run here.
+* Same model as the IBIS: 50 ohm pull-up to VCC + switched tail current ITAIL=0.016 A [?] derived.
+* Usage: ngspice -b sy58600u_tb.cir   (prints tr_2080 and swing via .meas)
+.param vcc=3.3 itail=0.016 tr=6.67e-11
+Vcc vcc 0 {vcc}
+* data: 5 ns low, edge, 5 ns high (current into Q = itail while Q is low)
+Bq q 0 I = {itail} * (1 - min(max((time-5n)/{tr},0),1))
+Rpu vcc q 50
+Cpad q 0 0.25p
+Lpkg q pin 0.6n
+Rload pin vload 50
+Vterm vload 0 {vcc}
+.tran 1p 10n
+.meas tran vlow find v(pin) at=4n
+.meas tran vhigh find v(pin) at=9n
+.meas tran t20 when v(pin)='vlow+0.2*(vhigh-vlow)' rise=1
+.meas tran t80 when v(pin)='vlow+0.8*(vhigh-vlow)' rise=1
+.meas tran tr_2080 param='t80-t20'
+.end
