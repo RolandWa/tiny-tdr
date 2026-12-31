@@ -1,0 +1,580 @@
+{
+ "modes": {
+  "VCC_DRV island": [
+   {
+    "f_sim_MHz": 1479.1,
+    "absZ_ohm": 8.41,
+    "f_mn_MHz": 3279.0,
+    "mn": [
+     1,
+     0
+    ],
+    "rel_diff": -0.549,
+    "matched": false
+   },
+   {
+    "f_sim_MHz": 3162.3,
+    "absZ_ohm": 53.99,
+    "f_mn_MHz": 3279.0,
+    "mn": [
+     1,
+     0
+    ],
+    "rel_diff": -0.036,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 4365.2,
+    "absZ_ohm": 27.53,
+    "f_mn_MHz": 3279.0,
+    "mn": [
+     1,
+     0
+    ],
+    "rel_diff": 0.331,
+    "matched": false
+   },
+   {
+    "f_sim_MHz": 5754.4,
+    "absZ_ohm": 70.07,
+    "f_mn_MHz": 6557.9,
+    "mn": [
+     2,
+     0
+    ],
+    "rel_diff": -0.123,
+    "matched": false
+   },
+   {
+    "f_sim_MHz": 6025.6,
+    "absZ_ohm": 75.23,
+    "f_mn_MHz": 6557.9,
+    "mn": [
+     2,
+     0
+    ],
+    "rel_diff": -0.081,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 6309.6,
+    "absZ_ohm": 129.12,
+    "f_mn_MHz": 6557.9,
+    "mn": [
+     2,
+     0
+    ],
+    "rel_diff": -0.038,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 6760.8,
+    "absZ_ohm": 81.04,
+    "f_mn_MHz": 6557.9,
+    "mn": [
+     2,
+     0
+    ],
+    "rel_diff": 0.031,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 7244.4,
+    "absZ_ohm": 35.97,
+    "f_mn_MHz": 6557.9,
+    "mn": [
+     2,
+     0
+    ],
+    "rel_diff": 0.105,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 7585.8,
+    "absZ_ohm": 42.91,
+    "f_mn_MHz": 6557.9,
+    "mn": [
+     2,
+     0
+    ],
+    "rel_diff": 0.157,
+    "matched": false
+   },
+   {
+    "f_sim_MHz": 11481.5,
+    "absZ_ohm": 3.97,
+    "f_mn_MHz": 11837.7,
+    "mn": [
+     2,
+     1
+    ],
+    "rel_diff": -0.03,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 12882.5,
+    "absZ_ohm": 2.75,
+    "f_mn_MHz": 13115.9,
+    "mn": [
+     4,
+     0
+    ],
+    "rel_diff": -0.018,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 13803.8,
+    "absZ_ohm": 2.14,
+    "f_mn_MHz": 13924.4,
+    "mn": [
+     3,
+     1
+    ],
+    "rel_diff": -0.009,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 14791.1,
+    "absZ_ohm": 3.64,
+    "f_mn_MHz": 13924.4,
+    "mn": [
+     3,
+     1
+    ],
+    "rel_diff": 0.062,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 16595.9,
+    "absZ_ohm": 7.08,
+    "f_mn_MHz": 16405.8,
+    "mn": [
+     4,
+     1
+    ],
+    "rel_diff": 0.012,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 17782.8,
+    "absZ_ohm": 10.09,
+    "f_mn_MHz": 19128.9,
+    "mn": [
+     5,
+     1
+    ],
+    "rel_diff": -0.07,
+    "matched": true
+   }
+  ],
+  "VBAT island": [
+   {
+    "f_sim_MHz": 933.3,
+    "absZ_ohm": 25.5,
+    "f_mn_MHz": 1323.3,
+    "mn": [
+     1,
+     0
+    ],
+    "rel_diff": -0.295,
+    "matched": false
+   },
+   {
+    "f_sim_MHz": 1122.0,
+    "absZ_ohm": 10.92,
+    "f_mn_MHz": 1323.3,
+    "mn": [
+     1,
+     0
+    ],
+    "rel_diff": -0.152,
+    "matched": false
+   },
+   {
+    "f_sim_MHz": 1349.0,
+    "absZ_ohm": 12.42,
+    "f_mn_MHz": 1323.3,
+    "mn": [
+     1,
+     0
+    ],
+    "rel_diff": 0.019,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 1412.5,
+    "absZ_ohm": 14.66,
+    "f_mn_MHz": 1323.3,
+    "mn": [
+     1,
+     0
+    ],
+    "rel_diff": 0.067,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 2630.3,
+    "absZ_ohm": 28.3,
+    "f_mn_MHz": 2646.5,
+    "mn": [
+     2,
+     0
+    ],
+    "rel_diff": -0.006,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 3311.3,
+    "absZ_ohm": 50.92,
+    "f_mn_MHz": 3969.8,
+    "mn": [
+     3,
+     0
+    ],
+    "rel_diff": -0.166,
+    "matched": false
+   },
+   {
+    "f_sim_MHz": 3890.5,
+    "absZ_ohm": 24.22,
+    "f_mn_MHz": 3969.8,
+    "mn": [
+     3,
+     0
+    ],
+    "rel_diff": -0.02,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 5248.1,
+    "absZ_ohm": 45.29,
+    "f_mn_MHz": 5293.0,
+    "mn": [
+     4,
+     0
+    ],
+    "rel_diff": -0.008,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 5754.4,
+    "absZ_ohm": 63.26,
+    "f_mn_MHz": 5667.4,
+    "mn": [
+     2,
+     1
+    ],
+    "rel_diff": 0.015,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 7244.4,
+    "absZ_ohm": 47.82,
+    "f_mn_MHz": 7289.1,
+    "mn": [
+     4,
+     1
+    ],
+    "rel_diff": -0.006,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 8128.3,
+    "absZ_ohm": 65.2,
+    "f_mn_MHz": 8300.0,
+    "mn": [
+     5,
+     1
+    ],
+    "rel_diff": -0.021,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 8912.5,
+    "absZ_ohm": 93.81,
+    "f_mn_MHz": 9262.8,
+    "mn": [
+     7,
+     0
+    ],
+    "rel_diff": -0.038,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 10232.9,
+    "absZ_ohm": 140.01,
+    "f_mn_MHz": 10109.9,
+    "mn": [
+     1,
+     2
+    ],
+    "rel_diff": 0.012,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 12589.3,
+    "absZ_ohm": 191.42,
+    "f_mn_MHz": 12786.5,
+    "mn": [
+     6,
+     2
+    ],
+    "rel_diff": -0.015,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 13182.6,
+    "absZ_ohm": 123.23,
+    "f_mn_MHz": 13232.5,
+    "mn": [
+     10,
+     0
+    ],
+    "rel_diff": -0.004,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 15135.6,
+    "absZ_ohm": 121.0,
+    "f_mn_MHz": 15092.5,
+    "mn": [
+     1,
+     3
+    ],
+    "rel_diff": 0.003,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 16982.4,
+    "absZ_ohm": 78.66,
+    "f_mn_MHz": 17002.1,
+    "mn": [
+     6,
+     3
+    ],
+    "rel_diff": -0.001,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 17782.8,
+    "absZ_ohm": 82.61,
+    "f_mn_MHz": 17672.9,
+    "mn": [
+     11,
+     2
+    ],
+    "rel_diff": 0.006,
+    "matched": true
+   }
+  ],
+  "+3V3 pour": [
+   {
+    "f_sim_MHz": 645.7,
+    "absZ_ohm": 23.14,
+    "f_mn_MHz": 803.0,
+    "mn": [
+     1,
+     0
+    ],
+    "rel_diff": -0.196,
+    "matched": false
+   },
+   {
+    "f_sim_MHz": 1148.2,
+    "absZ_ohm": 30.5,
+    "f_mn_MHz": 803.0,
+    "mn": [
+     1,
+     0
+    ],
+    "rel_diff": 0.43,
+    "matched": false
+   },
+   {
+    "f_sim_MHz": 1349.0,
+    "absZ_ohm": 7.99,
+    "f_mn_MHz": 1605.9,
+    "mn": [
+     2,
+     0
+    ],
+    "rel_diff": -0.16,
+    "matched": false
+   },
+   {
+    "f_sim_MHz": 1412.5,
+    "absZ_ohm": 11.4,
+    "f_mn_MHz": 1605.9,
+    "mn": [
+     2,
+     0
+    ],
+    "rel_diff": -0.12,
+    "matched": false
+   },
+   {
+    "f_sim_MHz": 1698.2,
+    "absZ_ohm": 6.31,
+    "f_mn_MHz": 1605.9,
+    "mn": [
+     2,
+     0
+    ],
+    "rel_diff": 0.057,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 1862.1,
+    "absZ_ohm": 7.58,
+    "f_mn_MHz": 2078.3,
+    "mn": [
+     0,
+     1
+    ],
+    "rel_diff": -0.104,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 2398.8,
+    "absZ_ohm": 15.28,
+    "f_mn_MHz": 2408.9,
+    "mn": [
+     3,
+     0
+    ],
+    "rel_diff": -0.004,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 3162.3,
+    "absZ_ohm": 258.27,
+    "f_mn_MHz": 3181.5,
+    "mn": [
+     3,
+     1
+    ],
+    "rel_diff": -0.006,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 4073.8,
+    "absZ_ohm": 15.83,
+    "f_mn_MHz": 4014.9,
+    "mn": [
+     5,
+     0
+    ],
+    "rel_diff": 0.015,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 4786.3,
+    "absZ_ohm": 10.71,
+    "f_mn_MHz": 4804.2,
+    "mn": [
+     3,
+     2
+    ],
+    "rel_diff": -0.004,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 10232.9,
+    "absZ_ohm": 18.27,
+    "f_mn_MHz": 10166.1,
+    "mn": [
+     10,
+     3
+    ],
+    "rel_diff": 0.007,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 11749.0,
+    "absZ_ohm": 31.35,
+    "f_mn_MHz": 11814.2,
+    "mn": [
+     7,
+     5
+    ],
+    "rel_diff": -0.006,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 12302.7,
+    "absZ_ohm": 30.38,
+    "f_mn_MHz": 12222.6,
+    "mn": [
+     15,
+     1
+    ],
+    "rel_diff": 0.007,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 13489.6,
+    "absZ_ohm": 13.93,
+    "f_mn_MHz": 13503.2,
+    "mn": [
+     16,
+     2
+    ],
+    "rel_diff": -0.001,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 15135.6,
+    "absZ_ohm": 8.26,
+    "f_mn_MHz": 15091.8,
+    "mn": [
+     5,
+     7
+    ],
+    "rel_diff": 0.003,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 16595.9,
+    "absZ_ohm": 14.2,
+    "f_mn_MHz": 16588.7,
+    "mn": [
+     20,
+     2
+    ],
+    "rel_diff": 0.0,
+    "matched": true
+   },
+   {
+    "f_sim_MHz": 18197.0,
+    "absZ_ohm": 23.95,
+    "f_mn_MHz": 18147.9,
+    "mn": [
+     22,
+     2
+    ],
+    "rel_diff": 0.003,
+    "matched": true
+   }
+  ]
+ },
+ "stitch": {
+  "n_gnd_vias": 110,
+  "median_nn_mm": 1.0,
+  "max_nn_mm": 4.659023932112833,
+  "perimeter_mm": 244.39999999999998,
+  "median_dist_to_edge_via_mm": 11.190625541049984,
+  "max_dist_to_edge_via_mm": 21.88663976036522,
+  "longest_edge_stretch_without_via_within_2mm": 244.5,
+  "longest_edge_stretch_without_via_within_5mm": 180.5,
+  "longest_edge_stretch_without_via_within_10mm": 104.5,
+  "lambda_g_5GHz_mm": 28.2647040000511,
+  "lambda_g/20_5GHz_mm": 1.413235200002555,
+  "lambda_g/10_5GHz_mm": 2.82647040000511,
+  "lambda_g_10GHz_mm": 14.13235200002555,
+  "lambda_g/20_10GHz_mm": 0.7066176000012775,
+  "lambda_g/10_10GHz_mm": 1.413235200002555,
+  "lambda_g_20GHz_mm": 7.066176000012775,
+  "lambda_g/20_20GHz_mm": 0.35330880000063875,
+  "lambda_g/10_20GHz_mm": 0.7066176000012775
+ }
+}

@@ -1,0 +1,30 @@
+* VCC_DRV lumped PDN
+I1 0 u2 DC 0 AC 1
+Rvrm n3 vin 0.05
+Lvrm vin 0 20n
+LC9_m n3 C9_a 1.8e-09
+RC9 C9_a C9_b 0.01
+CC9 C9_b 0 5e-06
+Rq1 n3 fb_in 0.1
+Rfb fb_in fb_mid 0.3
+Rfb2 fb_mid fb_out 800
+Lfb2 fb_mid fb_out 1.5u
+Cfb2 fb_mid fb_out 0.3p
+Lt1 fb_out vd 2.0n
+LC2_m vd C2_a 1.8e-09
+RC2 C2_a C2_b 0.01
+CC2 C2_b 0 5e-06
+Lt2 vd u2 1.0n
+Cpl u2 0 80p
+Lt3 u2 u3 2.0n
+LC6_m u2 C6_a 1.2e-09
+RC6 C6_a C6_b 0.02
+CC6 C6_b 0 1e-07
+LC7_m u2 C7_a 1.2e-09
+RC7 C7_a C7_b 0.05
+CC7 C7_b 0 1e-08
+LC10_m u3 C10_a 1.2e-09
+RC10 C10_a C10_b 0.02
+CC10 C10_b 0 1e-07
+.ac dec 100 1k 20G
+.end

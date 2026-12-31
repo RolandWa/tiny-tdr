@@ -1,0 +1,547 @@
+{
+ "tranA": {
+  "peak_U2_mA": 45.0,
+  "peak_U3_mA": 109.98754463589188,
+  "peak_total_mA": 138.98754463589188,
+  "min_total_mA": 29.007240006539178,
+  "dI_U2_mA": 15.999999999999996,
+  "dI_U3_mA": 109.97369007826636,
+  "dI_total_mA": 125.97369007826636,
+  "mean_total_mA": 29.016897751705468,
+  "mean_U3_mA": 0.015296684623006998,
+  "rms_total_mA": 29.01807431546671,
+  "U3_peak_mA": 109.97369007826636,
+  "U3_spike_charge_pC": 17.720897052162577,
+  "spectrum_Hz": [
+   1000000.0,
+   100000000.0,
+   500000000.0,
+   1000000000.0,
+   2000000000.0,
+   5000000000.0,
+   10000000000.0,
+   20000000000.0
+  ],
+  "line_amp_mA": [
+   0.005984168525248731,
+   5.0340434805054844e-05,
+   3.939709216222392e-05,
+   2.0207961682194044e-05,
+   1.2758866724741294e-05,
+   8.366245894757788e-06,
+   4.2237834918333555e-06,
+   1.7428518432581769e-06
+  ]
+ },
+ "tranB": {
+  "peak_U2_mA": 45.0,
+  "peak_U3_mA": 110.0235126245822,
+  "peak_total_mA": 139.0235126245822,
+  "min_total_mA": 29.007240006539178,
+  "dI_U2_mA": 15.999999999999996,
+  "dI_U3_mA": 110.00965806695669,
+  "dI_total_mA": 126.00965806695669,
+  "mean_total_mA": 44.830214982678996,
+  "rms_total_mA": 47.29940286658996,
+  "mean_U3_mA": 7.812166387235069,
+  "U3_peak_mA": 110.00965806695669,
+  "U3_spike_charge_pC": 71.16287094463561,
+  "spectrum_Hz": [
+   100000000.0,
+   100000000.0,
+   500000000.0,
+   1000000000.0,
+   2000000000.0,
+   5000000000.0,
+   10000000000.0,
+   20000000000.0
+  ],
+  "line_amp_mA": [
+   3.428448642819822,
+   3.428448642819822,
+   0.6393350680413091,
+   0.4098672987883317,
+   0.2543784800108124,
+   0.16387193847899212,
+   0.07846627056268923,
+   0.033562862198089814
+  ]
+ },
+ "ztarget_rows": [
+  {
+   "pin": "U2_VCC",
+   "band": "enable step (Q1 on)",
+   "f_lo_Hz": 10000.0,
+   "f_hi_Hz": 1000000.0,
+   "dI_A": 0.065,
+   "V": 3.3,
+   "Zt_5pct": 2.5384615384615383,
+   "Zt_3pct": 1.5230769230769228,
+   "Zt_U2_nominal_imbalance": "",
+   "Zmax_ohm": 0.8210469087455873,
+   "f_at_max_Hz": 50118.723362727236,
+   "margin_5pct": 3.091737526105364,
+   "pass_5pct": true,
+   "pass_3pct": true,
+   "frac_above_5pct": 0.0
+  },
+  {
+   "pin": "U2_VCC",
+   "band": "U2+U3 switching",
+   "f_lo_Hz": 1000000.0,
+   "f_hi_Hz": 2333333333.333333,
+   "dI_A": 0.12597369007826636,
+   "V": 3.3,
+   "Zt_5pct": 1.3097973068621467,
+   "Zt_3pct": 0.7858783841172878,
+   "Zt_U2_nominal_imbalance": "",
+   "Zmax_ohm": 15.64074609580255,
+   "f_at_max_Hz": 1071519305.2376071,
+   "margin_5pct": 0.08374263598676103,
+   "pass_5pct": false,
+   "pass_3pct": false,
+   "frac_above_5pct": 0.1572700296735905
+  },
+  {
+   "pin": "U2_VCC",
+   "band": "U2 edges only",
+   "f_lo_Hz": 2333333333.333333,
+   "f_hi_Hz": 8750000000.0,
+   "dI_A": 0.015999999999999997,
+   "V": 3.3,
+   "Zt_5pct": 10.312500000000002,
+   "Zt_3pct": 6.187500000000001,
+   "Zt_U2_nominal_imbalance": 41.25000000000001,
+   "Zmax_ohm": 306.35764806026214,
+   "f_at_max_Hz": 8709635899.560806,
+   "margin_5pct": 0.03366163719200338,
+   "pass_5pct": false,
+   "pass_3pct": false,
+   "frac_above_5pct": 0.41379310344827586
+  },
+  {
+   "pin": "U2_VCC",
+   "band": "U2+U3 (IBIS edge band)",
+   "f_lo_Hz": 1000000.0,
+   "f_hi_Hz": 813953488.372093,
+   "dI_A": 0.12597369007826636,
+   "V": 3.3,
+   "Zt_5pct": 1.3097973068621467,
+   "Zt_3pct": 0.7858783841172878,
+   "Zt_U2_nominal_imbalance": "",
+   "Zmax_ohm": 2.163718181173665,
+   "f_at_max_Hz": 812830516.1640996,
+   "margin_5pct": 0.6053456121312775,
+   "pass_5pct": false,
+   "pass_3pct": false,
+   "frac_above_5pct": 0.05136986301369863
+  },
+  {
+   "pin": "U3_VCC",
+   "band": "U2+U3 (IBIS edge band)",
+   "f_lo_Hz": 1000000.0,
+   "f_hi_Hz": 813953488.372093,
+   "dI_A": 0.12597369007826636,
+   "V": 3.3,
+   "Zt_5pct": 1.3097973068621467,
+   "Zt_3pct": 0.7858783841172878,
+   "Zt_U2_nominal_imbalance": "",
+   "Zmax_ohm": 3.0240552528317193,
+   "f_at_max_Hz": 812830516.1640996,
+   "margin_5pct": 0.4331261162095683,
+   "pass_5pct": false,
+   "pass_3pct": false,
+   "frac_above_5pct": 0.0958904109589041
+  },
+  {
+   "pin": "U3_VCC",
+   "band": "enable step (Q1 on)",
+   "f_lo_Hz": 10000.0,
+   "f_hi_Hz": 1000000.0,
+   "dI_A": 0.065,
+   "V": 3.3,
+   "Zt_5pct": 2.5384615384615383,
+   "Zt_3pct": 1.5230769230769228,
+   "Zt_U2_nominal_imbalance": "",
+   "Zmax_ohm": 0.8202805722180242,
+   "f_at_max_Hz": 50118.723362727236,
+   "margin_5pct": 3.094625941947623,
+   "pass_5pct": true,
+   "pass_3pct": true,
+   "frac_above_5pct": 0.0
+  },
+  {
+   "pin": "U3_VCC",
+   "band": "U2+U3 switching",
+   "f_lo_Hz": 1000000.0,
+   "f_hi_Hz": 2333333333.333333,
+   "dI_A": 0.12597369007826636,
+   "V": 3.3,
+   "Zt_5pct": 1.3097973068621467,
+   "Zt_3pct": 0.7858783841172878,
+   "Zt_U2_nominal_imbalance": "",
+   "Zmax_ohm": 19.56947014824775,
+   "f_at_max_Hz": 1071519305.2376071,
+   "margin_5pct": 0.06693064742886899,
+   "pass_5pct": false,
+   "pass_3pct": false,
+   "frac_above_5pct": 0.20474777448071216
+  },
+  {
+   "pin": "U1_3V3",
+   "band": "Wi-Fi TX burst",
+   "f_lo_Hz": 10000.0,
+   "f_hi_Hz": 3500000.0,
+   "dI_A": 0.318,
+   "V": 3.3,
+   "Zt_5pct": 0.5188679245283019,
+   "Zt_3pct": 0.3113207547169811,
+   "Zt_U2_nominal_imbalance": "",
+   "Zmax_ohm": 0.07972378553165005,
+   "f_at_max_Hz": 446683.59215096326,
+   "margin_5pct": 6.508320209184162,
+   "pass_5pct": true,
+   "pass_3pct": true,
+   "frac_above_5pct": 0.0
+  },
+  {
+   "pin": "U1_3V3",
+   "band": "digital switching",
+   "f_lo_Hz": 3500000.0,
+   "f_hi_Hz": 349999999.99999994,
+   "dI_A": 0.02,
+   "V": 3.3,
+   "Zt_5pct": 8.25,
+   "Zt_3pct": 4.949999999999999,
+   "Zt_U2_nominal_imbalance": "",
+   "Zmax_ohm": 7.489148271945487,
+   "f_at_max_Hz": 131825673.85564072,
+   "margin_5pct": 1.101593892980418,
+   "pass_5pct": true,
+   "pass_3pct": false,
+   "frac_above_5pct": 0.0
+  },
+  {
+   "pin": "U1_VBAT",
+   "band": "Wi-Fi burst via battery path",
+   "f_lo_Hz": 10000.0,
+   "f_hi_Hz": 1000000.0,
+   "dI_A": 0.318,
+   "V": 3.7,
+   "Zt_5pct": 0.5817610062893083,
+   "Zt_3pct": 0.3490566037735849,
+   "Zt_U2_nominal_imbalance": "",
+   "Zmax_ohm": 0.6869344421961419,
+   "f_at_max_Hz": 1000000.0,
+   "margin_5pct": 0.8468945077632267,
+   "pass_5pct": false,
+   "pass_3pct": false,
+   "frac_above_5pct": 0.04878048780487805
+  }
+ ],
+ "variants": {
+  "base": {
+   "U2_VCC|enable step (Q1 on)": {
+    "Zmax": 0.024652525363726387,
+    "pass_5pct": true,
+    "frac_above": 0.0
+   },
+   "U2_VCC|U2+U3 switching": {
+    "Zmax": 15.64074609580255,
+    "pass_5pct": false,
+    "frac_above": 0.1572700296735905
+   },
+   "U2_VCC|U2 edges only": {
+    "Zmax": 306.35764806026214,
+    "pass_5pct": false,
+    "frac_above": 0.41379310344827586
+   },
+   "U2_VCC|U2+U3 (IBIS edge band)": {
+    "Zmax": 2.163718181173665,
+    "pass_5pct": false,
+    "frac_above": 0.05136986301369863
+   },
+   "U3_VCC|U2+U3 (IBIS edge band)": {
+    "Zmax": 3.0240552528317193,
+    "pass_5pct": false,
+    "frac_above": 0.0958904109589041
+   },
+   "U3_VCC|enable step (Q1 on)": {
+    "Zmax": 0.02683737736186971,
+    "pass_5pct": true,
+    "frac_above": 0.0
+   },
+   "U3_VCC|U2+U3 switching": {
+    "Zmax": 19.56947014824775,
+    "pass_5pct": false,
+    "frac_above": 0.20474777448071216
+   }
+  },
+  "drv_add_100pF": {
+   "U2_VCC|enable step (Q1 on)": {
+    "Zmax": 0.024651756875855274,
+    "pass_5pct": true,
+    "frac_above": 0.0
+   },
+   "U2_VCC|U2+U3 switching": {
+    "Zmax": 9.362512520436036,
+    "pass_5pct": false,
+    "frac_above": 0.10979228486646884
+   },
+   "U2_VCC|U2 edges only": {
+    "Zmax": 18.291184372270568,
+    "pass_5pct": false,
+    "frac_above": 0.1206896551724138
+   },
+   "U2_VCC|U2+U3 (IBIS edge band)": {
+    "Zmax": 9.362512520436036,
+    "pass_5pct": false,
+    "frac_above": 0.07876712328767123
+   },
+   "U3_VCC|U2+U3 (IBIS edge band)": {
+    "Zmax": 18.01757745418843,
+    "pass_5pct": false,
+    "frac_above": 0.1095890410958904
+   },
+   "U3_VCC|enable step (Q1 on)": {
+    "Zmax": 0.026836526251203956,
+    "pass_5pct": true,
+    "frac_above": 0.0
+   },
+   "U3_VCC|U2+U3 switching": {
+    "Zmax": 18.01757745418843,
+    "pass_5pct": false,
+    "frac_above": 0.1572700296735905
+   }
+  },
+  "drv_add_1uF": {
+   "U2_VCC|enable step (Q1 on)": {
+    "Zmax": 0.021751713384975634,
+    "pass_5pct": true,
+    "frac_above": 0.0
+   },
+   "U2_VCC|U2+U3 switching": {
+    "Zmax": 5.756208305468273,
+    "pass_5pct": false,
+    "frac_above": 0.09495548961424333
+   },
+   "U2_VCC|U2 edges only": {
+    "Zmax": 25.958322071498902,
+    "pass_5pct": false,
+    "frac_above": 0.1896551724137931
+   },
+   "U2_VCC|U2+U3 (IBIS edge band)": {
+    "Zmax": 1.1713425899789724,
+    "pass_5pct": true,
+    "frac_above": 0.0
+   },
+   "U3_VCC|U2+U3 (IBIS edge band)": {
+    "Zmax": 2.8705136435314507,
+    "pass_5pct": false,
+    "frac_above": 0.0958904109589041
+   },
+   "U3_VCC|enable step (Q1 on)": {
+    "Zmax": 0.022574807071141123,
+    "pass_5pct": true,
+    "frac_above": 0.0
+   },
+   "U3_VCC|U2+U3 switching": {
+    "Zmax": 17.2034786735165,
+    "pass_5pct": false,
+    "frac_above": 0.20474777448071216
+   }
+  },
+  "drv_combo": {
+   "U2_VCC|enable step (Q1 on)": {
+    "Zmax": 0.01849870593171502,
+    "pass_5pct": true,
+    "frac_above": 0.0
+   },
+   "U2_VCC|U2+U3 switching": {
+    "Zmax": 5.056911916111872,
+    "pass_5pct": false,
+    "frac_above": 0.05637982195845697
+   },
+   "U2_VCC|U2 edges only": {
+    "Zmax": 10.966419092829188,
+    "pass_5pct": false,
+    "frac_above": 0.017241379310344827
+   },
+   "U2_VCC|U2+U3 (IBIS edge band)": {
+    "Zmax": 5.056911916111872,
+    "pass_5pct": false,
+    "frac_above": 0.0410958904109589
+   },
+   "U3_VCC|U2+U3 (IBIS edge band)": {
+    "Zmax": 3.2742489853384305,
+    "pass_5pct": false,
+    "frac_above": 0.03767123287671233
+   },
+   "U3_VCC|enable step (Q1 on)": {
+    "Zmax": 0.019741773420107835,
+    "pass_5pct": true,
+    "frac_above": 0.0
+   },
+   "U3_VCC|U2+U3 switching": {
+    "Zmax": 3.2742489853384305,
+    "pass_5pct": false,
+    "frac_above": 0.05341246290801187
+   }
+  },
+  "drv_damp_RC": {
+   "U2_VCC|enable step (Q1 on)": {
+    "Zmax": 0.023707612416587562,
+    "pass_5pct": true,
+    "frac_above": 0.0
+   },
+   "U2_VCC|U2+U3 switching": {
+    "Zmax": 5.147014420633353,
+    "pass_5pct": false,
+    "frac_above": 0.09495548961424333
+   },
+   "U2_VCC|U2 edges only": {
+    "Zmax": 25.93245349068851,
+    "pass_5pct": false,
+    "frac_above": 0.1896551724137931
+   },
+   "U2_VCC|U2+U3 (IBIS edge band)": {
+    "Zmax": 1.185118861510558,
+    "pass_5pct": true,
+    "frac_above": 0.0
+   },
+   "U3_VCC|U2+U3 (IBIS edge band)": {
+    "Zmax": 2.8713751420601255,
+    "pass_5pct": false,
+    "frac_above": 0.0958904109589041
+   },
+   "U3_VCC|enable step (Q1 on)": {
+    "Zmax": 0.02611160915694329,
+    "pass_5pct": true,
+    "frac_above": 0.0
+   },
+   "U3_VCC|U2+U3 switching": {
+    "Zmax": 15.00671868873457,
+    "pass_5pct": false,
+    "frac_above": 0.20474777448071216
+   }
+  },
+  "drv_esr_100n": {
+   "U2_VCC|enable step (Q1 on)": {
+    "Zmax": 0.024628287129237335,
+    "pass_5pct": true,
+    "frac_above": 0.0
+   },
+   "U2_VCC|U2+U3 switching": {
+    "Zmax": 11.923030660509507,
+    "pass_5pct": false,
+    "frac_above": 0.1572700296735905
+   },
+   "U2_VCC|U2 edges only": {
+    "Zmax": 288.2020079225668,
+    "pass_5pct": false,
+    "frac_above": 0.41379310344827586
+   },
+   "U2_VCC|U2+U3 (IBIS edge band)": {
+    "Zmax": 2.167582977692381,
+    "pass_5pct": false,
+    "frac_above": 0.05136986301369863
+   },
+   "U3_VCC|U2+U3 (IBIS edge band)": {
+    "Zmax": 3.0236342048459197,
+    "pass_5pct": false,
+    "frac_above": 0.0958904109589041
+   },
+   "U3_VCC|enable step (Q1 on)": {
+    "Zmax": 0.0268346671130348,
+    "pass_5pct": true,
+    "frac_above": 0.0
+   },
+   "U3_VCC|U2+U3 switching": {
+    "Zmax": 14.972191045820574,
+    "pass_5pct": false,
+    "frac_above": 0.20474777448071216
+   }
+  },
+  "fb_damped": {
+   "U2_VCC|enable step (Q1 on)": {
+    "Zmax": 0.024559769327476215,
+    "pass_5pct": true,
+    "frac_above": 0.0
+   },
+   "U2_VCC|U2+U3 switching": {
+    "Zmax": 13.387567844528322,
+    "pass_5pct": false,
+    "frac_above": 0.1572700296735905
+   },
+   "U2_VCC|U2 edges only": {
+    "Zmax": 306.97573175692713,
+    "pass_5pct": false,
+    "frac_above": 0.41379310344827586
+   },
+   "U2_VCC|U2+U3 (IBIS edge band)": {
+    "Zmax": 2.0630641596822215,
+    "pass_5pct": false,
+    "frac_above": 0.04794520547945205
+   },
+   "U3_VCC|U2+U3 (IBIS edge band)": {
+    "Zmax": 1.7689140022702554,
+    "pass_5pct": false,
+    "frac_above": 0.03767123287671233
+   },
+   "U3_VCC|enable step (Q1 on)": {
+    "Zmax": 0.026448227043673667,
+    "pass_5pct": true,
+    "frac_above": 0.0
+   },
+   "U3_VCC|U2+U3 switching": {
+    "Zmax": 7.79665441445755,
+    "pass_5pct": false,
+    "frac_above": 0.1543026706231454
+   }
+  },
+  "fb_to_0R": {
+   "U2_VCC|enable step (Q1 on)": {
+    "Zmax": 0.02438061637456657,
+    "pass_5pct": true,
+    "frac_above": 0.0
+   },
+   "U2_VCC|U2+U3 switching": {
+    "Zmax": 16.03066663053758,
+    "pass_5pct": false,
+    "frac_above": 0.1572700296735905
+   },
+   "U2_VCC|U2 edges only": {
+    "Zmax": 306.68801776674485,
+    "pass_5pct": false,
+    "frac_above": 0.41379310344827586
+   },
+   "U2_VCC|U2+U3 (IBIS edge band)": {
+    "Zmax": 2.059793470762026,
+    "pass_5pct": false,
+    "frac_above": 0.04794520547945205
+   },
+   "U3_VCC|U2+U3 (IBIS edge band)": {
+    "Zmax": 2.692900895511474,
+    "pass_5pct": false,
+    "frac_above": 0.08904109589041095
+   },
+   "U3_VCC|enable step (Q1 on)": {
+    "Zmax": 0.026325832545303508,
+    "pass_5pct": true,
+    "frac_above": 0.0
+   },
+   "U3_VCC|U2+U3 switching": {
+    "Zmax": 16.84497734787646,
+    "pass_5pct": false,
+    "frac_above": 0.19881305637982197
+   }
+  }
+ },
+ "const": {
+  "f_knee_u2": 8750000000.0,
+  "f_knee_u3": 2333333333.333333,
+  "f_knee_wifi": 3500000.0,
+  "f_knee_dig": 349999999.99999994,
+  "dI_xiao_A": 0.318
+ }
+}

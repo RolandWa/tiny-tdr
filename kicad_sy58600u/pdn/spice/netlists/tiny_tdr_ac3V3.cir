@@ -1,0 +1,38 @@
+* +3V3 at XIAO pin, module capacitors included
+I1 0 pin DC 0 AC 1
+Rvrm pin_v vin 0.1
+Lvrm vin 0 100n
+Lp pin pin_v 5n
+LC9_m pin C9_a 1.8e-09
+RC9 C9_a C9_b 0.01
+CC9 C9_b 0 5e-06
+LM1_m pin_v M1_a 1.5e-09
+RM1 M1_a M1_b 0.02
+CM1 M1_b 0 2.2e-06
+LM2_m pin_v M2_a 1.5e-09
+RM2 M2_a M2_b 0.02
+CM2 M2_b 0 2.2e-06
+LM3_m pin_v M3_a 1.5e-09
+RM3 M3_a M3_b 0.02
+CM3 M3_b 0 2.2e-06
+LM4_m pin_v M4_a 1.5e-09
+RM4 M4_a M4_b 0.02
+CM4 M4_b 0 1e-06
+LM5_m pin_v M5_a 1.5e-09
+RM5 M5_a M5_b 0.02
+CM5 M5_b 0 1e-06
+LM6_m pin_v M6_a 1.5e-09
+RM6 M6_a M6_b 0.02
+CM6 M6_b 0 1e-07
+LM7_m pin_v M7_a 1.5e-09
+RM7 M7_a M7_b 0.02
+CM7 M7_b 0 1e-07
+LM8_m pin_v M8_a 1.5e-09
+RM8 M8_a M8_b 0.02
+CM8 M8_b 0 1e-07
+LM9_m pin_v M9_a 1.5e-09
+RM9 M9_a M9_b 0.02
+CM9 M9_b 0 1e-07
+Cpl pin 0 860p
+.ac dec 100 1k 20G
+.end

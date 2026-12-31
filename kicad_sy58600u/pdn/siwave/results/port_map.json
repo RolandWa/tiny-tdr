@@ -1,0 +1,194 @@
+{
+ "edb": "D:\\Ansys_proj\\Tiny_TDR_RF\\siwave\\edb\\tiny_tdr_pdn_ports_v9.aedb",
+ "z0": 1.0,
+ "touchstone": "D:\\Ansys_proj\\Tiny_TDR_RF\\siwave\\edb\\tiny_tdr_pdn_ports_v9.s17p",
+ "ports": [
+  {
+   "port": 1,
+   "name": "C6_VCC",
+   "comp": "C6",
+   "pin": "1",
+   "net": "/VCC_DRV",
+   "ref_comp": null,
+   "ref_pin": "4294967366",
+   "dist_mm": 1.283,
+   "role": "CAP"
+  },
+  {
+   "port": 2,
+   "name": "C7_VCC",
+   "comp": "C7",
+   "pin": "1",
+   "net": "/VCC_DRV",
+   "ref_comp": null,
+   "ref_pin": "4294967377",
+   "dist_mm": 1.673,
+   "role": "CAP"
+  },
+  {
+   "port": 3,
+   "name": "C10_VCC",
+   "comp": "C10",
+   "pin": "1",
+   "net": "/VCC_DRV",
+   "ref_comp": null,
+   "ref_pin": "4294967432",
+   "dist_mm": 2.479,
+   "role": "CAP"
+  },
+  {
+   "port": 4,
+   "name": "C2_VCC",
+   "comp": "C2",
+   "pin": "1",
+   "net": "/VCC_DRV",
+   "ref_comp": null,
+   "ref_pin": "4294967430",
+   "dist_mm": 1.75,
+   "role": "CAP"
+  },
+  {
+   "port": 5,
+   "name": "C5_VT",
+   "comp": "C5",
+   "pin": "1",
+   "net": "/VT_REF",
+   "ref_comp": null,
+   "ref_pin": "4294967395",
+   "dist_mm": 1.756,
+   "role": "CAP2"
+  },
+  {
+   "port": 6,
+   "name": "C5_VCC",
+   "comp": "C5",
+   "pin": "2",
+   "net": "/VCC_DRV",
+   "ref_comp": null,
+   "ref_pin": "4294967401",
+   "dist_mm": 1.68,
+   "role": "CAP2"
+  },
+  {
+   "port": 7,
+   "name": "C9_3V3",
+   "comp": "C9",
+   "pin": "1",
+   "net": "/+3V3",
+   "ref_comp": null,
+   "ref_pin": "4294967461",
+   "dist_mm": 1.879,
+   "role": "CAP"
+  },
+  {
+   "port": 8,
+   "name": "U2_VCC",
+   "comp": "U2",
+   "pin": "8",
+   "net": "/VCC_DRV",
+   "ref_comp": null,
+   "ref_pin": "4294967379",
+   "dist_mm": 1.23,
+   "role": "IC"
+  },
+  {
+   "port": 9,
+   "name": "U3_VCC",
+   "comp": "U3",
+   "pin": "5",
+   "net": "/VCC_DRV",
+   "ref_comp": null,
+   "ref_pin": "4294967423",
+   "dist_mm": 2.477,
+   "role": "IC"
+  },
+  {
+   "port": 10,
+   "name": "U1_3V3",
+   "comp": "U1",
+   "pin": "12",
+   "net": "/+3V3",
+   "ref_comp": null,
+   "ref_pin": "4294967462",
+   "dist_mm": 3.118,
+   "role": "IC"
+  },
+  {
+   "port": 11,
+   "name": "U1_VBAT",
+   "comp": "U1",
+   "pin": "15",
+   "net": "/VBAT",
+   "ref_comp": null,
+   "ref_pin": "4294967457",
+   "dist_mm": 6.572,
+   "role": "IC"
+  },
+  {
+   "port": 12,
+   "name": "J1_VBAT",
+   "comp": "J1",
+   "pin": "1",
+   "net": "/VBAT",
+   "ref_comp": null,
+   "ref_pin": "4294967347",
+   "dist_mm": 2.0,
+   "role": "SRC"
+  },
+  {
+   "port": 13,
+   "name": "U1_VBUS",
+   "comp": "U1",
+   "pin": "14",
+   "net": "/VBUS_5V",
+   "ref_comp": null,
+   "ref_pin": "4294967464",
+   "dist_mm": 3.412,
+   "role": "IC"
+  },
+  {
+   "port": 14,
+   "name": "FB1_A",
+   "comp": "FB1",
+   "pin": "1",
+   "net": "Net-(Q1-D)",
+   "ref_comp": null,
+   "ref_pin": "4294967434",
+   "dist_mm": 3.853,
+   "role": "FB"
+  },
+  {
+   "port": 15,
+   "name": "FB1_B",
+   "comp": "FB1",
+   "pin": "2",
+   "net": "/VCC_DRV",
+   "ref_comp": null,
+   "ref_pin": "4294967420",
+   "dist_mm": 4.633,
+   "role": "FB"
+  },
+  {
+   "port": 16,
+   "name": "Q1_S",
+   "comp": "Q1",
+   "pin": "2",
+   "net": "/+3V3",
+   "ref_comp": null,
+   "ref_pin": "4294967437",
+   "dist_mm": 4.701,
+   "role": "Q"
+  },
+  {
+   "port": 17,
+   "name": "Q1_D",
+   "comp": "Q1",
+   "pin": "3",
+   "net": "Net-(Q1-D)",
+   "ref_comp": null,
+   "ref_pin": "4294967435",
+   "dist_mm": 6.79,
+   "role": "Q"
+  }
+ ]
+}

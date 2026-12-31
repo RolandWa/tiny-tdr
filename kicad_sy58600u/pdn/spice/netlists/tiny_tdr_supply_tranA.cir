@@ -1,0 +1,17 @@
+* Tiny TDR supply current, case A
+.include D:/Ansys_proj/Tiny_TDR_RF/spice_pdn/models/SN74LVC2G14_ngspice.cir
+Vdd vcc 0 DC 3.3
+Vs2 vcc u2v 0
+Vs3 vcc u3v 0
+Vvt vt 0 DC 2.1
+Iu2 u2v 0 PULSE(0.029 0.045 5.36e-08 6.67e-11 6.67e-11 1e-07 1)
+Vgpio a1 0 PULSE(0 3.3 5e-08 1e-09 1e-09 1e-07 1)
+XG1 b1 a1 u3v 0 SN74LVC2G14
+XG2 o2 b1 u3v 0 SN74LVC2G14
+R5 o2 in1 150
+C3 in1 in2 1e-07
+Rin in2 vt 50
+Cvt vt 0 10n
+.options reltol=1e-4
+.tran 2p 4e-07
+.end
