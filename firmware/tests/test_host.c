@@ -18,6 +18,7 @@
 #include "cmd_parser.h"
 #include "awake_logic.h"
 #include "pulse_calc.h"
+#include "genmode.h"
 
 static int g_checks = 0, g_fail = 0;
 #define CHECK(cond) do { g_checks++; if (!(cond)) { g_fail++; \
@@ -31,6 +32,7 @@ typedef struct {
     int out_on, running, vbus, sleep_req, window_open, bat_ok;
     uint32_t bat, awake_min, nvs_min; int nvs_has, nvs_fail;
     int n_single, n_start, n_stop, n_extend;
+    uint32_t gstep; int gon;
     awake_t aw;
 } fake_t;
 
@@ -55,19 +57,24 @@ static int f_bat(void *c, uint32_t *mv) { fake_t *f = c; if (!f->bat_ok) return 
 static int f_running(void *c) { return ((fake_t *)c)->running; }
 static int f_vbus(void *c) { return ((fake_t *)c)->vbus; }
 static const char *f_reason(void *c) { (void)c; return "wake_button"; }
+static int f_gset(void *c, uint32_t st) { ((fake_t *)c)->gstep = st; return 0; }
+static uint32_t f_gget(void *c) { return ((fake_t *)c)->gstep; }
+static int f_gon(void *c, int on) { ((fake_t *)c)->gon = on; return 0; }
+static int f_gongot(void *c) { return ((fake_t *)c)->gon; }
 
 static void setup(cmd_t *cmd, tdr_ops_t *ops, fake_t *f)
 {
     awake_store_t st = { f_nvs_load, f_nvs_save, f };
     memset(f, 0, sizeof *f);
     f->freq = TDR_FREQ_DEFAULT_HZ; f->width = TDR_WIDTH_DEFAULT_NS; f->window_open = 1;
-    f->bat_ok = 1; f->bat = 3987;
+    f->bat_ok = 1; f->bat = 3987; f->gstep = 10;
     awake_init(&f->aw, &st);
     memset(ops, 0, sizeof *ops);
     ops->ctx = f; ops->pulse_single = f_single; ops->pulse_start = f_start; ops->pulse_stop = f_stop;
     ops->set_freq = f_setf; ops->get_freq = f_getf; ops->set_width = f_setw; ops->get_width = f_getw;
     ops->out_enable = f_out; ops->out_get = f_outget; ops->awake_set = f_aset; ops->awake_get = f_aget;
     ops->awake_left = f_aleft; ops->awake_extend = f_aext; ops->sleep_now = f_sleep; ops->bat_mv = f_bat;
+    ops->gen_set_step = f_gset; ops->gen_get_step = f_gget; ops->gen_set_on = f_gon; ops->gen_get_on = f_gongot;
     ops->pulse_running = f_running; ops->vbus = f_vbus; ops->reset_reason = f_reason;
     ops->fw_version = "9.9.9"; ops->build_date = "Jan 1 2026";
     cmd_init(cmd, ops);
@@ -154,10 +161,10 @@ static void test_parser2(void)
     CHECK_STR(run(&c, "BAT?"), "ERR hardware");
     f.bat_ok = 1;
     CHECK_STR(run(&c, "STATUS?"),
-        "awake_left=1790 out_enable=0 pulse_state=idle vbus=0 vbat_mV=3987 reset_reason=wake_button");
+        "awake_left=1790 out_enable=0 pulse_state=idle vbus=0 vbat_mV=3987 reset_reason=wake_button gen=0 step=10");
     f.vbus = 1; f.running = 1; f.out_on = 1; f.bat_ok = 0;
     CHECK_STR(run(&c, "STATUS?"),
-        "awake_left=1790 out_enable=1 pulse_state=running vbus=1 vbat_mV=NA reset_reason=wake_button");
+        "awake_left=1790 out_enable=1 pulse_state=running vbus=1 vbat_mV=NA reset_reason=wake_button gen=0 step=10");
     CHECK_STR(run(&c, "SLEEP"), "OK");
     CHECK(f.sleep_req == 1);
 
@@ -254,7 +261,7 @@ static void test_awake(void)
             on_low += (uint32_t)led_level(LED_MODE_LOW_BATTERY, s);
             on_off += (uint32_t)led_level(LED_MODE_OFF, s);
         }
-        CHECK(on_awake == 1 && on_drv == 4 && on_low == 2 && on_off == 0);
+        CHECK(on_awake == 1 && on_drv == 4 && on_low == 20 && on_off == 0);
         CHECK(led_level(LED_MODE_AWAKE, 40) == 1);               /* wraps */
         CHECK(led_select_mode(0, 1, 1) == LED_MODE_OFF);
         CHECK(led_select_mode(1, 1, 1) == LED_MODE_LOW_BATTERY);
@@ -264,6 +271,92 @@ static void test_awake(void)
         CHECK(led_slots_until_change(LED_MODE_AWAKE, 1) == 39);  /* off until next flash */
         CHECK(led_slots_until_change(LED_MODE_OFF, 7) == TDR_LED_CYCLE_SLOTS);
     }
+}
+
+
+static void test_gen(void)
+{
+    cmd_t c; tdr_ops_t o; fake_t f; setup(&c, &o, &f);
+    uint32_t s, b, d;
+    /* 1-2-5 series 1 kHz .. 100 MHz */
+    CHECK(gen_freq_hz(1) == 1000 && gen_freq_hz(2) == 2000 && gen_freq_hz(3) == 5000 && gen_freq_hz(4) == 10000);
+    CHECK(gen_freq_hz(13) == 10000000 && gen_freq_hz(14) == 20000000 && gen_freq_hz(15) == 50000000 && gen_freq_hz(16) == 100000000);
+    CHECK(gen_freq_hz(0) == 0 && gen_freq_hz(17) == 0);
+    for (s = 1; s <= 14; s++) CHECK(gen_reachable(s));
+    CHECK(!gen_reachable(15) && !gen_reachable(16) && !gen_reachable(0));
+    CHECK(gen_next_step(1) == 2 && gen_next_step(13) == 14 && gen_next_step(14) == 1 && gen_next_step(0) == 1);
+    /* LEDC maths: exact 50 % duty, divider >= 1 */
+    for (s = 1; s <= 14; s++) {
+        CHECK(gen_ledc_square(gen_freq_hz(s), &b, &d) == 0);
+        CHECK(d * 2u == (1u << b));
+        CHECK(((uint64_t)gen_freq_hz(s) << b) <= TDR_LEDC_CLK_HZ);
+    }
+    CHECK(gen_ledc_square(20000000, &b, &d) == 0 && b == 2 && d == 2);
+    CHECK(gen_ledc_square(50000000, &b, &d) == -1);
+    /* blink codes: unique, correct flash counts, within cycle */
+    for (s = 1; s <= 14; s++) {
+        uint32_t cyc = gen_led_cycle(s), i, rises = 0, longs = 0, shorts = 0, run = 0;
+        for (i = 0; i < cyc; i++) {
+            if (gen_led_level(s, i)) { run++; if (i == 0 || !gen_led_level(s, i - 1)) rises++; }
+            else { if (run >= 6) longs++; else if (run > 0) shorts++; run = 0; }
+        }
+        CHECK(longs == (s - 1) / 3 + 1);
+        CHECK(shorts == (s - 1) % 3 + 1);
+        CHECK(rises == longs + shorts);
+        CHECK(gen_led_level(s, cyc - 1) == 0);               /* ends dark: pause before repeat */
+    }
+    {   /* all patterns differ pairwise */
+        uint32_t a, bb, i, same;
+        for (a = 1; a <= 14; a++) for (bb = a + 1; bb <= 14; bb++) {
+            uint32_t n = gen_led_cycle(a) > gen_led_cycle(bb) ? gen_led_cycle(a) : gen_led_cycle(bb);
+            same = 1;
+            for (i = 0; i < n * 2; i++) if (gen_led_level(a, i) != gen_led_level(bb, i)) { same = 0; break; }
+            CHECK(!same);
+        }
+    }
+    CHECK(gen_alarm_level(0) == 1 && gen_alarm_level(1) == 1 && gen_alarm_level(2) == 0 && gen_alarm_level(3) == 0 && gen_alarm_level(4) == 1);
+    /* button: short click, long press, wake-up press swallowed */
+    {
+        btn_t bt; int i; btn_event_t ev;
+        btn_init(&bt, 0);
+        CHECK(btn_update(&bt, 1, 50) == BTN_NONE && btn_update(&bt, 1, 50) == BTN_NONE);
+        CHECK(btn_update(&bt, 0, 50) == BTN_SHORT);
+        CHECK(btn_update(&bt, 0, 50) == BTN_NONE);
+        btn_init(&bt, 0); ev = BTN_NONE;
+        for (i = 0; i < 25; i++) { btn_event_t e = btn_update(&bt, 1, 50); if (e != BTN_NONE) ev = e; }
+        CHECK(ev == BTN_LONG);
+        CHECK(btn_update(&bt, 0, 50) == BTN_NONE);           /* release after long press: no extra short */
+        btn_init(&bt, 1);                                   /* woke by this press */
+        CHECK(btn_update(&bt, 1, 50) == BTN_NONE);
+        CHECK(btn_update(&bt, 0, 50) == BTN_NONE);          /* swallowed */
+        CHECK(btn_update(&bt, 1, 50) == BTN_NONE && btn_update(&bt, 0, 50) == BTN_SHORT);  /* next click counts */
+    }
+    /* persistent configuration sanitising */
+    {
+        tdr_cfg_t k; cfg_default(&k);
+        CHECK(cfg_sanitize(&k) == 0 && k.gen_step == 10 && k.gen_on == 0);
+        k.gen_step = 15; CHECK(cfg_sanitize(&k) == 1 && k.gen_step == 10);
+        k.gen_on = 7; CHECK(cfg_sanitize(&k) == 1 && k.gen_on == 0);
+        k.freq_hz = 5; CHECK(cfg_sanitize(&k) == 1 && k.freq_hz == TDR_FREQ_DEFAULT_HZ);
+        k.version = 99; k.gen_step = 3; k.gen_on = 1; CHECK(cfg_sanitize(&k) == 1 && k.version == CFG_VERSION && k.gen_on == 0);
+        cfg_default(&k); k.gen_step = 14; k.gen_on = 1; k.freq_hz = 20000; k.width_ns = 500;
+        CHECK(cfg_sanitize(&k) == 0 && k.gen_step == 14 && k.gen_on == 1 && k.freq_hz == 20000 && k.width_ns == 500);
+    }
+    /* commands */
+    CHECK_STR(run(&c, "GEN:STEP?"), "10,1000000");
+    CHECK_STR(run(&c, "GEN:STEP 13"), "OK");
+    CHECK_STR(run(&c, "gen:step?"), "13,10000000");
+    CHECK_STR(run(&c, "GEN:STEP 15"), "ERR range");
+    CHECK_STR(run(&c, "GEN:STEP 0"), "ERR range");
+    CHECK_STR(run(&c, "GEN:STEP x"), "ERR syntax");
+    CHECK_STR(run(&c, "GEN:STEP"), "ERR syntax");
+    CHECK_STR(run(&c, "GEN:ON"), "OK");
+    CHECK(f.gon == 1);
+    CHECK_STR(run(&c, "GEN:OFF"), "OK");
+    CHECK(f.gon == 0);
+    CHECK_STR(run(&c, "GEN:ON 1"), "ERR syntax");
+    CHECK_STR(run(&c, "GEN:TABLE?"), "1:1k,2:2k,3:5k,4:10k,5:20k,6:50k,7:100k,8:200k,9:500k,10:1M,11:2M,12:5M,13:10M,14:20M,15:50M(NA),16:100M(NA)");
+    CHECK(strstr(run(&c, "STATUS?"), "gen=0 step=13") != NULL);
 }
 
 static void test_pulse_calc(void)
@@ -312,6 +405,7 @@ int main(void)
     test_linebuf();
     test_awake();
     test_pulse_calc();
+    test_gen();
     printf("%d checks, %d failed\n", g_checks, g_fail);
     return g_fail ? 1 : 0;
 }

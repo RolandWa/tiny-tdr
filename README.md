@@ -121,3 +121,7 @@ interface); scripts and results live in the existing folders `hfss\`, `hfss_tdr\
 `kicad\` original TDR1 board, `eagle\`, `freecad\`, `hfss\`, `hfss_tdr\`, `circuit\`, `spice\`,
 `scripts\`, `tests\`, `reports\` – the new variant will be added as separate folders/files on this
 branch without overwriting the original TDR1 files.
+
+
+## User how-to
+`HOWTO_Tiny_TDR.md` / `HOWTO_Tiny_TDR.pdf` - two-page printable guide: button, LED blink-code table, low-battery alarm, USB commands. Firmware details: `firmware\README.md`.

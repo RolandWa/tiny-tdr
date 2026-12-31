@@ -59,6 +59,10 @@ typedef struct tdr_ops {
     int      (*pulse_running)(void *ctx);
     int      (*vbus)(void *ctx);
     const char *(*reset_reason)(void *ctx);
+    int      (*gen_set_step)(void *ctx, uint32_t step);  /* 1..14; TDR_E_RANGE if not reachable; persists */
+    uint32_t (*gen_get_step)(void *ctx);
+    int      (*gen_set_on)(void *ctx, int on);           /* generator mode on/off (square wave, 50 %); persists */
+    int      (*gen_get_on)(void *ctx);
     const char *fw_version;                         /* e.g. "0.1.0" */
     const char *build_date;                         /* e.g. __DATE__ " " __TIME__ */
 } tdr_ops_t;

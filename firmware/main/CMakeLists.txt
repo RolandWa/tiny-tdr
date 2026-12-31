@@ -2,7 +2,7 @@
 # pulse_calc) have no ESP-IDF dependency and are also compiled by tests/run_host_tests.ps1.
 # No esp_wifi / bt / lwip components are required: the build contains no radio code.
 idf_component_register(
-    SRCS "app_main.c" "cmd_parser.c" "awake_logic.c" "pulse_calc.c" "pulse.c" "power.c"
+    SRCS "app_main.c" "cmd_parser.c" "awake_logic.c" "pulse_calc.c" "genmode.c" "pulse.c" "power.c"
     INCLUDE_DIRS "."
     REQUIRES driver esp_adc esp_timer nvs_flash esp_system esp_hw_support freertos
 )

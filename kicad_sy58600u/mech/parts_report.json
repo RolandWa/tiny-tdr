@@ -1,28 +1,28 @@
 {
   "plunger": {
     "z_tip": -4.884200000000001,
-    "z_cap0": -24.1,
-    "z_cap1": -22.6,
-    "rod_len": 19.2158,
-    "volume_mm3": 277.3,
-    "mass_g_petg": 0.35,
+    "z_cap0": -24.7,
+    "z_cap1": -23.2,
+    "rod_len": 19.8158,
+    "volume_mm3": 283.4,
+    "mass_g_petg": 0.36,
     "bbox_mm": [
       8.0,
       8.0,
-      19.22
+      19.82
     ],
-    "euler_Pcr_N": 264.5
+    "euler_Pcr_N": 248.7
   },
   "lightpipe": {
     "z_top": -2.4842,
-    "z_bot": -22.1,
-    "length": 19.6158,
+    "z_bot": -22.7,
+    "length": 20.215799999999998,
     "qty": 2,
-    "volume_mm3": 148.0,
+    "volume_mm3": 152.2,
     "bbox_mm": [
       4.6,
       4.6,
-      19.62
+      20.22
     ]
   },
   "frame": "z=0 on F.Cu, +z to the floor; STL z coordinates are the assembled positions",

@@ -146,6 +146,7 @@ void power_light_sleep_ms(uint32_t ms)
     if (ms == 0) return;
     esp_sleep_enable_timer_wakeup((uint64_t)ms * 1000ull);
     gpio_wakeup_enable(PIN_VBUS_SENSE, GPIO_INTR_HIGH_LEVEL);
+    gpio_wakeup_enable(PIN_BTN_WAKE, GPIO_INTR_LOW_LEVEL);   /* button press ends light sleep (generator step / stop) */
     esp_sleep_enable_gpio_wakeup();
     esp_light_sleep_start();
 }

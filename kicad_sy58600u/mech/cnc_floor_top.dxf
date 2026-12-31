@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461406.6110300925
+2461406.6199421296
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461406.6110300925
+2461406.6199421296
   9
 $TDUUPDATE
  40
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{63A10737-E8CC-478C-BE3E-B3FB3962B49C}
+{7800D038-9B1E-434B-8E2B-AEADFD1BC3BC}
   9
 $VERSIONGUID
   2
-{7ADFC4EF-2696-4469-9F6F-18473609B780}
+{8813D2A0-9EB2-4720-BD0F-30B1BA35925F}
   9
 $EXTNAMES
 290
@@ -5547,7 +5547,7 @@ AcDbText
  40
 1.6
   1
-Z0 = outer floor face; floor 2.2 mm [?] -> cut to Z-2.5 (sacrificial backing).
+Z0 = outer floor face; floor 1.6 mm [?] -> cut to Z-1.9 (sacrificial backing).
  11
 98.6
  21
@@ -5643,7 +5643,7 @@ AcDbText
  40
 1.6
   1
-   jack thread protrudes 1.94 mm above Z0 (needs >= 3.5) [?]
+   jack thread protrudes 2.54 mm above Z0 (needs >= 3.5) [?]
  11
 98.6
  21
@@ -6903,7 +6903,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-31T13:39:53.981637+00:00
+1.4.5 @ 2026-12-31T13:52:43.995217+00:00
   0
 VISUALSTYLE
   5
@@ -7615,7 +7615,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-31T13:39:53.987505+00:00
+1.4.5 @ 2026-12-31T13:52:43.999310+00:00
   0
 ENDSEC
   0

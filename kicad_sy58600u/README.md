@@ -34,13 +34,13 @@ Evidence: [V] verified in a file/HFSS result, [?] unverified.
 ## Layout rev B (board centre = origin, y down) - PCB hangs under the casting floor, F.Cu up, lid with 4 screws below
 * F.Cu (towards the floor): J2 (OUT1) at x = -36.96, rot 270, J3 (vertical SMA, OUT2) at (0, 0), XIAO at (33, 0) rot 270 (USB-C to the right wall) - all unchanged. RF chain unchanged (R12, R9, R8, star node x = -15, R7, R10, R11, U2 at (-8, -6)).
 * Driver supply now beside U2 on the top edge: FB1 (-1, -12.5), C2 (3, -12.5), Q1 (10, -12.5), R3 (15, -12.5); VBUS divider R14/R15 (19.5/23.5, -12.5); PULSE source resistor R5 (27, -12.5) at the XIAO D4 pad; C9 10 uF (33, 12.5).
-* B.Cu (towards the lid): J1 LiPo JST PH S2B-PH-SM4-TB (-10, 10.5), VBAT divider R1/R2/C1, LEDs D1 (9.5, 13.5), D2 (16, 13.5) with R4/R16, wake button SW1 (26, 12), R13/C8. Battery free volume x -30..6, y -14..8, height 18.5 mm to the lid.
+* B.Cu (towards the lid): J1 LiPo JST PH S2B-PH-SM4-TB (-10, 10.5), VBAT divider R1/R2/C1, LEDs D1 (9.5, 13.5), D2 (16, 13.5) with R4/R16, wake button SW1 (26, 12), R13/C8. Battery free volume x -30..6, y -14..8, height 19.1 mm to the lid.
 * Verification rev B: DRC 0 violations / 0 unconnected / 0 footprint errors; schematic ERC only the intentional Q1 warning; `continuity_audit.json` pass.
 * RF line lengths (`continuity_audit.json`): Q_OUT 9.3 mm, node-to-J2 about 23 mm, node-to-J3 about 22 mm.
 
 ## Mechanics (`mech\`, frame: z = 0 on F.Cu, +z to the floor)
 * `tdr_mech_params.py` (all dimensions, [?] = to measure), `gen_cnc_dxf.py` -> `cnc_floor_top.dxf` (vertical SMA hole at the exact centre), `cnc_wall_left_SMA.dxf`, `cnc_wall_right_USB.dxf`, `cnc_lid_outside.dxf` (2 light-pipe holes, 1 plunger hole); `gen_printed_parts.py` -> `plunger_SW1.stl`, `lightpipe_x2.stl`, `parts_report.json` (watertight, buckling SF, travel checks pass).
-* Free height under the PCB 18.5 mm; XIAO clearance to the floor 0.5 mm; **SMA jack protrudes only 1.94 mm above the floor (antenna needs ~3.5 mm) [?]** - decision needed (relief pocket / taller jack), casting must be measured.
+* Free height under the PCB 19.1 mm; XIAO clearance to the floor 0.5 mm; **SMA jack protrudes only 2.54 mm above the floor (floor 1.6 mm [V from the AD8317 STEP]; antenna needs ~3.5 mm [?])** - decision needed (relief pocket / taller jack), casting must be measured.
 
 ## Firmware (`..\firmware\`)
 * Deep sleep by default, wake by button or VBUS, awake window `AWAKE:TIME` 1..240 min (default 30). 204 host checks pass; ESP-IDF build not run (not installed).

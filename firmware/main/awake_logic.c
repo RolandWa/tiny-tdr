@@ -71,7 +71,7 @@ static uint64_t led_mask(led_mode_t mode)
     switch (mode) {
     case LED_MODE_AWAKE:       return 1ull << 0;                                   /* 1 flash / 2 s  */
     case LED_MODE_DRIVER_ON:   return (1ull << 0) | (1ull << 10) | (1ull << 20) | (1ull << 30); /* 4 flashes / 2 s */
-    case LED_MODE_LOW_BATTERY: return (1ull << 0) | (1ull << 4);                   /* double flash   */
+    case LED_MODE_LOW_BATTERY: return 0x3333333333ull;                              /* continuous alarm: 100 ms on / 100 ms off (5 Hz) */
     default:                   return 0;
     }
 }

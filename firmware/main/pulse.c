@@ -12,6 +12,7 @@
 #include "board_pins.h"
 #include "cmd_parser.h"   /* TDR_E_* codes */
 #include "pulse_calc.h"
+#include "genmode.h"
 #include "tdr_limits.h"
 
 #include "driver/gpio.h"
@@ -81,12 +82,9 @@ out:
     return rc;
 }
 
-int pulse_start(uint32_t freq_hz, uint32_t width_ns)
+/* Starts the LEDC timer/channel on GPIO6 with the given resolution and duty count. */
+static int ledc_run(uint32_t freq_hz, uint32_t bits, uint32_t duty)
 {
-    uint32_t bits, duty, actual;
-    if (s_running) pulse_stop();
-    if (pulse_calc_ledc(freq_hz, width_ns, &bits, &duty, &actual) != 0) return TDR_E_RANGE;
-
     ledc_timer_config_t tcfg = {
         .speed_mode = LEDC_MODE, .timer_num = LEDC_TIMER,
         .duty_resolution = (ledc_timer_bit_t)bits, .freq_hz = freq_hz,
@@ -101,6 +99,22 @@ int pulse_start(uint32_t freq_hz, uint32_t width_ns)
     if (ledc_channel_config(&ccfg) != ESP_OK) return TDR_E_HW;
     s_running = 1;
     return TDR_OK;
+}
+
+int pulse_start(uint32_t freq_hz, uint32_t width_ns)
+{
+    uint32_t bits, duty, actual;
+    if (s_running) pulse_stop();
+    if (pulse_calc_ledc(freq_hz, width_ns, &bits, &duty, &actual) != 0) return TDR_E_RANGE;
+    return ledc_run(freq_hz, bits, duty);
+}
+
+int pulse_start_square(uint32_t freq_hz)
+{
+    uint32_t bits, duty;
+    if (s_running) pulse_stop();
+    if (gen_ledc_square(freq_hz, &bits, &duty) != 0) return TDR_E_RANGE;
+    return ledc_run(freq_hz, bits, duty);
 }
 
 void pulse_stop(void)

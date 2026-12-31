@@ -55,7 +55,7 @@ typedef enum {
     LED_MODE_OFF = 0,       /* window over, waiting for USB removal */
     LED_MODE_AWAKE,         /* one short flash per 2 s */
     LED_MODE_DRIVER_ON,     /* four short flashes per 2 s (every 0.5 s) */
-    LED_MODE_LOW_BATTERY    /* two close flashes per 2 s */
+    LED_MODE_LOW_BATTERY    /* continuous 5 Hz alarm blinking */
 } led_mode_t;
 
 /* Priority: window over -> OFF; low battery -> LOW_BATTERY; driver on -> DRIVER_ON; else AWAKE. */

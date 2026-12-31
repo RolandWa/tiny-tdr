@@ -17,6 +17,7 @@ Evidence labels: **[V]** verified (test / build result shown below), **[?]** unv
 | `main\cmd_parser.[ch]` | ASCII command parser + line assembler (pure C, host-tested) |
 | `main\awake_logic.[ch]` | awake window, NVS abstraction, sleep decision, LED patterns (pure C, host-tested) |
 | `main\pulse_calc.[ch]` | LEDC timing maths (pure C, host-tested) |
+| `main\genmode.[ch]` | generator steps 1-2-5 (1 kHz .. 20 MHz), button short/long logic, LED blink codes, persistent configuration (pure C, host-tested) |
 | `main\pulse.[ch]` | RMT single pulse, LEDC pulse train on GPIO6 (ESP-IDF) |
 | `main\power.[ch]` | driver switch, VBUS/VBAT, light/deep sleep (ESP-IDF) |
 | `main\app_main.c` | glue: USB CDC, window, sleep strategy (ESP-IDF) |
@@ -88,7 +89,7 @@ At 1 MHz the LEDC duty resolution is 6 bit (width granularity about 15.6 ns); th
 * **Battery, no USB** (no host can talk to the device): while nothing runs and the driver is off, the CPU uses timed light
   sleep and only wakes for LED flashes (2.5 % duty, one 50 ms flash per 2 s) or when VBUS appears [?]. With the driver on or a
   pulse train running, the 50 ms loop is used instead (LEDC stops in light sleep).
-* LED: awake = 1 flash/2 s; driver on = 4 flashes/2 s; low battery (< 3300 mV [?]) = double flash/2 s; window closed = off.
+* LED: see `..\HOWTO_Tiny_TDR.md` (printable, 2 pages). Awake = 1 flash/2 s; driver on = 4 flashes/2 s; generator on = blink code of the step (long flashes = decade, short flashes = 1/2/5); **low battery (< 3300 mV [?]) = continuous 5 Hz alarm**, overrides everything; window closed = off.
 * Hardware note: the VBAT divider (470 k + 470 k) draws about 4.5 uA at 4.2 V continuously [calculated, not measured]; only a
   switchable divider would remove it.
 * **No current figures are given: nothing was measured.** Expected deep-sleep current of the XIAO module is dominated by the
@@ -152,3 +153,11 @@ arithmetic and `AWAKE:EXTEND`, VBUS sleep decision, LED patterns, LEDC maths.
 2. Should a short button press during the window start/stop a stored pulse train (stand-alone mode)?
 3. Maximum useful frequency/width of the XIAO GPIO edge into the SY58600U input network: needs a bench measurement.
 4. Low-battery threshold (3300 mV) and whether `OUT:ENABLE 1` should be refused below it.
+
+## Generator mode, button and persistent configuration (added 2026-12-31, fw 0.2.0)
+* Model: TBCG3-RN6 (`..\TBCG3-RN6_Manual.pdf`: fixed comb frequencies chosen by a switch, power-on and low-battery LED). Here: 16-step 1-2-5 series 1 kHz .. 100 MHz; **50 MHz and 100 MHz are not reachable** (LEDC limit 80 MHz / 2 = 40 MHz [?]), so 14 steps up to 20 MHz are usable; 50 % square wave from LEDC (`pulse_start_square`).
+* Button (D0, awake window only): short click = generator on at the stored step, then next step (wraps 20 MHz -> 1 kHz); long press (1 s) = generator off; the press that woke the device is ignored.
+* Commands: `GEN:STEP <1..14>`, `GEN:STEP?` (`10,1000000`), `GEN:ON`, `GEN:OFF`, `GEN:TABLE?`; `STATUS?` now ends with `gen=<0|1> step=<n>`. While the generator is on, `PULSE:SINGLE` / `PULSE:START` return `ERR busy`; `OUT:ENABLE 0` also stops the generator.
+* **Last known configuration** (user requirement): NVS blob `tdr/cfg` = {generator step, generator on/off, `PULSE:FREQ`, `PULSE:WIDTH`}, written on every change (rare, human-driven, so flash wear is negligible), validated on load (wrong version/size/values -> defaults, default step 10 = 1 MHz, generator off). After wake-up (button or VBUS) it is restored and **a generator that was on resumes automatically**; the awake window length is stored separately (`tdr/awake_min`). The end of the window / `SLEEP` does not clear the on-flag.
+* Battery re-checked every 10 s; light sleep is not used while the button is held or the battery is low.
+* Tests: `tests\run_host_tests.ps1` -> 443 checks, 0 failed (steps, LEDC 50 % duty maths, unique blink codes with correct flash counts, button FSM, config sanitising, GEN commands). **ESP-IDF code (`app_main.c`, `pulse.c`, `power.c` changes) is not compiled** [?]; LEDC above 10 MHz, LEDC frequency accuracy at 1 kHz (fractional divider) and AC-coupled low-frequency behaviour are unmeasured [?].

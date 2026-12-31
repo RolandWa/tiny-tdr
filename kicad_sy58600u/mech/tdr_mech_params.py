@@ -16,7 +16,7 @@ USAGE
 
 # ---------------------------------------------------------------- Hammond 1590A (source: AD8317 mech\gen_cnc_dxf.py, gen_levers.py)
 BASE_H = 27.0            # casting height, floor outer face to rim [mm] [V AD8317 gen_cnc_dxf.py BASE_H]
-FLOOR_T = 2.2            # floor thickness [mm] [?] assumed = end-wall thickness WALL_T (not measured); measure the casting
+FLOOR_T = 1.6            # floor thickness [mm] [V measured on ad8317_powermeter\mech\hammond_1590A_machined.step at (0,0): material z -18.02..-16.42 = 1.6 mm; 1.8 mm at x=-30]
 WALL_T = 2.2             # end-wall thickness [mm] [V AD8317 gen_cnc_dxf.py]
 BASE_HW = 19.25          # base outer half width (y) [mm] [V]
 BASE_HL = 46.3           # base outer half length (x) [mm] [V: 'outer 46.3' in AD8317 gen_cnc_dxf.py]

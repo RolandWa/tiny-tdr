@@ -37,7 +37,8 @@ $src = @(
   (Join-Path $PSScriptRoot "test_host.c"),
   (Join-Path $fw "main\cmd_parser.c"),
   (Join-Path $fw "main\awake_logic.c"),
-  (Join-Path $fw "main\pulse_calc.c")
+  (Join-Path $fw "main\pulse_calc.c"),
+  (Join-Path $fw "main\genmode.c")
 )
 # MSYS2 gcc needs its own bin directory on PATH (cc1, DLLs) - for compiler and test binary.
 $env:PATH = (Split-Path -Parent $Gcc) + ";" + $env:PATH

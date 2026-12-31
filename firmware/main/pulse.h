@@ -23,6 +23,7 @@
 void pulse_init(void);
 int  pulse_single(uint32_t width_ns);
 int  pulse_start(uint32_t freq_hz, uint32_t width_ns);
+int  pulse_start_square(uint32_t freq_hz);   /* generator mode: 50 % duty, freq 1 Hz..40 MHz (gen_ledc_square) */
 void pulse_stop(void);
 int  pulse_is_running(void);
 

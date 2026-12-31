@@ -7,6 +7,7 @@
  */
 #include "cmd_parser.h"
 #include "pulse_calc.h"
+#include "genmode.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -73,10 +74,23 @@ static int cmd_status(cmd_t *c, char *out, size_t n)
     if (o->bat_mv(o->ctx, &mv) == TDR_OK) snprintf(bat, sizeof bat, "%lu", (unsigned long)mv);
     else snprintf(bat, sizeof bat, "NA");
     return snprintf(out, n,
-        "awake_left=%lu out_enable=%d pulse_state=%s vbus=%d vbat_mV=%s reset_reason=%s",
+        "awake_left=%lu out_enable=%d pulse_state=%s vbus=%d vbat_mV=%s reset_reason=%s gen=%d step=%lu",
         (unsigned long)o->awake_left(o->ctx), o->out_get(o->ctx) ? 1 : 0,
         o->pulse_running(o->ctx) ? "running" : "idle", o->vbus(o->ctx) ? 1 : 0, bat,
-        o->reset_reason(o->ctx));
+        o->reset_reason(o->ctx), o->gen_get_on(o->ctx) ? 1 : 0, (unsigned long)o->gen_get_step(o->ctx));
+}
+
+/* GEN:TABLE? - "1:1k,2:2k,...,14:20M,15:50M(NA),16:100M(NA)" (NA = not reachable with the ESP32-C3). */
+static int gen_table(char *out, size_t n)
+{
+    size_t len = 0;
+    for (uint32_t s = 1; s <= GEN_STEPS && len < n; s++) {
+        int w = snprintf(out + len, n - len, "%s%lu:%s%s", s > 1 ? "," : "", (unsigned long)s, gen_label(s),
+                         gen_reachable(s) ? "" : "(NA)");
+        if (w < 0) break;
+        len += (size_t)w;
+    }
+    return (int)(len < n ? len : n - 1);
 }
 
 int cmd_execute(cmd_t *c, const char *line, char *out, size_t n)
@@ -111,6 +125,24 @@ int cmd_execute(cmd_t *c, const char *line, char *out, size_t n)
     if (!strcmp(name, "*IDN?")) {
         if (has_arg) return reply_err(c, CMD_E_SYNTAX, out, n);
         return snprintf(out, n, "tiny-tdr,TinyTDR,fw %s,built %s", o->fw_version, o->build_date);
+    }
+    if (!strcmp(name, "GEN:ON") || !strcmp(name, "GEN:OFF")) {
+        if (has_arg) return reply_err(c, CMD_E_SYNTAX, out, n);
+        return reply_rc(c, o->gen_set_on(o->ctx, !strcmp(name, "GEN:ON")), out, n);
+    }
+    if (!strcmp(name, "GEN:TABLE?")) {
+        if (has_arg) return reply_err(c, CMD_E_SYNTAX, out, n);
+        return gen_table(out, n);
+    }
+    if (!strcmp(name, "GEN:STEP?")) {
+        if (has_arg) return reply_err(c, CMD_E_SYNTAX, out, n);
+        uint32_t s = o->gen_get_step(o->ctx);
+        return snprintf(out, n, "%lu,%lu", (unsigned long)s, (unsigned long)gen_freq_hz(s));
+    }
+    if (!strcmp(name, "GEN:STEP")) {
+        if (!has_arg || parse_u32(arg, &v) != 0) return reply_err(c, CMD_E_SYNTAX, out, n);
+        if (!gen_reachable(v)) return reply_err(c, TDR_E_RANGE, out, n);
+        return reply_rc(c, o->gen_set_step(o->ctx, v), out, n);
     }
     if (!strcmp(name, "PULSE:SINGLE") || !strcmp(name, "PULSE:START") || !strcmp(name, "PULSE:STOP") ||
         !strcmp(name, "AWAKE:EXTEND") || !strcmp(name, "SLEEP")) {
