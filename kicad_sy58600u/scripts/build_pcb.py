@@ -36,6 +36,9 @@ import xml.etree.ElementTree as ET
 
 import pcbnew
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tdr_meta  # title block, revision, date shared with the schematic and the sticker
+
 # ----------------------------------------------------------------------------- constants
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(HERE)
@@ -83,12 +86,18 @@ PLACE = {
     # --- B.Cu (towards the 4-screw lid): battery socket, wake button, LEDs (side 'B'); user row along y = +10..14 right of centre ---
     "J1": (-10.0, 10.5, 0, "B"),                             # LiPo JST PH SMD side-entry; battery free volume x -30..6, y -14..8
     "R1": (-3.0, 14.0, 0, "B"), "R2": (0.5, 14.0, 0, "B"), "C1": (4.0, 14.0, 0, "B"),   # VBAT sense divider
-    "D1": (9.5, 13.5, 0, "B"), "R4": (9.5, 10.0, 0, "B"),      # driver-on LED (light pipe through the lid)
-    "D2": (16.0, 13.5, 0, "B"), "R16": (16.0, 10.0, 0, "B"),   # status LED (light pipe through the lid)
-    "SW1": (26.0, 12.0, 0, "B"),                             # wake button (B3FS actuator towards the lid)
+    # --- user 2026-12-31 (rev C): button and LEDs on the TOP side (F.Cu, towards the casting floor, operated/seen through the floor
+    #     from the outside of the device), clear of the XIAO module (courtyard x >= 22.5 at y -8.9..8.9) and of U3/C10/R5 ---
+    "SW1": (17.0, 8.0, 0),                                   # wake button B3FS (6 x 6 mm), plunger through the floor hole
+    "D1": (5.0, 13.5, 0), "R4": (5.0, 10.2, 0),               # driver-on LED + 1k (window in the floor / sticker)
+    "D2": (11.0, 13.5, 0), "R16": (11.0, 10.2, 0),            # status LED + 1k
     "R13": (32.5, 14.0, 0, "B"), "C8": (32.5, 11.0, 0, "B"),   # button pull-up / debounce
 }
 GND_NET = "GND"
+# experiment hook: TINYTDR_PLACE_OVERRIDE='{"SW1": [27.5, 13.0, 0]}' overrides PLACE entries without editing the file (placement trials)
+if os.environ.get("TINYTDR_PLACE_OVERRIDE"):
+    for _r, _v in json.loads(os.environ["TINYTDR_PLACE_OVERRIDE"]).items():
+        PLACE[_r] = tuple(_v)
 
 
 def mm(v):
@@ -247,6 +256,39 @@ class Builder:
         q = P("U2", 7)
         self.track("/Q_OUT", [q, (-15.0, q[1]), P("R7", 1)])
 
+    def annotate(self):
+        """Title block (same as the schematic) and the descriptive layer: ONLY F.SilkS is used (user rule 2026-12-31).
+
+        1. Title block <- tdr_meta (title, date, rev, company, comments identical to the schematic title block).
+        2. Two silkscreen lines on F.SilkS in the free F.Cu area bottom-left: project name + revision, description + date.
+        3. Nothing on B.SilkS: footprint graphics on B.SilkS are removed and the reference/value texts of B.Cu parts
+           are hidden (the B side has no descriptive layer, the BOM/assembly drawing identifies the parts).
+        """
+        tb = self.b.GetTitleBlock()
+        tb.SetTitle(tdr_meta.TITLE)
+        tb.SetDate(tdr_meta.DATE)
+        tb.SetRevision(tdr_meta.REV)
+        tb.SetCompany(tdr_meta.COMPANY)
+        tb.SetComment(0, tdr_meta.COMMENT1)
+        tb.SetComment(1, tdr_meta.COMMENT2)
+        SILK_H = 1.2        # text height [mm] (readable, >= JLCPCB 0.8 mm minimum), stroke 0.15 mm = 1/8 of height [?]
+        for i, (txt, y) in enumerate(((tdr_meta.SILK_LINE1, 11.5), (tdr_meta.SILK_LINE2, 13.7))):
+            t = pcbnew.PCB_TEXT(self.b)
+            t.SetText(txt)
+            t.SetLayer(pcbnew.F_SilkS)
+            t.SetPosition(pt(-34.0, y))
+            t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT)
+            t.SetTextSize(pcbnew.VECTOR2I(mm(SILK_H), mm(SILK_H)))
+            t.SetTextThickness(mm(0.15))
+            self.b.Add(t)
+        for fp in self.b.GetFootprints():
+            if fp.GetLayer() == pcbnew.B_Cu:
+                fp.Reference().SetVisible(False)
+                fp.Value().SetVisible(False)
+                for g in list(fp.GraphicalItems()):
+                    if g.GetLayer() == pcbnew.B_SilkS:
+                        fp.Remove(g)
+
     def zones(self):
         self.pour(pcbnew.F_Cu, "GND_F", GND_ZONE_CLEARANCE)
         self.pour(pcbnew.In1_Cu, "GND_In1", OTHER_CLEARANCE)
@@ -268,9 +310,9 @@ def export_dsn(path):
 def route(path):
     dsn = export_dsn(path)
     ses = os.path.join(SCRATCH, NAME + ".ses")
-    cmd = [JAVA, "-jar", FREEROUTING_JAR, "-de", dsn, "-do", ses, "-mp", "100", "-mt", "1"]
+    cmd = [JAVA, "-jar", FREEROUTING_JAR, "-de", dsn, "-do", ses, "-mp", os.environ.get("TINYTDR_FR_MP", "100"), "-mt", "1"]   # max autorouter passes [-]; lower value = shorter run (env TINYTDR_FR_MP)
     print("running", " ".join(cmd))
-    subprocess.run(cmd, check=False, timeout=900)
+    subprocess.run(cmd, check=False, timeout=int(os.environ.get("TINYTDR_FR_TIMEOUT", "900")))  # s; Freerouting sometimes never exits after optimisation (seen 2026-12-31)
     if not os.path.exists(ses):
         raise SystemExit("Freerouting produced no SES")
     b = pcbnew.LoadBoard(path)
@@ -318,10 +360,20 @@ def settings_files():
     dst_path = os.path.join(PROJ, NAME + ".kicad_pro")
     dst = json.load(open(dst_path, encoding="utf-8")) if os.path.exists(dst_path) else {}
     dst["board"] = src.get("board", {})
-    dst["net_settings"] = {"classes": [{"name": "Default", "clearance": 0.1, "track_width": W_SIG,
-                                        "via_diameter": VIA_DIA, "via_drill": VIA_DRILL}],
-                           "meta": {"version": 3}, "net_colors": None, "netclass_assignments": None,
-                           "netclass_patterns": []}
+    # Net classes used by the EMC Auditor rules (emc_rules.project.toml): "50R" = 50 ohm RF path
+    # Q_OUT -> splitter -> SMA (track W_RF, impedance/length/exposure/isolation checks), "HighSpeed" =
+    # buffered pulse path XIAO -> U3 -> R5 -> C3 -> driver input (edge ~ 100 ps class).  Net names as written by KiCad ("/NAME", "Net-(Ref-Pad)").
+    rf50 = ["/Q_OUT", "/SPL_N", "Net-(R8-Pad2)", "Net-(R9-Pad2)", "Net-(J2-In)", "Net-(R10-Pad2)",
+            "Net-(R11-Pad2)", "Net-(J3-In)"]
+    hs = ["/PULSE", "/PULSE_B", "/PULSE_BUF", "Net-(C3-Pad1)", "/IN_P"]
+    dst["net_settings"] = {"classes": [
+        {"name": "Default", "clearance": 0.1, "track_width": W_SIG, "via_diameter": VIA_DIA, "via_drill": VIA_DRILL},
+        {"name": "50R", "clearance": GND_ZONE_CLEARANCE, "track_width": W_RF, "via_diameter": VIA_DIA, "via_drill": VIA_DRILL},
+        {"name": "HighSpeed", "clearance": 0.15, "track_width": W_SIG, "via_diameter": VIA_DIA, "via_drill": VIA_DRILL}],
+        "meta": {"version": 3}, "net_colors": None, "netclass_assignments": None,
+        "netclass_patterns": ([] if os.environ.get("TINYTDR_NO_NETCLASS") else   # env: routing trial without net classes
+                              [{"netclass": "50R", "pattern": n} for n in rf50]
+                              + [{"netclass": "HighSpeed", "pattern": n} for n in hs])}
     dst["meta"] = {"filename": NAME + ".kicad_pro", "version": 3}
     json.dump(dst, open(dst_path, "w", encoding="utf-8"), indent=2)
 
@@ -330,6 +382,7 @@ if __name__ == "__main__":
     bld = Builder()
     bld.place_all()
     bld.rf_chain()
+    bld.annotate()
     # stitching via beside R15 pad 2: the F.Cu pour around R15 is an island cut off by the routed PULSE/VBUS tracks
     gx, gy = bld.pad_xy("R15", 2)
     bld.via(GND_NET, gx, gy + 1.6)

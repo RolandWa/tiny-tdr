@@ -22,6 +22,7 @@ Single source of project requirements. Status: rev A, 2026-12-31. Evidence label
 | R-ELE-6 | **Power behaviour:** deep sleep by default; a button press (D0/GPIO2) or USB plug-in (VBUS on D2/GPIO4) wakes the device for an **awake window** settable over USB (`AWAKE:TIME` 1..240 min, default 30, max 4 h, stored in NVS), then it sleeps again; driver off by default. Limit: a deep-sleeping ESP32-C3 cannot receive USB bytes, so 'USB command wake' = plug-in wake, then commands. Firmware: `firmware\`. | [U] 2026-12-31 |
 | R-ELE-7 | Pin map: D0 BTN_WAKE (GPIO2), D1 VBAT_SENSE (GPIO3, 470k/470k), D2 VBUS_SENSE (GPIO4, 100k/150k), D3 DRV_EN_N (GPIO5), D4 PULSE (GPIO6), D5 LED_STATUS (GPIO7). | `firmware\main\board_pins.h` |
 | R-ELE-8 | **Generator mode** modelled on the TBCG3-RN6: button-selectable fixed frequencies 1-2-5 from 1 kHz up to **20 MHz (maximum)**, step shown as LED blink code (table in `HOWTO_Tiny_TDR.md`), continuous low-battery alarm as a distinct blink pattern, **last configuration stored in NVS and restored (generator resumes) after wake-up**, 2-page printable user how-to. | [U] 2026-12-31 |
+| R-ELE-9 | **Schmitt buffer U3 SN74LVC2G14DBV** (two inverters in series, non-inverting) between XIAO `PULSE` and the SY58600U input to sharpen the GPIO edge; U3 supplied from `VCC_DRV` exactly like U2 (C10 100 nF at pin 5), so it is off when the driver is off. Pin numbers to be verified against the TI datasheet; R5 150 ohm and the 3.3 V swing vs. the SY58600U AC-coupled input limits to be checked [?]. | [U] 2026-12-31 |
 | R-ELE-5 | Schematic rules of the workspace: net labels and power symbols never directly on a pin (tail 100-200 mil), no overlapping text, ERC 0 errors. | `D:\Ansys_proj\AGENTS.md` sec. 9a |
 
 ## 3. Outputs and mechanics
@@ -53,6 +54,8 @@ Single source of project requirements. Status: rev A, 2026-12-31. Evidence label
 | ID | Requirement | Source |
 |---|---|---|
 | R-SIM-1 | Design and optimisation with **Ansys HFSS**; reuse the existing scripts of `D:\Ansys_proj\SMA_transitions` (transition models, 26 GHz analysis) and `D:\Ansys_proj\AD8317_RF_HFSS_KiCad\tools` (board model from KiCad/IPC-2581, HPC staging). HPC jobs are submitted by the coordinator after user approval. | [U] |
+| R-SIM-4 | **HFSS check of the RF path** Q_OUT -> R7/R8/R10 splitter -> R9/R11 -> J2 (50 ohm SMA) and J3 (vertical SMA): S-parameters of the 3-port (driver node, J2, J3) on the built stackup JLC04161H-3313, 10 MHz..26 GHz; pass criteria in `kicad_sy58600u\hfss\HFSS_RF_PATH_PLAN.md` (splitter matching, arm balance, bandwidth >= 20 GHz). Not yet run. | [U] 2026-12-31 |
+| R-EMC-1 | **EMC Auditor rules** for the board in `kicad_sy58600u\emc_rules.project.toml` (decoupling of U2/U3 <= 2 mm, 50R and HighSpeed net classes: impedance, length, reference plane, via stitching, 3W isolation); must run clean or each finding be explained before fabrication. Net classes are written by `scripts\build_pcb.py`. | [U] 2026-12-31 |
 | R-SIM-2 | Gate 10 MHz (|S21| > -0.5 dB for DC-continuous paths) before sweeps; solver convergence from logs, not exit code. | workspace rules |
 | R-SIM-3 | Every report states the RF line description (type, widths, gap, reference plane, dielectrics, mask/finish, modelling assumptions). | `SMA_transitions\AGENTS.md` |
 

@@ -1,0 +1,79 @@
+# emc_rules.project.toml - per-project rules of the EMC Auditor (RolandWa/KiCAD_Custom_DRC) for the Tiny TDR board.
+#
+# Purpose: tighten the shared plugin rules for the SY58600U driver (U2), the SN74LVC2G14DBV Schmitt buffer (U3)
+#          and the 50 ohm RF path Q_OUT -> R7/R8/R10 splitter -> J2 / J3 (SMA).  Requirements grow, so every
+#          value below says where it comes from (REQUIREMENTS.md id, datasheet, design choice) and its label
+#          [V] verified / [?] to verify.
+# Usage:   Keep this file NEXT TO tiny_tdr_sy58600u.kicad_pcb.  The plugin (src/emc_auditor_plugin.py,
+#          load_config -> _apply_project_overrides) deep-merges it over its own emc_rules.toml when the board
+#          is opened in KiCad 10 (PCB Editor -> External Plugins -> EMC Auditor).  Tables are merged key by key,
+#          lists and scalars are replaced.  Needs the net classes written by scripts\build_pcb.py
+#          (settings_files): "50R" = RF path, "HighSpeed" = PULSE -> U3 -> R5 -> C3 -> U2 input.
+# Status:  untested in the plugin (written 2026-12-31); the merge code is new.  Changes nothing on the board
+#          except Cmts.User markers drawn by the plugin.
+
+# ---------------------------------------------------------------- decoupling (U2, U3)
+[decoupling]
+enabled = true
+# Max distance IC power pin -> nearest capacitor [mm].  SY58600U (8-pin MLF) and SN74LVC2G14 (SOT-23-6) edge
+# rates of tens of ps: loop inductance of 1 mm of track is ~1 nH, so C6/C7 (U2) and C10 (U3) must sit within 2 mm
+# (design choice, tighter than the plugin default 3 mm) [?].
+max_distance_mm = 2.0
+ic_reference_prefixes = ["U"]              # U1 XIAO (module, has its own decoupling), U2 driver, U3 buffer
+capacitor_reference_prefixes = ["C"]
+# VCC_DRV = switched, ferrite-filtered 3.3 V of U2 and U3 (same supply for both, user 2026-12-31)
+power_net_patterns = ["VCC_DRV", "+3V3", "VCC", "VDD", "3V3", "5V"]
+min_vias_per_capacitor = 1                 # 0402 caps tie to the F.Cu GND pour; one via per cap pad is enough here [?]
+
+# ---------------------------------------------------------------- via stitching along the RF path
+[via_stitching]
+enabled = true
+max_distance_mm = 1.5                      # RF path needs a GND via within 1.5 mm (CPWG return, 2.54 mm via fence at 20 GHz would be lambda/10 ~1.5 mm) [?]
+critical_net_classes = ["50R", "HighSpeed"]
+
+# ---------------------------------------------------------------- ground plane under the RF path
+[ground_plane]
+enabled = true
+critical_net_classes = ["50R", "HighSpeed"]
+max_gap_under_trace_mm = 0.3               # unbroken reference plane under the 50R path (stricter than default 0.5) [?]
+
+# ---------------------------------------------------------------- signal integrity
+[signal_integrity]
+enabled = true
+critical_net_classes = ["50R", "HighSpeed"]
+
+[signal_integrity.impedance]
+enabled = true
+# RF path: 0.15 mm CPWG, gap 0.25 on JLC04161H-3313 -> 58.5 ohm conformal t=0 (about 51 ohm with 35 um Cu) [? HFSS to confirm].
+target_impedance_by_class = { "50R" = 50.0, HighSpeed = 50.0 }
+impedance_tolerance_ohms = 8.0             # accepts 42..58 ohm until the HFSS result narrows it [?]
+min_segment_length_mm = 0.5                # splitter arms are ~5 mm; do not skip them
+
+[signal_integrity.net_length]
+enabled = true
+# Q_OUT..SMA path is ~50 mm in total; per net 20 mm keeps the splitter compact.  Pulse path XIAO -> driver 60 mm.
+max_length_by_netclass = { "50R" = 20.0, HighSpeed = 60.0 }
+
+[signal_integrity.exposed_traces]
+enabled = true
+max_exposed_length_mm = 25.0               # the RF path is on F.Cu by design (no inner stripline: 4-layer stackup, core is thick) [?]
+critical_net_classes = ["50R", "HighSpeed"]
+
+[signal_integrity.unreferenced_traces]
+enabled = true
+max_unreferenced_length_mm = 0.5
+critical_net_classes = ["50R", "HighSpeed"]
+
+[signal_integrity.critical_net_isolation_se]
+enabled = true
+critical_net_classes = ["50R", "HighSpeed"]
+three_w_multiplier = 3.0                   # 3W rule: neighbours >= 3 x 0.15 mm = 0.45 mm from the RF line (GND pour guard exempt)
+
+[signal_integrity.net_stubs]
+enabled = true
+
+[signal_integrity.reference_plane_crossing]
+enabled = true
+
+[signal_integrity.reference_plane_changing]
+enabled = true

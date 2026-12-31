@@ -346,11 +346,12 @@ class Sheet:
         libs = "\n".join(self.libs[k] for k in sorted(self.libs))
         return ('(kicad_sch\n\t(version 20250114)\n\t(generator "gen_schematic.py")\n\t(generator_version "1.0")\n'
                 '\t(uuid "%s")\n\t(paper "A3")\n'
-                '\t(title_block (title "%s") (date "2026-12-31") (rev "A") (company "tiny-tdr, branch feature/sy58600u-xiao-usb-tdr")\n'
-                '\t\t(comment 1 "Derived from TDR1 (tiny-tdr) and the XIAO ESP32-C3 sheet of wireless-esp8266-dap")\n'
-                '\t\t(comment 2 "SY58600U data: Micrel datasheet Rev.C 08/2007 (C:\\\\Users\\\\RWache\\\\Downloads\\\\sy58600u.pdf)"))\n'
+                '\t(title_block (title "%s") (date "%s") (rev "%s") (company "%s")\n'
+                '\t\t(comment 1 "%s")\n'
+                '\t\t(comment 2 "%s"))\n'
                 '\t(lib_symbols\n%s\n\t)\n%s\n\t(sheet_instances (path "/" (page "1")))\n\t(embedded_fonts no)\n)\n'
-                % (ROOT_UUID, title, libs, "\n".join(self.body)))
+                % (ROOT_UUID, title, tdr_meta.DATE, tdr_meta.REV, tdr_meta.COMPANY, tdr_meta.COMMENT1, tdr_meta.COMMENT2,
+                   libs, "\n".join(self.body)))
 
 
 # ----------------------------------------------------------------------------- design
@@ -552,5 +553,5 @@ if __name__ == "__main__":
     write_libs()
     out = os.path.join(PROJ, PROJECT_NAME + ".kicad_sch")
     with open(out, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(sheet.render("Tiny TDR - SY58600U + XIAO ESP32-C3"))
+        fh.write(sheet.render(tdr_meta.TITLE))
     print("wrote", out, "parts:", len(sheet.refs))
