@@ -1,0 +1,41 @@
+{
+  "plunger": {
+    "z_tip": -4.884200000000001,
+    "z_cap0": -24.1,
+    "z_cap1": -22.6,
+    "rod_len": 19.2158,
+    "volume_mm3": 277.3,
+    "mass_g_petg": 0.35,
+    "bbox_mm": [
+      8.0,
+      8.0,
+      19.22
+    ],
+    "euler_Pcr_N": 264.5
+  },
+  "lightpipe": {
+    "z_top": -2.4842,
+    "z_bot": -22.1,
+    "length": 19.6158,
+    "qty": 2,
+    "volume_mm3": 148.0,
+    "bbox_mm": [
+      4.6,
+      4.6,
+      19.62
+    ]
+  },
+  "frame": "z=0 on F.Cu, +z to the floor; STL z coordinates are the assembled positions",
+  "checks": {
+    "plunger_watertight": true,
+    "pipe_watertight": true,
+    "plunger_one_body": true,
+    "pipe_one_body": true,
+    "min_rod_d_ge_2_nozzles": true,
+    "travel_ok(cap_gap >= tip_gap+sw_travel)": true,
+    "buckling_safety_factor_ge_10": true,
+    "plunger_hole_clear(4.2 > rod)": true,
+    "pipe_hole_clear(3.2 > pipe)": true
+  },
+  "all_pass": true
+}

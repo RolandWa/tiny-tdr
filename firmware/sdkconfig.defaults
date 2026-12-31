@@ -1,0 +1,33 @@
+# Tiny TDR - sdkconfig defaults (ESP-IDF 5.2+, ESP32-C3). Minimal on purpose: only options
+# that matter for power, size and the USB CDC protocol. Every other option keeps the
+# ESP-IDF default. Origin: written for this project; the wireless-esp8266-dap
+# sdkconfig.defaults.esp32c3 is a full ESP-IDF 4.x style dump and was NOT reused as is.
+# Status: not validated by a build (no ESP-IDF on the authoring workstation) [?].
+
+CONFIG_IDF_TARGET="esp32c3"
+
+# --- Flash: XIAO ESP32-C3 has 4 MB flash [?]; keep the default partition table.
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+
+# --- CPU: 80 MHz. The minimum without CONFIG_PM on ESP32-C3 (options 80/160). Pulse timing
+# uses RMT/LEDC (peripheral clocks), not the CPU; the command parser needs little CPU.
+# Lower CPU clock = lower active current [?]. APB stays 80 MHz (LEDC clock).
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_80=y
+
+# --- No radio: WiFi and Bluetooth are not built or linked.
+# CONFIG_BT_ENABLED is not set
+# CONFIG_ESP_WIFI_ENABLED is not set
+
+# --- Console: NONE. The USB-Serial-JTAG CDC carries only the command protocol; no log text
+# may appear on it. Bootloader and app logging are off (also shortens wake-up time).
+CONFIG_ESP_CONSOLE_NONE=y
+CONFIG_LOG_DEFAULT_LEVEL_NONE=y
+CONFIG_BOOTLOADER_LOG_LEVEL_NONE=y
+
+# --- Wake-up time/energy: skip image validation when waking from deep sleep.
+CONFIG_BOOTLOADER_SKIP_VALIDATE_IN_DEEP_SLEEP=y
+
+# --- Size: optimise for size (smaller flash footprint, no speed need).
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+
+# --- Watchdogs: keep defaults (task WDT watches the idle task; the main loop yields).

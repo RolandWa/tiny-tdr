@@ -61,7 +61,8 @@ OTHER_CLEARANCE = 0.2         # clearance of inner/back pours [mm]
 
 # ref -> (x, y, rotation deg CCW visual, side) relative to the board centre; y down
 PLACE = {
-    "J2": (-HALF_W + SMA_EDGE_OFFSET, 0.0, 270),      # OUT1 (50 ohm terminated), left short wall
+    # --- F.Cu (top side = towards the casting floor): RF chain, driver, XIAO, power switch ---
+    "J2": (-HALF_W + SMA_EDGE_OFFSET, 0.0, 270),      # OUT1 (50 ohm terminated), left short wall (user: keep)
     "J3": (0.0, 0.0, 0),         # OUT2 (monopole): VERTICAL SMA 60312102114405 at the EXACT board/enclosure centre (user, 2026-12-31)
     "R12": (-31.0, 0.51, 270),   # 49.9 ohm termination tee on the OUT1 line
     "R9": (-27.0, 0.0, 180), "R8": (-17.5, 0.0, 180),    # OUT1 arm: node (-15, 0) -> R8 16.9 -> R9 0R -> J2
@@ -71,13 +72,19 @@ PLACE = {
     "U2": (-8.0, -6.0, 180), "R6": (-11.5, -8.0, 180),
     "C3": (-5.0, -4.0, 180), "C4": (-5.0, -8.0, 180), "C5": (-2.5, -6.0, 0),
     "C6": (-11.5, -3.5, 0), "C7": (-13.0, -1.0, 0),
-    "FB1": (-2.0, 12.0, 0), "C2": (2.0, 12.0, 0),
-    "R5": (31.0, -14.5, 180),
-    "U1": (33.0, 0.0, 270),   # XIAO ESP32-C3, USB-C end towards the right wall
-    "Q1": (14.0, -11.0, 0), "R3": (19.5, -11.0, 0),
-    "R1": (6.0, 14.5, 0), "R2": (10.0, 14.5, 0), "C1": (14.0, 14.5, 0),
-    "J1": (17.0, 8.0, 0),
-    "R4": (24.0, 14.0, 0), "D1": (28.0, 14.0, 0),
+    "FB1": (-1.0, -12.5, 0), "C2": (3.0, -12.5, 0),     # driver supply filter next to U2 (was far below)
+    "Q1": (10.0, -12.5, 0), "R3": (15.0, -12.5, 0),     # P-MOS driver supply switch + gate pull-up
+    "R5": (27.0, -12.5, 0),      # PULSE source resistor right at the XIAO D4 pad (damps the long line)
+    "U1": (33.0, 0.0, 270),      # XIAO ESP32-C3, USB-C end towards the right wall (user: keep)
+    "C9": (33.0, 12.5, 0),       # 10 uF on +3V3 at XIAO pin 12
+    "R14": (19.5, -12.5, 0), "R15": (23.5, -12.5, 0),     # VBUS divider above the XIAO top row (D2 = VBUS_SENSE is on this row)
+    # --- B.Cu (towards the 4-screw lid): battery socket, wake button, LEDs (side 'B'); user row along y = +10..14 right of centre ---
+    "J1": (-10.0, 10.5, 0, "B"),                             # LiPo JST PH SMD side-entry; battery free volume x -30..6, y -14..8
+    "R1": (-3.0, 14.0, 0, "B"), "R2": (0.5, 14.0, 0, "B"), "C1": (4.0, 14.0, 0, "B"),   # VBAT sense divider
+    "D1": (9.5, 13.5, 0, "B"), "R4": (9.5, 10.0, 0, "B"),      # driver-on LED (light pipe through the lid)
+    "D2": (16.0, 13.5, 0, "B"), "R16": (16.0, 10.0, 0, "B"),   # status LED (light pipe through the lid)
+    "SW1": (26.0, 12.0, 0, "B"),                             # wake button (B3FS actuator towards the lid)
+    "R13": (32.5, 14.0, 0, "B"), "C8": (32.5, 11.0, 0, "B"),   # button pull-up / debounce
 }
 GND_NET = "GND"
 
@@ -159,10 +166,12 @@ class Builder:
                         fp.Remove(g)
             fp.SetReference(ref)
             fp.SetValue(val)
-            x, y, rot = PLACE[ref]
+            x, y, rot, *side = PLACE[ref]
+            self.b.Add(fp)
+            if side and side[0] == "B":
+                fp.Flip(pt(x, y), True)     # mirror to B.Cu (left-right flip about the footprint origin)
             fp.SetPosition(pt(x, y))
             fp.SetOrientationDegrees(rot)
-            self.b.Add(fp)
             for pad in fp.Pads():
                 n = pinnet.get((ref, pad.GetNumber()))
                 if n:
@@ -257,7 +266,7 @@ def export_dsn(path):
 def route(path):
     dsn = export_dsn(path)
     ses = os.path.join(SCRATCH, NAME + ".ses")
-    cmd = [JAVA, "-jar", FREEROUTING_JAR, "-de", dsn, "-do", ses, "-mp", "30", "-mt", "1"]
+    cmd = [JAVA, "-jar", FREEROUTING_JAR, "-de", dsn, "-do", ses, "-mp", "100", "-mt", "1"]
     print("running", " ".join(cmd))
     subprocess.run(cmd, check=False, timeout=900)
     if not os.path.exists(ses):
@@ -319,6 +328,9 @@ if __name__ == "__main__":
     bld = Builder()
     bld.place_all()
     bld.rf_chain()
+    # stitching via beside R15 pad 2: the F.Cu pour around R15 is an island cut off by the routed PULSE/VBUS tracks
+    gx, gy = bld.pad_xy("R15", 2)
+    bld.via(GND_NET, gx, gy + 1.6)
     bld.zones()
     bld.save()
     settings_files()

@@ -19,6 +19,8 @@ Single source of project requirements. Status: rev A, 2026-12-31. Evidence label
 | R-ELE-2 | Controller **Seeed XIAO ESP32-C3** (as in `wireless-esp8266-dap`, `circuit_ESP32C3_Xiao`): USB-C, command interface (USB-CDC), battery charger, GPIO drive of the driver. | [U] |
 | R-ELE-3 | **Passive resistive splitter** behind the driver, then two SMA outputs (Wurth Elektronik). Star 3 x 16.9 ohm (E96 of Z0/3); about 6 dB loss per arm. | [U] |
 | R-ELE-4 | Draft ASCII command set over USB-CDC (`*IDN?`, `PULSE:SINGLE`, `PULSE:FREQ`, `PULSE:WIDTH`, `OUT:ENABLE`, `BAT?`, `STATUS?`). | README |
+| R-ELE-6 | **Power behaviour:** deep sleep by default; a button press (D0/GPIO2) or USB plug-in (VBUS on D2/GPIO4) wakes the device for an **awake window** settable over USB (`AWAKE:TIME` 1..240 min, default 30, max 4 h, stored in NVS), then it sleeps again; driver off by default. Limit: a deep-sleeping ESP32-C3 cannot receive USB bytes, so 'USB command wake' = plug-in wake, then commands. Firmware: `firmware\`. | [U] 2026-12-31 |
+| R-ELE-7 | Pin map: D0 BTN_WAKE (GPIO2), D1 VBAT_SENSE (GPIO3, 470k/470k), D2 VBUS_SENSE (GPIO4, 100k/150k), D3 DRV_EN_N (GPIO5), D4 PULSE (GPIO6), D5 LED_STATUS (GPIO7). | `firmware\main\board_pins.h` |
 | R-ELE-5 | Schematic rules of the workspace: net labels and power symbols never directly on a pin (tail 100-200 mil), no overlapping text, ERC 0 errors. | `D:\Ansys_proj\AGENTS.md` sec. 9a |
 
 ## 3. Outputs and mechanics
@@ -30,7 +32,9 @@ Single source of project requirements. Status: rev A, 2026-12-31. Evidence label
 | R-MEC-3 | **OUT2** = **vertical SMA Wurth `60312102114405`**, antenna (monopole) pointing up through the lid, placed at the **exact centre of the enclosure/board** so that it is symmetric on every side. | [U] sketch + remark 2026-12-31 |
 | R-MEC-4 | XIAO USB-C on the **opposite short wall** to OUT1. | [U] sketch |
 | R-MEC-5 | The **metal enclosure is the counterpoise** of the monopole; it is bonded to PCB GND through the SMA bodies (no mounting holes: corners are notched for the bosses, as on AD8317). Galvanic contact SMA flange - wall must be proven (rule 6). | [U], AD8317 practice |
-| R-MEC-6 | CNC drawings for walls and lid (edge-SMA hole, USB-C cut-out, centred lid hole) derived from `ad8317_powermeter\mech\gen_cnc_dxf.py`. | open |
+| R-MEC-6 | CNC DXF for floor (vertical-SMA hole at the exact centre), both end walls and the lid: `kicad_sy58600u\mech\gen_cnc_dxf.py` (rev B, build verified, dimensions [?] until the casting is measured). | [U] 2026-12-31 |
+| R-MEC-8 | **Orientation (rev B):** the PCB hangs under the closed face (floor) of the large cast base, F.Cu up; the lid closes the open face from below with 4 screws. Battery connector, battery, wake button and LEDs are on the **B.Cu** side facing the lid; the battery lies under the PCB. | [U] 2026-12-31 |
+| R-MEC-9 | Printed parts (PETG): wake-button plunger and 2 LED light pipes through lid holes (`mech\gen_printed_parts.py`). A pivoting lever is not used: the button is 18 mm from the lid, a straight plunger is simpler and checked (Euler buckling SF >= 10). | [U] request "dzwignie" + design decision |
 | R-MEC-7 | Fasteners/printed parts, if any, follow the workspace standard (M3x10 DIN 912 recessed, M3 DIN 934 nut). | `D:\Ansys_proj\AGENTS.md` sec. 8 |
 
 ## 4. PCB and RF layout
@@ -59,8 +63,11 @@ Single source of project requirements. Status: rev A, 2026-12-31. Evidence label
 | Slow GPIO edge [?] | XIAO GPIO edges are ns-slow; the limiter output edge may inherit the input slew. Bench check; option: second SY58600U as edge conditioner. |
 | DC level at the SMAs | Outputs are DC coupled (about VCC/2); R9/R11 = 0R or a DC block. |
 | Vertical SMA footprint | Stock Wurth footprint, not HFSS-optimised; net-less F.Cu polygons removed on the board. |
-| Routing | Autorouter led traces under the XIAO module; rework. |
-| Mechanics | Wall/lid drawings (R-MEC-6) not done. |
+| Routing | Rev B routed by Freerouting (DRC 0 / unconnected 0); some tracks still run under the XIAO footprint area; review. |
+| **SMA thread too short [?]** | With the XIAO (4.2 mm) clearance 4.7 mm to the floor and a 2.2 mm floor, the 8.84 mm jack protrudes only 1.94 mm above the floor (antenna needs ~3.5 mm). Options: inner relief pocket in the floor over the XIAO, thinner floor spot-face, taller jack. Needs the real casting measured. |
+| PCB mounting | How the PCB is held under the floor (standoffs/bosses) not designed. |
+| Firmware build | ESP-IDF not installed: only host tests (204 checks) ran; RMT/LEDC/deep-sleep code unbuilt [?]. GPIO2 strapping pin pulled low by the button during wake-boot [?]. |
+| Assembly | No fiducials / test points (prototype). MPNs only for 8 of 21 lines. |
 
 ## 7. Traceability
 

@@ -54,6 +54,7 @@ SYMBOL_SRC = {  # lib_id -> (kicad_sym file, symbol name inside the file)
     "Device:C": (KICAD_SHARE + r"\symbols\Device.kicad_sym", "C"),
     "Device:FerriteBead": (KICAD_SHARE + r"\symbols\Device.kicad_sym", "FerriteBead"),
     "Device:LED": (KICAD_SHARE + r"\symbols\Device.kicad_sym", "LED"),
+    "Switch:SW_Push": (KICAD_SHARE + r"\symbols\Switch.kicad_sym", "SW_Push"),
     "Device:Q_PMOS": (KICAD_SHARE + r"\symbols\Device.kicad_sym", "Q_PMOS"),
     "Connector:Conn_Coaxial": (KICAD_SHARE + r"\symbols\Connector.kicad_sym", "Conn_Coaxial"),
     "Connector_Generic:Conn_01x02": (KICAD_SHARE + r"\symbols\Connector_Generic.kicad_sym", "Conn_01x02"),
@@ -85,6 +86,8 @@ FP_R_RF = "Resistor_SMD:R_0402_1005Metric"      # RF-path resistors (smaller par
 FP_R = "Resistor_SMD:R_0603_1608Metric"         # slow resistors (original design used 0603)
 FP_C_RF = "Capacitor_SMD:C_0402_1005Metric"     # RF-path / bypass capacitors
 FP_C = "Capacitor_SMD:C_0603_1608Metric"        # bulk capacitor
+FP_JST_BAT = "Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal"  # SMD side-entry LiPo socket, mounted on B.Cu (battery under the PCB)
+FP_SW = "Button_Switch_SMD:SW_SPST_Omron_B3FS-100xP"  # tact switch (actuator top 3.1 mm, as AD8317 lever design), mounted on B.Cu
 FP_SMA_VERT = "Connector_SMD_Wurth:J_Wurth_WR-SMA_60312102114405"  # vertical SMD jack for the monopole (stock Wurth footprint, not HFSS-optimised)
 FP_SMA = "ad8317_custom:J_Wurth_60312202114307_OPT"  # HFSS-optimised 307_b0 transition (SMA_transitions\\kicad\\final), AD8317 stackup
 
@@ -326,50 +329,77 @@ def build():
     s.comp("Seeed_Studio_XIAO_Series:XIAO-ESP32-C3-SMD", "U1", "XIAO-ESP32-C3",
            "Seeed_Studio_XIAO_Series:XIAO-ESP32C3-SMD", 88.9, 127, 0,
            ref_at=(80, 96), val_at=(80, 93), nets={
-               "1": NC,                      # D0/GPIO2: strapping pin on ESP32-C3, kept free
+               "1": "BTN_WAKE",              # D0/GPIO2 = wake button (RTC GPIO, wake on LOW); strapping pin -> external pull-up keeps it high at boot
                "2": "VBAT_SENSE",            # D1/GPIO3 = ADC1_CH3, battery divider
-               "3": "PULSE",                 # D2/GPIO4 = pulse / trigger output (LEDC/RMT/GPIO)
+               "3": "VBUS_SENSE",            # D2/GPIO4 = USB present sense (RTC GPIO, wake on HIGH)
                "4": "DRV_EN_N",              # D3/GPIO5 = driver supply switch, active low
-               "5": NC, "6": NC, "7": NC,    # D4..D6 spare
+               "5": "PULSE",                 # D4/GPIO6 = pulse / trigger output (RMT/GPIO)
+               "6": "LED_STATUS",            # D5/GPIO7 = status LED (active high)
+               "7": NC,                      # D6 spare (UART TX)
                "8": NC, "9": NC, "10": NC, "11": NC,  # D7..D10 spare
                "12": "+3V3",                 # onboard 3.3 V regulator output
                "13": ("GND", "up"), "16": "GND", "20": "GND",
-               "14": NC,                     # 5V/VBUS pin: unused (XIAO USB-C feeds its own charger/regulator)
+               "14": "VBUS_5V",              # 5V pin = USB VBUS (sensed through R14/R15 only)
                "15": "VBAT",                 # LiPo + (XIAO charger, 100 mA default)
                "17": NC, "18": NC, "19": NC, "21": NC, "22": NC,
            })
 
     # ---- battery connector and divider (D1 sense)
     s.comp("Connector_Generic:Conn_01x02", "J1", "LiPo (JST PH 2-pin)",
-           "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical", 66.04, 215.9, 0,
-           nets={"1": "VBAT", "2": "GND"}, ref_at=(60, 210), val_at=(60, 222))
-    s.comp("Device:R", "R1", "100k", FP_R, 111.76, 209.55, 0, nets={"1": "VBAT", "2": "-"},
+           FP_JST_BAT, 66.04, 215.9, 0,
+           nets={"1": "VBAT", "2": "GND"}, ref_at=(60, 210), val_at=(60, 222), extra=[("MPN", "S2B-PH-SM4-TB")])
+    s.comp("Device:R", "R1", "470k", FP_R, 111.76, 209.55, 0, nets={"1": "VBAT", "2": "-"},
            ref_at=(114.3, 208.3), val_at=(114.3, 210.8))
-    s.comp("Device:R", "R2", "100k", FP_R, 111.76, 217.17, 0, nets={"1": "-", "2": "GND"},
+    s.comp("Device:R", "R2", "470k", FP_R, 111.76, 217.17, 0, nets={"1": "-", "2": "GND"},
            ref_at=(114.3, 215.9), val_at=(114.3, 218.4))
     s.comp("Device:C", "C1", "100nF", FP_C_RF, 124.46, 217.17, 0, nets={"1": "-", "2": "GND"},
            ref_at=(127, 215.9), val_at=(127, 218.4))
     s.wire((111.76, 213.36), (124.46, 213.36))
     s.junction((111.76, 213.36))
     s.label("VBAT_SENSE", (116.84, 213.36), (1, 0))
-    s.text("Battery sense: VBAT/2 -> ADC1 (D1); about 21 uA drain at 4.2 V", 40, 236, 1.27)
+    s.text("Battery sense: VBAT/2 -> ADC1 (D1); about 4.5 uA drain at 4.2 V (470k/470k, 100 nF holds the ADC sample)", 40, 236, 1.27)
+    # ---- USB-present sense (VBUS -> D2) : 100k/150k = 0.6 * 5 V = 3.0 V < 3.3 V, wake on HIGH
+    s.comp("Device:R", "R14", "100k", FP_R, 160.02, 209.55, 0, nets={"1": "VBUS_5V", "2": "-"},
+           ref_at=(162.6, 208.3), val_at=(162.6, 210.8))
+    s.comp("Device:R", "R15", "150k", FP_R, 160.02, 217.17, 0, nets={"1": "-", "2": "GND"},
+           ref_at=(162.6, 215.9), val_at=(162.6, 218.4))
+    s.wire((160.02, 213.36), (165.1, 213.36))
+    s.junction((160.02, 213.36))
+    s.label("VBUS_SENSE", (165.1, 213.36), (1, 0))
+    s.text("USB sense: 5 V * 150k/250k = 3.0 V -> D2 (wake on HIGH, only when VBUS is present at sleep entry)", 120, 236, 1.27)
+    # ---- wake button (on B.Cu, lid side, pressed through the printed lever) and status LED
+    s.comp("Switch:SW_Push", "SW1", "WAKE", FP_SW, 50.8, 60.96, 0, nets={"1": "BTN_WAKE", "2": "GND"},
+           ref_at=(46, 52), val_at=(46, 55), extra=[("MPN", "B3FS-1000P")])
+    s.comp("Device:R", "R13", "100k", FP_R, 76.2, 60.96, 0, nets={"1": "+3V3", "2": "BTN_WAKE"},
+           ref_at=(78.7, 59.7), val_at=(78.7, 62.2))
+    s.comp("Device:C", "C8", "100nF", FP_C_RF, 91.44, 60.96, 0, nets={"1": "BTN_WAKE", "2": "GND"},
+           ref_at=(94, 59.7), val_at=(94, 62.2))
+    s.comp("Device:R", "R16", "1k", FP_R, 243.84, 92.71, 0, nets={"1": "LED_STATUS", "2": "-"},
+           ref_at=(246.4, 91.4), val_at=(246.4, 94))
+    s.comp("Device:LED", "D2", "LED status (green)", "LED_SMD:LED_0603_1608Metric", 243.84, 100.33, 90,
+           nets={"1": "GND", "2": "-"}, ref_at=(246.4, 99), val_at=(246.4, 101.6))
+    s.comp("Device:C", "C9", "10uF", FP_C, 205.74, 60.96, 0, nets={"1": "+3V3", "2": "GND"},
+           ref_at=(208.3, 59.7), val_at=(208.3, 62.2))
 
     # ---- driver supply switch (P-MOSFET high-side, active low) + ferrite + bulk
     s.comp("Device:Q_PMOS", "Q1", "DMG2305UX", "Package_TO_SOT_SMD:SOT-23", 175.26, 66.04, 180,
-           nets={"G": "DRV_EN_N", "S": "+3V3", "D": "-"}, ref_at=(153, 64.8), val_at=(153, 67.3))
+           nets={"G": "DRV_EN_N", "S": "+3V3", "D": "-"}, ref_at=(153, 64.8), val_at=(153, 67.3),
+           extra=[("MPN", "DMG2305UX-7")])
     s.comp("Device:R", "R3", "100k", FP_R, 215.9, 62.23, 0, nets={"1": "+3V3", "2": "DRV_EN_N"},
            ref_at=(218.4, 61), val_at=(218.4, 63.5))
     s.wire((172.72, 71.12), (172.72, 76.2))
     s.wire((172.72, 76.2), (184.15, 76.2))
     s.comp("Device:FerriteBead", "FB1", "BLM18 (600R@100MHz)", "Inductor_SMD:L_0603_1608Metric", 187.96, 76.2, 90,
-           nets={"1": "-", "2": "VCC_DRV"}, ref_at=(187.96, 72.4), val_at=(187.96, 80))
+           nets={"1": "-", "2": "VCC_DRV"}, ref_at=(187.96, 72.4), val_at=(187.96, 80),
+           extra=[("MPN", "BLM18AG601SN1D")])
     s.comp("Device:C", "C2", "10uF", FP_C, 205.74, 101.6, 0, nets={"1": "VCC_DRV", "2": "GND"},
            ref_at=(208.3, 100.3), val_at=(208.3, 102.9))
     # power LED (kept from TDR1): driver-on indicator
     s.comp("Device:R", "R4", "1k", FP_R, 228.6, 92.71, 0, nets={"1": "VCC_DRV", "2": "-"},
            ref_at=(231.1, 91.4), val_at=(231.1, 94))
     s.comp("Device:LED", "D1", "VLMTG1300-GS08", "LED_SMD:LED_0603_1608Metric", 228.6, 100.33, 90,
-           nets={"1": "GND", "2": "-"}, ref_at=(231.1, 99), val_at=(231.1, 101.6))
+           nets={"1": "GND", "2": "-"}, ref_at=(231.1, 99), val_at=(231.1, 101.6),
+           extra=[("MPN", "VLMTG1300-GS08")])
     s.text("SY58600U supply +3.3 V +-10 % (datasheet p.3): Icc 45 typ / 65 max mA; XIAO 3V3 rail via Q1", 150, 40)
 
     # ---- U2: SY58600U driver
@@ -411,14 +441,15 @@ def build():
         s.wire((349.25, y), (365.76, y))
         pos = s.comp("Connector:Conn_Coaxial", jn, "60312202114307" if jn == "J2" else "60312102114405",
                      FP_SMA if jn == "J2" else FP_SMA_VERT, 370.84, y, 0,
-                     nets={"1": "-", "2": "GND"}, ref_at=(373, y - 7.5), val_at=(373, y - 5))
+                     nets={"1": "-", "2": "GND"}, ref_at=(373, y - 7.5), val_at=(373, y - 5),
+                     extra=[("MPN", "60312202114307" if jn == "J2" else "60312102114405")])
         s.text(jref, 322, y + 12, 1.27, bold=True)
     s.comp("Device:R", "R12", "49.9", FP_R_RF, 355.6, 120.65, 0, nets={"1": "-", "2": "GND"},
            ref_at=(358, 121.9), val_at=(358, 124.4))
     s.junction((355.6, 116.84))  # R12 pin 1 lands on the OUT1 wire (T junction)
 
     # ---- power flags (nets driven only by passive pins)
-    for i, net in enumerate(("GND", "+3V3", "VCC_DRV", "VBAT")):
+    for i, net in enumerate(("GND", "+3V3", "VCC_DRV", "VBAT", "VBUS_5V")):
         x, y = round(40.64 + 22.86 * i, 2), 262.89
         s.need("power:PWR_FLAG")
         s.pwr_n += 1
@@ -441,7 +472,9 @@ def build():
         "4. Q is split by a 3 x 16.9 ohm star (6 dB loss/arm); /Q terminated by R6. Outputs are DC-coupled (R9/R11 = 0R); fit a DC block",
         "   in R9/R11 if the scope input must not see the Q DC level (about VCC/2).",
         "5. OUT1 (J2) has R12 49.9 ohm fitted; OUT2 (J3) feeds the monopole. Metal enclosure (Hammond 1590A) = counterpoise, bonded to GND through the SMA bodies (as on AD8317).",
-        "6. USB-C (control, power, charging) is the XIAO connector; commands over USB-CDC. D1 PULSE=GPIO4, D3 DRV_EN_N=GPIO5, D1 sense=GPIO3.",
+        "6. USB-C (control, power, charging) is the XIAO connector; commands over USB-CDC. Pin map: D0 BTN_WAKE=GPIO2, D1 VBAT_SENSE=GPIO3, D2 VBUS_SENSE=GPIO4,",
+        "   D3 DRV_EN_N=GPIO5, D4 PULSE=GPIO6, D5 LED_STATUS=GPIO7 (deep-sleep wake pins are RTC GPIO 0-5 only).",
+        "7. Mechanics: PCB hangs under the casting floor (F.Cu up), battery J1 + wake button SW1 + LEDs on B.Cu facing the 4-screw lid; button pressed by a printed lever.",
     ]
     for i, n in enumerate(notes):
         s.text(n, 20, 172 + i * 4.2, 1.27)
