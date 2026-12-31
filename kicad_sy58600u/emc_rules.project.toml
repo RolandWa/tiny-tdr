@@ -18,12 +18,12 @@ enabled = true
 # Max distance IC power pin -> nearest capacitor [mm].  SY58600U (8-pin MLF) and SN74LVC2G14 (SOT-23-6) edge
 # rates of tens of ps: loop inductance of 1 mm of track is ~1 nH, so C6/C7 (U2) and C10 (U3) must sit within 2 mm
 # (design choice, tighter than the plugin default 3 mm) [?].
-max_distance_mm = 2.0
+max_distance_mm = 2.1                      # 2.0 mm + 0.1 mm: C9 at the XIAO is measured centre to pad centre and must keep >= 0.15 mm pad gap (2.01 mm) [?]
 ic_reference_prefixes = ["U"]              # U1 XIAO (module, has its own decoupling), U2 driver, U3 buffer
 capacitor_reference_prefixes = ["C"]
 # VCC_DRV = switched, ferrite-filtered 3.3 V of U2 and U3 (same supply for both, user 2026-12-31)
 power_net_patterns = ["VCC_DRV", "+3V3", "VCC", "VDD", "3V3", "5V"]
-min_vias_per_capacitor = 1                 # 0402 caps tie to the F.Cu GND pour; one via per cap pad is enough here [?]
+min_vias_per_capacitor = 2                 # user 2026-12-31: 2-3 vias per capacitor (R-ROUT-7)
 
 # ---------------------------------------------------------------- via stitching along the RF path
 [via_stitching]

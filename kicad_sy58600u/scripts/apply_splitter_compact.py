@@ -28,7 +28,7 @@ import build_pcb as bp  # noqa: E402
 PAD_PITCH = 0.51    # mm, R_0402_1005Metric pad centre offset from footprint centre (library footprint; pad 0.51 x 0.64 mm)
 GAP_V = 0.45        # mm, node to nearest vertical-arm pad centre (pad edge 0.195 mm from N; pad-to-pad gap 0.39 mm bridged by 0.15 mm track)
 GAP_H = 0.75        # mm, node to R8 pin-1 pad centre (pad edge to vertical pad edge = 0.75-0.255-0.32 = 0.175 mm >= JLCPCB 0.1 mm)
-RF_NETS = ["Net-(J2-In)", "Net-(R8-Pad2)", "/SPL_N", "Net-(R10-Pad2)", "Net-(J3-In)", "/Q_OUT"]
+RF_NETS = ["Net-(J2-In)", "Net-(R8-Pad2)", "/SPL_N", "Net-(R10-Pad2)", "Net-(J3-In)", "/Q_OUT", "Net-(U2-/Q)"]
 
 
 def main():

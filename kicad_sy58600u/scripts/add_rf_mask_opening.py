@@ -29,7 +29,7 @@ import add_rf_stitching as st  # noqa: E402
 CPWG_GAP = bp.GND_ZONE_CLEARANCE
 GND_EDGE = 0.15
 END_EXT = 0.0
-RF_NETS = ["Net-(J2-In)", "Net-(R8-Pad2)", "/SPL_N", "Net-(R10-Pad2)", "Net-(J3-In)", "/Q_OUT"]
+RF_NETS = ["Net-(J2-In)", "Net-(R8-Pad2)", "/SPL_N", "Net-(R10-Pad2)", "Net-(J3-In)", "/Q_OUT", "Net-(U2-/Q)"]
 
 
 def main():

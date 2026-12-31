@@ -12,9 +12,9 @@ by this script are recognised by position and are not duplicated (existing GND v
 Status: build verified with kicad-cli DRC, not solved in HFSS (2026-12-31).  Changes board state: yes (vias, track locks).
 Algorithm: candidate points -> collision filter against pads, tracks, vias, antipad rule areas, board edge -> place.
 Constants (mm):
-  VIA_DIA/VIA_DRILL  0.45/0.2  JLCPCB 4-layer minimum via (same as build_pcb).
-  FENCE_OFFSET 0.60   RF centreline to via centre: via edge 0.375 from the line axis = 0.30 mm from the line edge, which is
-                      >= the 0.25 mm CPWG gap (so the via does not load the line more than the pour edge does) [?].
+  VIA_DIA/VIA_DRILL  from build_pcb = 0.6/0.3  JLCPCB standard via (user 2026-12-31).
+  FENCE_OFFSET 0.70   RF centreline to via centre: with the standard 0.6 mm via the edge is 0.40 from the line axis = 0.325 mm from the
+                      line edge, >= the 0.25 mm CPWG gap + margin (was 0.60 for the 0.45 mm via) [?].
   FENCE_PITCH 1.0     via spacing along the line; lambda_g/8 at 20 GHz = 15 mm/sqrt(2.9)/8 = 1.1 mm (eps_eff ~2.9 [?]).
   FENCE_END_MARGIN 0.5 distance of the first/last via from the segment end (pads/corners) along the line.
   RING_DIST 0.9       distance of the ring vias from the U2/U3 bounding box; RING_PITCH 2.0 spacing along the ring
@@ -35,7 +35,7 @@ import pcbnew  # noqa: E402
 import build_pcb as bp  # noqa: E402
 
 VIA_DIA, VIA_DRILL = bp.VIA_DIA, bp.VIA_DRILL
-FENCE_OFFSET = 0.60
+FENCE_OFFSET = 0.70
 FENCE_PITCH = 1.0
 FENCE_END_MARGIN = 0.5
 RING_DIST = 0.9
@@ -44,9 +44,9 @@ CAP_VIA_DIST = 0.75
 OBST_CLR = 0.2
 EDGE_MARGIN = 1.3
 ANTIPAD_KEEP = 0.3
-VIA_SPACING = 0.8    # mm, min via centre-to-centre distance: hole-to-hole rule of the JLCPCB .kicad_dru (0.5 mm edge to edge, 0.2 mm holes -> 0.7) + margin
+VIA_SPACING = 0.9    # mm, min via centre-to-centre distance: hole-to-hole rule of the JLCPCB .kicad_dru (0.5 mm edge to edge, 0.2 mm holes -> 0.7) + margin
 RF_CLR = 0.26        # clearance via -> RF (50R class) track: class clearance 0.25 mm + 0.01 margin
-RF_NETS = ["Net-(J2-In)", "Net-(R8-Pad2)", "/SPL_N", "Net-(R10-Pad2)", "Net-(J3-In)", "/Q_OUT"]
+RF_NETS = ["Net-(J2-In)", "Net-(R8-Pad2)", "/SPL_N", "Net-(R10-Pad2)", "Net-(J3-In)", "/Q_OUT", "Net-(U2-/Q)"]
 CAP_REFS = ["C10", "C6", "C7"]      # decoupling of U3 (C10) and U2 (C6 100 nF, C7 10 nF)
 RING_REFS = ["U2", "U3"]            # driver and buffer
 

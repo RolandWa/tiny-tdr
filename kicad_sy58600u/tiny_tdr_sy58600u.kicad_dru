@@ -186,13 +186,13 @@
 	(condition "A.Type == 'track' && A.NetClass == '50R' && B.NetName == 'GND'")
 	(constraint clearance (min 0.25mm))
 )
-(rule "HighSpeed: clearance >= 0.15 mm, width 0.2 mm"
+(rule "HighSpeed: clearance >= 0.2 mm, width 0.25 mm"
 	(condition "A.NetClass == 'HighSpeed' && A.Type == 'track'")
-	(constraint track_width (min 0.19mm) (max 0.21mm))
-	(constraint clearance (min 0.15mm))
+	(constraint track_width (min 0.24mm) (max 0.26mm))
+	(constraint clearance (min 0.2mm))
 )
-(rule "Stitching/ground via size (JLCPCB 4-layer minimum 0.45/0.2)"
-	(condition "A.Type == 'via' && A.NetName == 'GND'")
-	(constraint via_diameter (min 0.45mm))
-	(constraint hole_size (min 0.2mm))
+(rule "Via size: JLCPCB standard 0.6 / 0.3 mm (user 2026-12-31)"
+	(condition "A.Type == 'via'")
+	(constraint via_diameter (min 0.6mm))
+	(constraint hole_size (min 0.3mm))
 )

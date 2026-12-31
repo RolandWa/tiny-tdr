@@ -623,48 +623,47 @@
   "net_settings": {
     "classes": [
       {
-        "clearance": 0.1,
         "name": "Default",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 2147483647,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
-        "tuning_profile": "",
-        "via_diameter": 0.45,
-        "via_drill": 0.2
-      },
-      {
-        "clearance": 0.25,
-        "name": "50R",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 0,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.15,
-        "tuning_profile": "",
-        "via_diameter": 0.45,
-        "via_drill": 0.2
-      },
-      {
         "clearance": 0.15,
+        "track_width": 0.25,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      },
+      {
+        "name": "50R",
+        "clearance": 0.25,
+        "track_width": 0.15,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      },
+      {
         "name": "HighSpeed",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 1,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
-        "tuning_profile": "",
-        "via_diameter": 0.45,
-        "via_drill": 0.2
+        "clearance": 0.2,
+        "track_width": 0.25,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      },
+      {
+        "name": "Power",
+        "clearance": 0.15,
+        "track_width": 0.4,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
       }
     ],
     "meta": {
-      "version": 5
+      "version": 3
     },
-    "net_colors": {},
-    "netclass_assignments": {},
+    "net_colors": null,
+    "netclass_assignments": null,
     "netclass_patterns": [
       {
         "netclass": "50R",
         "pattern": "/Q_OUT"
+      },
+      {
+        "netclass": "50R",
+        "pattern": "Net-(U2-/Q)"
       },
       {
         "netclass": "50R",
@@ -713,6 +712,22 @@
       {
         "netclass": "HighSpeed",
         "pattern": "/IN_P"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/+3V3"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/VCC_DRV"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/VBUS_5V"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/VBAT"
       }
     ]
   },

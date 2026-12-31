@@ -29,3 +29,9 @@ Does the path from the driver output (U2 pin 7, net `Q_OUT`) through the star sp
 ## Open points
 - R-ELE-9: the SN74LVC2G14 buffer adds a faster-edged but 3.3 V full-swing source; the splitter and SMA path is excited by the SY58600U (400 mV CML), so the HFSS model starts at U2 pin 7. The buffer-to-driver input path (U3 -> R5 -> C3 -> U2 IN) is a slower signal path and is checked with the EMC Auditor rules and SPICE, not HFSS [?].
 - The vertical SMA footprint (J3) is the stock Wurth one, not HFSS-optimised (REQUIREMENTS section 6).
+
+## Addendum 2026-12-31: complementary output /Q (R-ROUT-11)
+
+- Net `Net-(U2-/Q)` (U2 pin 6 -> short CPWG, one arc -> R6 49.9 ohm -> GND) is part of the RF path to analyse. Model v2 (job 4644) lacks it: build model v3 with BOTH driver outputs (pins 7 and 6) and the same 20 GHz criteria.
+- Extra checks: coupling Q <-> /Q (pins 0.5 mm apart for ~1.5 mm), differential/common-mode behaviour, S11 at the R6 termination, length/skew of the /Q path vs Q_OUT -> splitter.
+- Also changed since v2: standard 0.6/0.3 mm vias (fence offset 0.7 mm), arcs on RF corners, F.Mask opening over the RF path, L2 antipads under R7/R8/R10, THT battery socket.

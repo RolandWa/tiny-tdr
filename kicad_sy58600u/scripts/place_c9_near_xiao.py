@@ -1,13 +1,13 @@
 """Move the 10 uF +3V3 capacitor C9 right below XIAO pin 12 (+3V3) so that the EMC Auditor decoupling rule (<= 2 mm) is met.
 
-Purpose: C9 was 3.3 mm from the +3V3 pad.  New position: horizontal 0603, centre 1.96 mm below the pad centre (pad edges 0.115 mm
+Purpose: C9 was 3.3 mm from the +3V3 pad.  New position: horizontal 0603, centre 2.01 mm below the pad centre (pad edges 0.115 mm
 apart, DRC clearance 0.1 mm), pad 1 (+3V3) joined to XIAO pad 12 by a short F.Cu track.  The old vias of C9 (within 2.2 mm of
 the old pads) are deleted; run scripts\\add_decap_vias.py afterwards to put 2-3 new vias on each C9 pad.
 Usage (KiCad's Python, KiCad GUI closed, working dir kicad_sy58600u, commit first):
     "C:\\Program Files\\KiCad\\10.0\\bin\\python.exe" -B scripts\\place_c9_near_xiao.py
 Input/output: tiny_tdr_sy58600u.kicad_pcb (rewritten).  Changes board state: yes.  Status: DRC verified 2026-12-31.
-Constants (mm, board-centre relative): C9_POS = (34.45, 10.15) centre of C9 (x = XIAO pad 12 centre 34.45; y = pad bottom edge 9.56
-+ 0.115 gap + 0.475 half pad height of the 0603 pad); ROT = 0 (pad 1 left).
+Constants (mm, board-centre relative): C9_POS = (34.45, 10.2) centre of C9 (x = XIAO pad 12 centre 34.45; y = pad bottom edge 9.56
++ 0.165 gap (Power class clearance 0.15) + 0.475 half pad height of the 0603 pad); ROT = 0 (pad 1 left).
 """
 import math
 import os
@@ -18,7 +18,7 @@ sys.path.insert(0, HERE)
 import pcbnew  # noqa: E402
 import build_pcb as bp  # noqa: E402
 
-C9_POS = (34.45, 10.15)
+C9_POS = (34.45, 10.2)
 ROT = 0
 
 

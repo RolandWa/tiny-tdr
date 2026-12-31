@@ -16,7 +16,7 @@ Constants (mm):
   CAPS         the supply decoupling capacitors: C2 (VCC_DRV bulk after FB1), C5 (10 nF VT_REF/VCC_DRV), C6 (100 nF) and
                C7 (10 nF) at U2, C9 (10 uF +3V3 at the XIAO), C10 (100 nF at U3).  C3/C4 (RF/AC coupling) are NOT decoupling.
   VIAS_PER_PAD 3      target via count per pad (user 2026-12-31: 2-3 vias per capacitor); less than 2 is reported.
-  OUT_DIST     0.75   smallest pad-centre-to-via distance (pad 0.51 mm long: via edge 0.225 + 0.2 clearance + 0.255 = 0.68 min).
+  OUT_DIST     0.9    smallest pad-centre-to-via distance (0402 pad 0.51 mm long: via edge 0.3 + 0.2 clearance + 0.255 = 0.755 min; 0.9 with margin).
   MAX_REACH    1.8    farthest accepted via distance from the pad centre; candidates on a 0.15 mm grid, nearest/outward first
                       (loop inductance grows ~0.5 nH per mm; farther vias no longer help).
   VIA_REACH    1.0    an existing via closer than this to a pad centre counts as that pad's via.
@@ -33,7 +33,7 @@ import build_pcb as bp  # noqa: E402
 
 CAPS = ["C2", "C5", "C6", "C7", "C9", "C10"]
 VIAS_PER_PAD = 3
-OUT_DIST = 0.75
+OUT_DIST = 0.9
 MAX_REACH = 1.8
 VIA_REACH = 1.0
 INNER = (pcbnew.In1_Cu, pcbnew.In2_Cu)

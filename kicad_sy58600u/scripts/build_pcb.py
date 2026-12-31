@@ -57,8 +57,9 @@ CX, CY = 150.0, 100.0   # board centre in KiCad sheet coordinates [mm]; arbitrar
 HALF_W, HALF_H = 44.0, 17.0   # half size of the board outline [mm] (88 x 34, source: Hammond_1590A_Board_Outline)
 SMA_EDGE_OFFSET = 7.045       # SMA origin (pad 1) to board edge [mm]; footprint cut-out depth, source: 307_b0 Edge.Cuts
 W_RF = 0.15                   # RF line width [mm]: neck of the 307_b0 pad; CPWG conformal t=0, gap 0.25 -> 58.5 ohm (about 51 ohm with 35 um Cu) [?]
-W_SIG = 0.2                   # general signal width [mm] (AD8317 uses 0.203)
-VIA_DIA, VIA_DRILL = 0.45, 0.2  # via [mm]: JLCPCB 4-layer minimum (AD8317 rules: min drill 0.2)
+W_SIG = 0.25                  # general signal width [mm]: "thicker tracks" for fab safety (user 2026-12-31; JLCPCB standard >= 0.127, 0.25 = easy yield)
+W_PWR = 0.4                   # supply nets /+3V3 /VCC_DRV /VBUS_5V /VBAT width [mm] (~1 A at 35 um Cu, margin)
+VIA_DIA, VIA_DRILL = 0.6, 0.3   # via [mm]: JLCPCB "standard" via 0.6/0.3 (was 0.45/0.2 minimum; user 2026-12-31: standard vias for fab safety)
 GND_ZONE_CLEARANCE = 0.25     # clearance of the F.Cu GND pour to the RF line [mm] = CPWG gap used for the 50 ohm estimate
 OTHER_CLEARANCE = 0.2         # clearance of inner/back pours [mm]
 
@@ -86,7 +87,7 @@ PLACE = {
     "C9": (33.0, 12.5, 0),       # 10 uF on +3V3 at XIAO pin 12
     "R14": (19.5, -12.5, 0), "R15": (23.5, -12.5, 0),     # VBUS divider above the XIAO top row (D2 = VBUS_SENSE is on this row)
     # --- B.Cu (towards the 4-screw lid): battery socket, wake button, LEDs (side 'B'); user row along y = +10..14 right of centre ---
-    "J1": (-10.0, 10.5, 0, "B"),                             # LiPo JST PH SMD side-entry; battery free volume x -30..6, y -14..8
+    "J1": (-10.0, 10.5, 0, "B"),      # THT JST S2B-PH-K-S (TME) since 2026-12-31,                             # LiPo JST PH SMD side-entry; battery free volume x -30..6, y -14..8
     "R1": (-3.0, 14.0, 0, "B"), "R2": (0.5, 14.0, 0, "B"), "C1": (4.0, 14.0, 0, "B"),   # VBAT sense divider
     # --- user 2026-12-31 (rev C): button and LEDs on the TOP side (F.Cu, towards the casting floor, operated/seen through the floor
     #     from the outside of the device), clear of the XIAO module (courtyard x >= 22.5 at y -8.9..8.9) and of U3/C10/R5 ---
@@ -351,7 +352,12 @@ def route(path):
     ses = os.path.join(SCRATCH, NAME + ".ses")
     cmd = [JAVA, "-jar", FREEROUTING_JAR, "-de", dsn, "-do", ses, "-mp", os.environ.get("TINYTDR_FR_MP", "100"), "-mt", "1"]   # max autorouter passes [-]; lower value = shorter run (env TINYTDR_FR_MP)
     print("running", " ".join(cmd))
-    subprocess.run(cmd, check=False, timeout=int(os.environ.get("TINYTDR_FR_TIMEOUT", "900")))  # s; Freerouting sometimes never exits after optimisation (seen 2026-12-31)
+    # Freerouting 2.x opens a modal "User Settings" window (analytics consent + e-mail) that can stall a headless run.  These
+    # FREEROUTING__* environment variables (Freerouting settings override convention [?]) disable analytics/contact and the GUI;
+    # no personal data (e-mail) is ever entered for the tool.
+    env = dict(os.environ, FREEROUTING__GUI__ENABLED="false", FREEROUTING__USAGE_AND_DIAGNOSTIC_DATA__DISABLE_ANALYTICS="true",
+               FREEROUTING__USAGE_AND_DIAGNOSTIC_DATA__ALLOW_CONTACT="false")
+    subprocess.run(cmd, check=False, env=env, timeout=int(os.environ.get("TINYTDR_FR_TIMEOUT", "900")))  # s; Freerouting sometimes never exits after optimisation (seen 2026-12-31)
     if not os.path.exists(ses):
         raise SystemExit("Freerouting produced no SES")
     b = pcbnew.LoadBoard(path)
@@ -375,7 +381,7 @@ def audit(path):
     for v in d.get("violations", []) + d.get("unconnected_items", []):
         by_type[v["type"]] = by_type.get(v["type"], 0) + 1
     b = pcbnew.LoadBoard(path)
-    rf_nets = ["/Q_OUT", "/SPL_N", "Net-(R8-Pad2)", "Net-(J2-In)", "Net-(R10-Pad2)", "Net-(J3-In)"]
+    rf_nets = ["/Q_OUT", "Net-(U2-/Q)", "/SPL_N", "Net-(R8-Pad2)", "Net-(J2-In)", "Net-(R10-Pad2)", "Net-(J3-In)"]
     length = {n: 0.0 for n in rf_nets}
     for t in b.GetTracks():
         if t.GetClass() == "PCB_TRACK" and t.GetNetname() in length:
@@ -406,17 +412,20 @@ def settings_files():
     # Net classes used by the EMC Auditor rules (emc_rules.project.toml): "50R" = 50 ohm RF path
     # Q_OUT -> splitter -> SMA (track W_RF, impedance/length/exposure/isolation checks), "HighSpeed" =
     # buffered pulse path XIAO -> U3 -> R5 -> C3 -> driver input (edge ~ 100 ps class).  Net names as written by KiCad ("/NAME", "Net-(Ref-Pad)").
-    rf50 = ["/Q_OUT", "/SPL_N", "Net-(R8-Pad2)", "Net-(R9-Pad2)", "Net-(J2-In)", "Net-(R10-Pad2)",
+    rf50 = ["/Q_OUT", "Net-(U2-/Q)", "/SPL_N",   # "Net-(U2-/Q)" = complementary output U2 pin 6 (/Q) -> R6 49.9 ohm termination: RF too (user 2026-12-31)
+             "Net-(R8-Pad2)", "Net-(R9-Pad2)", "Net-(J2-In)", "Net-(R10-Pad2)",
             "Net-(R11-Pad2)", "Net-(J3-In)"]
     hs = ["/PULSE", "/PULSE_B", "/PULSE_BUF", "Net-(C3-Pad1)", "/IN_P"]
     dst["net_settings"] = {"classes": [
-        {"name": "Default", "clearance": 0.1, "track_width": W_SIG, "via_diameter": VIA_DIA, "via_drill": VIA_DRILL},
+        {"name": "Default", "clearance": 0.15, "track_width": W_SIG, "via_diameter": VIA_DIA, "via_drill": VIA_DRILL},
         {"name": "50R", "clearance": GND_ZONE_CLEARANCE, "track_width": W_RF, "via_diameter": VIA_DIA, "via_drill": VIA_DRILL},
-        {"name": "HighSpeed", "clearance": 0.15, "track_width": W_SIG, "via_diameter": VIA_DIA, "via_drill": VIA_DRILL}],
+        {"name": "HighSpeed", "clearance": 0.2, "track_width": W_SIG, "via_diameter": VIA_DIA, "via_drill": VIA_DRILL},
+        {"name": "Power", "clearance": 0.15, "track_width": W_PWR, "via_diameter": VIA_DIA, "via_drill": VIA_DRILL}],
         "meta": {"version": 3}, "net_colors": None, "netclass_assignments": None,
         "netclass_patterns": ([] if os.environ.get("TINYTDR_NO_NETCLASS") else   # env: routing trial without net classes
                               [{"netclass": "50R", "pattern": n} for n in rf50]
-                              + [{"netclass": "HighSpeed", "pattern": n} for n in hs])}
+                              + [{"netclass": "HighSpeed", "pattern": n} for n in hs]
+                              + [{"netclass": "Power", "pattern": n} for n in ("/+3V3", "/VCC_DRV", "/VBUS_5V", "/VBAT")])}
     dst["meta"] = {"filename": NAME + ".kicad_pro", "version": 3}
     json.dump(dst, open(dst_path, "w", encoding="utf-8"), indent=2)
 
