@@ -2,8 +2,8 @@
  * genmode.h - square-wave generator mode ("comb generator" like the TBCG3-RN6), button logic,
  *             LED blink codes and the persistent configuration (pure C99, no ESP-IDF)
  *
- * PURPOSE   The Tiny TDR can also be used as a fixed-frequency square-wave source: 16 steps in a
- *           1-2-5 series from 1 kHz to 100 MHz. The step is chosen with the wake button and shown
+ * PURPOSE   The Tiny TDR can also be used as a fixed-frequency square-wave source: 14 steps in a
+ *           1-2-5 series from 1 kHz to 20 MHz. The step is chosen with the wake button and shown
  *           by a blink code on the status LED. The last configuration (step, on/off, pulse
  *           frequency and width) is kept in non-volatile memory and restored after every wake-up.
  * USAGE     gen_freq_hz(step)            1..16 -> Hz, 0 if invalid
@@ -15,7 +15,7 @@
  *           btn_init/btn_update          short / long press detector (called every 50 ms)
  *           cfg_default/cfg_sanitize/cfg_to_blob/cfg_from_blob   persistent configuration
  * BLINK CODE (slot = 50 ms): step s -> decade d = (s-1)/3+1 (1 kHz=1, 10 kHz=2, 100 kHz=3, 1 MHz=4,
- *           10 MHz=5, 100 MHz=6) shown as d LONG flashes (300 ms on, 200 ms off), pause 500 ms,
+ *           10 MHz=5) shown as d LONG flashes (300 ms on, 200 ms off), pause 500 ms,
  *           mantissa m = (s-1)%3+1 (1, 2, 5) shown as m SHORT flashes (100 ms on, 200 ms off),
  *           pause 1.5 s, repeat.  Low battery: continuous 5 Hz blinking (100 ms on / 100 ms off).
  * STATUS    [V] host tests (tests/test_host.c). LEDC behaviour above ~10 MHz and the 40 MHz limit [?].
@@ -25,8 +25,8 @@
 
 #include <stdint.h>
 
-#define GEN_STEPS          16u   /* number of steps in the 1-2-5 series 1 kHz .. 100 MHz */
-#define GEN_MAX_REACHABLE  14u   /* highest step the hardware can produce: 20 MHz (50/100 MHz are not reachable) */
+#define GEN_STEPS          14u   /* steps of the 1-2-5 series 1 kHz .. 20 MHz (user decision 2026-12-31: 20 MHz is the maximum) */
+#define GEN_MAX_REACHABLE  14u   /* highest step = 20 MHz */
 #define GEN_MAX_HZ         40000000u /* LEDC limit: 80 MHz clock / 2 (1-bit duty) [?] */
 
 uint32_t    gen_freq_hz(uint32_t step);

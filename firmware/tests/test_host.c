@@ -280,7 +280,7 @@ static void test_gen(void)
     uint32_t s, b, d;
     /* 1-2-5 series 1 kHz .. 100 MHz */
     CHECK(gen_freq_hz(1) == 1000 && gen_freq_hz(2) == 2000 && gen_freq_hz(3) == 5000 && gen_freq_hz(4) == 10000);
-    CHECK(gen_freq_hz(13) == 10000000 && gen_freq_hz(14) == 20000000 && gen_freq_hz(15) == 50000000 && gen_freq_hz(16) == 100000000);
+    CHECK(gen_freq_hz(13) == 10000000 && gen_freq_hz(14) == 20000000 && gen_freq_hz(15) == 0 && gen_freq_hz(16) == 0);
     CHECK(gen_freq_hz(0) == 0 && gen_freq_hz(17) == 0);
     for (s = 1; s <= 14; s++) CHECK(gen_reachable(s));
     CHECK(!gen_reachable(15) && !gen_reachable(16) && !gen_reachable(0));
@@ -355,7 +355,7 @@ static void test_gen(void)
     CHECK_STR(run(&c, "GEN:OFF"), "OK");
     CHECK(f.gon == 0);
     CHECK_STR(run(&c, "GEN:ON 1"), "ERR syntax");
-    CHECK_STR(run(&c, "GEN:TABLE?"), "1:1k,2:2k,3:5k,4:10k,5:20k,6:50k,7:100k,8:200k,9:500k,10:1M,11:2M,12:5M,13:10M,14:20M,15:50M(NA),16:100M(NA)");
+    CHECK_STR(run(&c, "GEN:TABLE?"), "1:1k,2:2k,3:5k,4:10k,5:20k,6:50k,7:100k,8:200k,9:500k,10:1M,11:2M,12:5M,13:10M,14:20M");
     CHECK(strstr(run(&c, "STATUS?"), "gen=0 step=13") != NULL);
 }
 

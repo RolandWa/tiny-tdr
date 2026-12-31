@@ -23,8 +23,7 @@ A sleeping device cannot read USB bytes: plug USB in (or press the button), wait
 | **Long press (1 s)** | Generator **off** (driver off) |
 | The press that wakes the device | Only wakes it - not counted as a click |
 
-Steps (1-2-5 series): 1k 2k 5k 10k 20k 50k 100k 200k 500k 1M 2M 5M 10M **20M** Hz. 50 MHz and 100 MHz are **not reachable** with
-the ESP32-C3 (limit 40 MHz [?]). Output is a 50 % square wave. Every change is stored at once.
+Steps (1-2-5 series): 1k 2k 5k 10k 20k 50k 100k 200k 500k 1M 2M 5M 10M **20M** Hz (20 MHz is the maximum). Output is a 50 % square wave. Every change is stored at once.
 
 ## 4. LED blink code (status LED D2) - the frequency
 Code = **long flashes** (decade) · pause 0.5 s · **short flashes** (1 / 2 / 5) · pause 1.5 s · repeat.
@@ -58,7 +57,7 @@ Connect to the USB serial port (any baud rate); text lines ending with Enter; no
 | `*IDN?` | identification and firmware version |
 | `GEN:STEP <1..14>` / `GEN:STEP?` | select / read generator step (`GEN:STEP?` -> `10,1000000`) |
 | `GEN:ON` / `GEN:OFF` | generator on / off (same as the button) |
-| `GEN:TABLE?` | list of steps (15 = 50M, 16 = 100M marked NA) |
+| `GEN:TABLE?` | list of the 14 steps |
 | `PULSE:FREQ <Hz>` `PULSE:WIDTH <ns>` (+ `?`) | pulse train settings, 10 Hz ... 1 MHz, 25 ns ... 100 us |
 | `PULSE:SINGLE` | one pulse (needs `OUT:ENABLE 1`) |
 | `PULSE:START` / `PULSE:STOP` | continuous pulse train |

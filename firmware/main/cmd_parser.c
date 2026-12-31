@@ -80,7 +80,7 @@ static int cmd_status(cmd_t *c, char *out, size_t n)
         o->reset_reason(o->ctx), o->gen_get_on(o->ctx) ? 1 : 0, (unsigned long)o->gen_get_step(o->ctx));
 }
 
-/* GEN:TABLE? - "1:1k,2:2k,...,14:20M,15:50M(NA),16:100M(NA)" (NA = not reachable with the ESP32-C3). */
+/* GEN:TABLE? - "1:1k,2:2k,...,14:20M". */
 static int gen_table(char *out, size_t n)
 {
     size_t len = 0;

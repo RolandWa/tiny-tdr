@@ -6,9 +6,9 @@
 /* Frequencies of the 1-2-5 series [Hz] and labels. */
 static const uint32_t k_freq[GEN_STEPS] = {
     1000u, 2000u, 5000u, 10000u, 20000u, 50000u, 100000u, 200000u, 500000u,
-    1000000u, 2000000u, 5000000u, 10000000u, 20000000u, 50000000u, 100000000u };
+    1000000u, 2000000u, 5000000u, 10000000u, 20000000u };
 static const char *const k_label[GEN_STEPS] = {
-    "1k", "2k", "5k", "10k", "20k", "50k", "100k", "200k", "500k", "1M", "2M", "5M", "10M", "20M", "50M", "100M" };
+    "1k", "2k", "5k", "10k", "20k", "50k", "100k", "200k", "500k", "1M", "2M", "5M", "10M", "20M" };
 
 /* Blink-code timing [slots of TDR_LED_SLOT_MS = 50 ms]. */
 #define LONG_ON   6u   /* decade flash on  (300 ms) */
